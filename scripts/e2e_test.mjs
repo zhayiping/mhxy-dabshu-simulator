@@ -1,0 +1,188 @@
+/* End-to-end test for the deployed/static simulator.
+ * Usage:
+ *   PLAYWRIGHT_BROWSERS_PATH=.tools/.pw-browsers SITE_URL=http://127.0.0.1:8765/ \
+ *     .tools/node/bin/node scripts/e2e_test.mjs
+ * Playwright lives under .tools/e2e/node_modules (dev-only, not shipped).
+ */
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const pwPath = path.join(here, '../.tools/e2e/node_modules/playwright/index.mjs');
+let playwright;
+try { playwright = await import('playwright'); }
+catch (_) { playwright = await import(pathToFileURL(pwPath).href); }
+const { chromium } = playwright;
+const BASE = process.env.SITE_URL || 'http://127.0.0.1:8765/';
+const OUT = path.join(here, '../docs');
+let passed = 0;
+const ok = (m) => { passed++; console.log('PASS', m); };
+
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+const errors = [];
+page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+page.on('console', m => { if (m.type() === 'error') errors.push('console: ' + m.text()); });
+const snap = async (name, fullPage = true) => {
+  await page.evaluate(() => { const t = document.querySelector('#toast'); if (t) t.hidden = true; });
+  await page.screenshot({ path: path.join(OUT, name), fullPage });
+};
+
+await page.goto(BASE, { waitUntil: 'networkidle' });
+await page.evaluate(() => localStorage.clear());
+await page.reload({ waitUntil: 'networkidle' });
+await page.waitForFunction(() => document.documentElement.dataset.simReady === '1');
+
+assert.equal(await page.locator('#hero-pet-count').innerText(), '261');
+assert.equal(await page.locator('#hero-skill-count').innerText(), '602');
+assert.equal(await page.locator('#hero-related-count').innerText(), '210');
+assert.equal(await page.locator('#skillGrid .skill-card').count(), 3);
+assert.equal(await page.locator('#oddsNumber').innerText(), '5%');
+ok('initial load: 261 pets / 602 skills / 210 related; example = 雷鸟人, 3 skills, 5% add');
+
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(450);
+await snap('screenshot-lab.png', true);
+
+// ---- cast + undo -----------------------------------------------------------
+const before = await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]);
+await page.click('#castBtn');
+assert.equal(await page.locator('#historyCount').innerText(), '1 步');
+assert.equal(await page.locator('#lastResult').isVisible(), true);
+assert.match(await page.locator('#lastResult').innerText(), /学习成功/);
+const afterCast = await page.evaluate(() => window.XYQ_SIM_APP.state.skills);
+assert.ok(afterCast.length === 3 || afterCast.length === 4);
+assert.equal(await page.locator('#selectedBookName').innerText(), '还没有选书');
+await page.click('#undoBtn');
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), before);
+assert.equal(await page.locator('#historyCount').innerText(), '0 步');
+ok('cast one book → result & history; undo restores exact skills');
+
+// ---- carry threshold --------------------------------------------------------
+await page.locator('#carryInput').fill('125');
+await page.locator('#carryInput').press('Enter');
+await page.waitForFunction(() => document.querySelector('#oddsNumber').textContent === '0%');
+assert.match(await page.locator('#previewBox').innerText(), /参战 ≥125|不会加格/);
+await page.locator('#carryInput').fill('124');
+await page.locator('#carryInput').press('Enter');
+await page.waitForFunction(() => document.querySelector('#oddsNumber').textContent === '5%');
+await page.locator('#carryInput').fill('45');
+await page.locator('#carryInput').press('Enter');
+ok('carry threshold: 125 blocks 3→4; 124 allows 5%');
+
+// ---- skill picker -----------------------------------------------------------
+await page.click('#openBookBtn');
+assert.equal(await page.locator('#modal').isVisible(), true);
+assert.equal(await page.locator('#modalTitle').innerText(), '选择要打的魔兽要诀');
+await page.fill('#pickerSearch', '高级连击');
+await page.waitForTimeout(100);
+assert.ok(await page.locator('#pickerList .picker-item').count() >= 1);
+assert.match(await page.locator('#pickerList').innerText(), /可学 · 加格 5%/);
+await page.locator('#pickerList .picker-item').first().click();
+assert.equal(await page.locator('#modal').isVisible(), false);
+assert.equal(await page.locator('#selectedBookName').innerText(), '高级连击');
+assert.equal(await page.locator('#oddsNumber').innerText(), '5%');
+ok('book picker: search 高级连击 → choose → preview updates');
+
+// ---- target + Monte Carlo ---------------------------------------------------
+await page.click('#lockCurrentBtn');
+assert.equal(await page.locator('#targetList .mini-chip').count(), 3);
+await page.click('#addTargetBtn');
+await page.fill('#pickerSearch', '高级连击');
+await page.waitForTimeout(80);
+await page.locator('#pickerList .picker-item').first().click();
+assert.equal(await page.locator('#targetList .mini-chip').count(), 4);
+assert.equal(await page.locator('#runMonteCarloBtn').isEnabled(), true);
+await page.click('#runMonteCarloBtn');
+await page.waitForFunction(() => document.querySelector('#mcResult').hidden === false);
+const mc = await page.evaluate(() => {
+  const r = window.XYQ_SIM_APP.state.mcResult;
+  return { valid: r.valid, trials: r.trials, successRate: r.successRate, median: r.median };
+});
+assert.equal(mc.valid, true);
+assert.equal(mc.trials, 1000);
+assert.ok(mc.successRate > 0.95 && mc.successRate <= 1, JSON.stringify(mc));
+assert.match(await page.locator('#mcResult').innerText(), /1,000 次 · 到目标/);
+assert.match(await page.locator('#mcResult').innerText(), /成功/);
+ok('targets: set 4 targets, Monte Carlo 1000 trials valid & rate ' + mc.successRate);
+
+// ---- persistence ------------------------------------------------------------
+await page.reload({ waitUntil: 'networkidle' });
+await page.waitForFunction(() => document.documentElement.dataset.simReady === '1');
+assert.equal(await page.locator('.pet-name').innerText(), '雷鸟人');
+assert.equal(await page.locator('#targetList .mini-chip').count(), 4);
+assert.equal(await page.locator('#selectedBookName').innerText(), '高级连击');
+ok('localStorage persistence after reload');
+
+// ---- pet codex + detail -----------------------------------------------------
+await page.click('.nav-btn[data-view="pets"]');
+assert.equal(await page.locator('#petCodexGrid .pet-tile').count(), 48);
+assert.equal(await page.locator('#petCodexCount').innerText(), '261 只 · 官方数据');
+await page.fill('#petSearch', '谛听');
+await page.waitForTimeout(100);
+assert.equal(await page.locator('#petCodexGrid .pet-tile').count(), 1);
+await page.locator('#petCodexGrid .pet-tile').first().click();
+assert.equal(await page.locator('#modalTitle').innerText(), '谛听');
+assert.match(await page.locator('#modalBody').innerText(), /观照万象/);
+await page.click('#detailUseBtn');
+assert.equal(await page.locator('.pet-name').innerText(), '谛听');
+assert.equal(await page.locator('#hero-pet-count').innerText(), '261');
+assert.ok((await page.evaluate(() => window.XYQ_SIM_APP.state.skills.length)) >= 3);
+ok('pet codex: filter 谛听 → detail → use (default example skills loaded)');
+
+// ---- skill codex ------------------------------------------------------------
+await page.click('.nav-btn[data-view="skills"]');
+assert.ok(await page.locator('#skillCodexGrid .skill-tile').count() > 10);
+await page.fill('#skillSearch', '高级连击');
+await page.waitForTimeout(100);
+assert.ok(await page.locator('#skillCodexGrid .skill-tile').count() >= 1);
+await page.locator('#skillCodexGrid button[data-action="skill-book"]').first().click();
+assert.equal(await page.locator('#selectedBookName').innerText(), '高级连击');
+ok('skill codex: search 高级连击 → 拿来打 → back to lab with book selected');
+
+// ---- clear + 0→1 100% --------------------------------------------------------
+await page.click('#clearBtn');
+assert.equal(await page.locator('#skillGrid .skill-card').count(), 0);
+assert.equal(await page.locator('#emptyBoard').isVisible(), true);
+await page.click('#openBookBtn');
+await page.fill('#pickerSearch', '必杀');
+await page.waitForTimeout(100);
+await page.locator('#pickerList .picker-item').first().click();
+assert.equal(await page.locator('#oddsNumber').innerText(), '100%');
+await page.click('#castBtn');
+assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.skills.length), 1);
+assert.match(await page.locator('#lastResult').innerText(), /没有遗忘，技能 \+1/);
+ok('empty board: 0→1 is 100%; first book adds a slot');
+
+// ---- rules + screenshots ----------------------------------------------------
+await page.click('.nav-btn[data-view="rules"]');
+assert.equal(await page.locator('#rulesProbabilityTable .probability-row').count(), 7);
+assert.equal(await page.locator('#conflictList .conflict-item').count(), 5);
+assert.match(await page.locator('#rulesProbabilityTable').innerText(), /5%/);
+assert.match(await page.locator('#conflictList').innerText(), /神佑复生/);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(450);
+await snap('screenshot-rules.png', false);
+
+await page.click('.nav-btn[data-view="pets"]');
+await page.fill('#petSearch', '');
+await page.locator('#petGroupFilters [data-pet-group="全部"]').click();
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(450);
+await snap('screenshot-pets.png', false);
+
+// mobile width check
+await page.setViewportSize({ width: 390, height: 844 });
+await page.click('.nav-btn[data-view="lab"]');
+await page.click('#resetExampleBtn');
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(450);
+const sw = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, inner: window.innerWidth }));
+assert.ok(sw.scroll <= sw.inner + 1, JSON.stringify(sw));
+await snap('screenshot-mobile.png', true);
+ok('rules view present; mobile 390px has no horizontal overflow');
+
+assert.deepEqual(errors, [], 'browser errors: ' + errors.join('\n'));
+console.log(`\nALL ${passed} E2E GROUPS PASSED · ${BASE}`);
+await browser.close();
