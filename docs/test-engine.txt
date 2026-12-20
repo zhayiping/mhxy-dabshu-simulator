@@ -1,0 +1,12 @@
+PASS catalog integrity / counts
+PASS noForgetProbability table
+PASS hard conflict families
+PASS preview validation
+PASS applyBook outcomes / no mutation
+PASS Monte Carlo geometric + deterministic seed
+PASS Monte Carlo 3→4 5% distribution
+PASS Monte Carlo empty -> target
+PASS Monte Carlo rejects impossible hard-conflict targets
+PASS Monte Carlo already matches target
+
+ALL 10 TEST GROUPS PASSED

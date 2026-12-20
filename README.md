@@ -134,6 +134,7 @@ SITE_URL=http://127.0.0.1:8765/ node scripts/e2e_test.mjs
 - `scripts/test_engine.mjs`：**10/10 组通过**（概率表、冲突、加格/替换边界、撤销不变性、固定种子蒙特卡洛、5%分布、不可能目标等）。
 - `scripts/e2e_test.mjs`：**10/10 组通过**（初始加载、打一本+撤销、参战 125/124 阈值、选书搜索、4 目标蒙特卡洛 1000 次、localStorage 刷新保持、谛听详情→上场、技能图鉴→拿来打、0→1=100%、规则页 + 390px 无横向溢出）。
 - 截图由 E2E 实测时生成：`docs/screenshot-lab.png`、`docs/screenshot-pets.png`、`docs/screenshot-rules.png`、`docs/screenshot-mobile.png`。
+- 完整验收记录、线上 Pages 状态与数据哈希：`docs/VERIFICATION.md`、`data/SHA256SUMS`。
 
 ## 重建数据（可选）
 
