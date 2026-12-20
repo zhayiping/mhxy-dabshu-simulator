@@ -1,0 +1,16 @@
+{
+  "name": "mhxy-dabshu-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "梦幻西游电脑版召唤兽打书模拟器（非官方，静态网页）",
+  "scripts": {
+    "test": "node scripts/test_engine.mjs",
+    "test:e2e": "node scripts/e2e_test.mjs",
+    "test:cases": "python3 scripts/validate_player_cases.py",
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1 --directory site"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

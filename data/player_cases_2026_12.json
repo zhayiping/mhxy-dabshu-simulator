@@ -1,0 +1,679 @@
+{
+  "asOf": "2026-12-20",
+  "title": "梦幻西游电脑版 · 玩家打书成功案例（2025–2026 为主）",
+  "method": "优先挑 B站 2025–2026 年有明确成功结果（成功/全红/到位/完成）的玩家视频和可读攻略；同时保留少量失败/混合案例。只读取公开标题、简介和已存档的攻略正文；未取得逐字稿，未逐帧核验，不把标题当官方概率。",
+  "case_count_note": "success = 明确成功；mixed = 达成可接受目标或不是全红；failure = 失败/循环；证据均为个案自述。",
+  "cases": [
+    {
+      "id": "PC01",
+      "case_type": "success",
+      "date": "2025-11-08",
+      "player": "旭旭宝宝 / 雪无",
+      "pet": "12技能吸血鬼",
+      "skill_count": 12,
+      "goal": "四吸收 + 耐攻 + 壁垒击破，全红",
+      "books_used": 18,
+      "cost_text": "最后小幸运循环约18本",
+      "outcome": "18本后成功打成全红；雪无事前估计最后要二三十本",
+      "tactic_tags": [
+        "缺什么补什么",
+        "最后蓝书长循环",
+        "预留预算"
+      ],
+      "lesson": "前段顺利也不能外推后段：只剩一本小幸运仍循环了18本。给最后几本留预算，别把‘马上好了’当停止条件。",
+      "source_refs": [
+        "bilibili:BV1Sm4wzGE9A",
+        "guide:17173_2025_18books"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1Sm4wzGE9A",
+        "https://xyq.17173.com/content/11082025/023743666.shtml"
+      ],
+      "evidence_level": "视频标题 + 17173 文字实录；未逐帧核对"
+    },
+    {
+      "id": "PC02",
+      "case_type": "success",
+      "date": "2026-06-18",
+      "player": "大司马（RkMissYou 切片）",
+      "pet": "12技能吸血鬼",
+      "skill_count": 12,
+      "goal": "全红",
+      "books_used": null,
+      "cost_text": "多次循环，打了30多分钟",
+      "outcome": "多次循环后成功",
+      "tactic_tags": [
+        "多次循环",
+        "长时间实录"
+      ],
+      "lesson": "12技能全红可能连续循环；成功标题背后通常是多次补书，不是一次入门。",
+      "source_refs": [
+        "bilibili:BV1Mejc6oEuG"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1Mejc6oEuG"
+      ],
+      "evidence_level": "视频标题自述；未逐字稿"
+    },
+    {
+      "id": "PC03",
+      "case_type": "success",
+      "date": "2026-06-04",
+      "player": "大司马",
+      "pet": "9技能雷鸟人",
+      "skill_count": 9,
+      "goal": "全红（包出单）",
+      "books_used": null,
+      "cost_text": "5.5亿包出；标题称最后赚3.9亿",
+      "outcome": "成功包出；盈利数字为标题自述",
+      "tactic_tags": [
+        "包出订单",
+        "高额成本",
+        "尾部收益"
+      ],
+      "lesson": "包出是风险定价，不是成功保证；赢利是结果不是方法。只照抄‘包出’而不算最坏情况会被尾部风险吞噬。",
+      "source_refs": [
+        "bilibili:BV11dEc6bEkq"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV11dEc6bEkq"
+      ],
+      "evidence_level": "视频标题自述；未见完整账单"
+    },
+    {
+      "id": "PC04",
+      "case_type": "success",
+      "date": "2026-03-09",
+      "player": "旭旭宝宝（二创切片）",
+      "pet": "15技能狂豹",
+      "skill_count": 15,
+      "goal": "全红",
+      "books_used": null,
+      "cost_text": "标题：光速全红",
+      "outcome": "成功全红",
+      "tactic_tags": [
+        "高技能数",
+        "顺风个案"
+      ],
+      "lesson": "15技能也有顺风全红，但这是高互动成功视频，不能被当平均成功率；同系列失败的片不在同一播放量里。",
+      "source_refs": [
+        "bilibili:BV1iBPDzPEmX"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1iBPDzPEmX"
+      ],
+      "evidence_level": "视频标题自述；未逐字稿"
+    },
+    {
+      "id": "PC05",
+      "case_type": "success",
+      "date": "2026-02-07",
+      "player": "大飞游戏解说u",
+      "pet": "8技能四赐福宠",
+      "skill_count": 8,
+      "goal": "8红 + 四赐福",
+      "books_used": null,
+      "cost_text": "系列日记第353天；成本未披露",
+      "outcome": "8红四赐福到位",
+      "tactic_tags": [
+        "四赐福",
+        "系列记录",
+        "长期投入"
+      ],
+      "lesson": "‘四赐福到位’是按天推进的长期工程；把成功当可复制捷径容易忽略之前的循环、胚子和失败尝试。",
+      "source_refs": [
+        "bilibili:BV1JJF7zYEQd"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1JJF7zYEQd"
+      ],
+      "evidence_level": "视频标题自述；系列中的一集"
+    },
+    {
+      "id": "PC06",
+      "case_type": "success",
+      "date": "2026-04-17",
+      "player": "大飞游戏解说u",
+      "pet": "四赐福宠（第三只）",
+      "skill_count": null,
+      "goal": "第三只全红四赐福",
+      "books_used": null,
+      "cost_text": "系列日记第369天；成本未披露",
+      "outcome": "第三只全红四赐福上书完成",
+      "tactic_tags": [
+        "四赐福",
+        "重复操作",
+        "成功系列"
+      ],
+      "lesson": "同一作者能连续做成多只，说明存在可重复的流程/预算，但无法从标题得知是方法、胚子质量还是长期试错。",
+      "source_refs": [
+        "bilibili:BV17XdzB1Ew1"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV17XdzB1Ew1"
+      ],
+      "evidence_level": "视频标题自述"
+    },
+    {
+      "id": "PC07",
+      "case_type": "success",
+      "date": "2025-12-18",
+      "player": "梦幻西游王豆豆",
+      "pet": "8红全力宠",
+      "skill_count": 8,
+      "goal": "第一只四赐福8红全力",
+      "books_used": null,
+      "cost_text": "从胚子、赐福到打书一条龙；成本未披露",
+      "outcome": "四赐福8红全力到位",
+      "tactic_tags": [
+        "四赐福",
+        "全力",
+        "胚子到打书一条龙"
+      ],
+      "lesson": "成功链路的起点是选胚子和赐福目标，不只是最后几本；‘打书’只是总成本的一段。",
+      "source_refs": [
+        "bilibili:BV1F7qEB5Ep2"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1F7qEB5Ep2"
+      ],
+      "evidence_level": "视频标题自述"
+    },
+    {
+      "id": "PC08",
+      "case_type": "success",
+      "date": "2026-06-05",
+      "player": "老魏打怪兽",
+      "pet": "7技能九色鹿",
+      "skill_count": 7,
+      "goal": "打书成功",
+      "books_used": null,
+      "cost_text": "未披露",
+      "outcome": "7技能九色鹿打书成功",
+      "tactic_tags": [
+        "特殊造型",
+        "中端技能数"
+      ],
+      "lesson": "7技能成功帖存在，但标题没给上书数和成本；不能只按技能数推算期望花费。",
+      "source_refs": [
+        "bilibili:BV1TY7r6CEgU"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1TY7r6CEgU"
+      ],
+      "evidence_level": "视频标题自述"
+    },
+    {
+      "id": "PC09",
+      "case_type": "success",
+      "date": "2025-11-23",
+      "player": "梦幻西游我是开心啊",
+      "pet": "8技能吸血鬼",
+      "skill_count": 8,
+      "goal": "全红",
+      "books_used": null,
+      "cost_text": "未披露",
+      "outcome": "8技能全红吸血鬼打书日记完成",
+      "tactic_tags": [
+        "个人日记",
+        "自述无技巧"
+      ],
+      "lesson": "作者自己说‘打书全是感情，没有技巧’——成功不能自动归因于位置论/时辰；要先承认运气和样本量。",
+      "source_refs": [
+        "bilibili:BV1oSUABxEkY"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1oSUABxEkY"
+      ],
+      "evidence_level": "视频标题+简介自述"
+    },
+    {
+      "id": "PC10",
+      "case_type": "success",
+      "date": "2025-03-29",
+      "player": "黑化次元心",
+      "pet": "7技能猫灵",
+      "skill_count": 7,
+      "goal": "全红",
+      "books_used": null,
+      "cost_text": "未披露",
+      "outcome": "自己打成7技能全红猫灵",
+      "tactic_tags": [
+        "自己动手",
+        "中端技能数"
+      ],
+      "lesson": "玩家自己操作也能成功；但这只是一条自述成功，不能用来说明“人人几本成”。",
+      "source_refs": [
+        "bilibili:BV1HHooY5EQV"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1HHooY5EQV"
+      ],
+      "evidence_level": "视频标题+简介自述"
+    },
+    {
+      "id": "PC11",
+      "case_type": "success",
+      "date": "2025-06-24",
+      "player": "疯不觉觉觉觉觉（五开起号系列）",
+      "pet": "蓝书合纵血攻",
+      "skill_count": null,
+      "goal": "低成本蓝书可用攻宠",
+      "books_used": null,
+      "cost_text": "蓝书；未披露具体金额",
+      "outcome": "第一只蓝书合纵血攻打书完成",
+      "tactic_tags": [
+        "蓝书",
+        "低成本",
+        "可用就停"
+      ],
+      "lesson": "不走全红的低成本路线也能成功：先定性价比目标，接受蓝书/套装补位。",
+      "source_refs": [
+        "bilibili:BV1i3KvzWEMW"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1i3KvzWEMW"
+      ],
+      "evidence_level": "视频标题自述"
+    },
+    {
+      "id": "PC12",
+      "case_type": "success",
+      "date": "2026-07-28",
+      "player": "在下牛大胆",
+      "pet": "变异召唤兽",
+      "skill_count": null,
+      "goal": "顶书",
+      "books_used": null,
+      "cost_text": "标题称大赚600万",
+      "outcome": "强行顶书后称大赚600万",
+      "tactic_tags": [
+        "变异顶书",
+        "低成本",
+        "行情个案"
+      ],
+      "lesson": "顶书是相对低价的改造路线；但‘赚600万’是当时行情/个案，不能当稳定收益模型。",
+      "source_refs": [
+        "bilibili:BV1rQ3P6VEBj"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1rQ3P6VEBj"
+      ],
+      "evidence_level": "视频标题自述；未见交易凭证"
+    },
+    {
+      "id": "PC13",
+      "case_type": "success",
+      "date": "2026-12-08",
+      "player": "小迪玩游戏",
+      "pet": "10技能须弥翼马",
+      "skill_count": 10,
+      "goal": "须弥法宠打书",
+      "books_used": null,
+      "cost_text": "未披露",
+      "outcome": "简介称‘小迪打书站起来了’（自述成功，未说全红）",
+      "tactic_tags": [
+        "须弥",
+        "中高技能数",
+        "自述成功"
+      ],
+      "lesson": "视频标题没有给出全红和本数，只能作定性成功案例；不要把简介当账单。",
+      "source_refs": [
+        "bilibili:BV1hPk9ztE6T"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1hPk9ztE6T"
+      ],
+      "evidence_level": "视频标题+简介自述；结果由简介推断"
+    },
+    {
+      "id": "PC14",
+      "case_type": "success",
+      "date": "2026-12-14",
+      "player": "pcw512503336",
+      "pet": "8技能须弥蝴蝶仙子",
+      "skill_count": 8,
+      "goal": "全红",
+      "books_used": null,
+      "cost_text": "未披露",
+      "outcome": "称稳健打成8技能全红须弥蝴蝶仙子",
+      "tactic_tags": [
+        "须弥",
+        "8技能",
+        "近期案例"
+      ],
+      "lesson": "近期仍有8技能全红成功案例，但视频没有给出成本/过程，无法据此估计成功率。",
+      "source_refs": [
+        "bilibili:BV17jCQzvEqU"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV17jCQzvEqU"
+      ],
+      "evidence_level": "视频标题+简介自述"
+    },
+    {
+      "id": "PC15",
+      "case_type": "success",
+      "date": "2026-08-25",
+      "player": "梦幻西游王随意",
+      "pet": "未说明",
+      "skill_count": null,
+      "goal": "全红",
+      "books_used": 1,
+      "cost_text": "标题：一本书没掉直接全红",
+      "outcome": "极端好运：一本不掉直接全红",
+      "tactic_tags": [
+        "极端好运",
+        "幸存者",
+        "不可复制"
+      ],
+      "lesson": "这种‘一本书直接全红’是尾部好运，不能作为策略证据；“有技术”这种反问恰好提醒我们要看分母。",
+      "source_refs": [
+        "bilibili:BV1cwhG6JEvb"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1cwhG6JEvb"
+      ],
+      "evidence_level": "视频标题自述；太异常，不作为方法证据"
+    },
+    {
+      "id": "PC16",
+      "case_type": "success",
+      "date": "2022-04-19",
+      "player": "官网栏目·玩家实录",
+      "pet": "7技能须弥野生黑熊精",
+      "skill_count": 7,
+      "goal": "四法书（高法暴/高法波/高魔心/高法连），非强迫全红",
+      "books_used": 4,
+      "cost_text": "4本；认证后额外慧根",
+      "outcome": "4本依次没掉主技能，达到四法书后停手；剩弱点",
+      "tactic_tags": [
+        "法宠认证",
+        "四法书停手",
+        "目标导向",
+        "一本不掉"
+      ],
+      "lesson": "先定可接受目标（四法书），不追全红；4本一本不掉的运气不可复制，但‘达标即停’是可借鉴的决策规则。",
+      "source_refs": [
+        "guide:official_2022_ditingone"
+      ],
+      "source_urls": [
+        "https://xyq.163.com/hot/20220419/12783_1013514.html"
+      ],
+      "evidence_level": "官网玩家实录全文；仍为个案"
+    },
+    {
+      "id": "PC17",
+      "case_type": "success",
+      "date": "2022-05-04",
+      "player": "官网栏目·玩家实录",
+      "pet": "10技能力劈吸血鬼",
+      "skill_count": 10,
+      "goal": "全红，保力劈华山",
+      "books_used": 10,
+      "cost_text": "约10本无循环",
+      "outcome": "10本无循环，全红",
+      "tactic_tags": [
+        "力劈",
+        "补低书",
+        "全程顺风",
+        "幸存者"
+      ],
+      "lesson": "10本无循环是极端顺利案例；作者记录了个别掉书顺序，但不能从中推出‘位置论稳成’，更不能当期望。",
+      "source_refs": [
+        "guide:official_2022_lipi_nocycle"
+      ],
+      "source_urls": [
+        "https://xyq.163.com/hot/20220504/12783_1015886.html"
+      ],
+      "evidence_level": "官网玩家实录全文"
+    },
+    {
+      "id": "PC18",
+      "case_type": "success",
+      "date": "2013-09-16",
+      "player": "官网栏目·玩家投稿",
+      "pet": "10技能力劈豹子",
+      "skill_count": 10,
+      "goal": "力劈全红/可用",
+      "books_used": 8,
+      "cost_text": "8本；中途高驱/高必被顶",
+      "outcome": "8本后核心到位，带高神套收手，称‘稳妥妥的成了’",
+      "tactic_tags": [
+        "套装补缺",
+        "达标停止",
+        "改书循环"
+      ],
+      "lesson": "成功不是把每格都打成红：核心技能到位、套装能补缺口就能收手；也有掉高必/高偷的循环过程。",
+      "source_refs": [
+        "guide:official_2013_lipi_live"
+      ],
+      "source_urls": [
+        "https://xyq.163.com/fan/jt/2013/9/16/4974_393775.html"
+      ],
+      "evidence_level": "官网玩家实录全文；2013年旧案例，仅作经验"
+    },
+    {
+      "id": "PC19",
+      "case_type": "mixed",
+      "date": "2022-09-06",
+      "player": "官网栏目·玩家实录",
+      "pet": "10技能观照谛听",
+      "skill_count": 10,
+      "goal": "补须弥真言，尽量保观照+四系群法",
+      "books_used": 5,
+      "cost_text": "5本补书；地狱/泰山/水漫反复顶",
+      "outcome": "未全红；最后补水漫金山掉高进击法暴后收手，保住双特殊",
+      "tactic_tags": [
+        "谛听",
+        "双特殊",
+        "可接受结果",
+        "及时收手"
+      ],
+      "lesson": "双特殊补书时反复掉群法也要停：再打就是拿观照/须弥冒险。没有‘稳妥补书’，只有设好可接受结果。",
+      "source_refs": [
+        "guide:official_2022_diting"
+      ],
+      "source_urls": [
+        "https://xyq.163.com/20220907/4999_1041232.html"
+      ],
+      "evidence_level": "官网玩家实录全文；非全红‘混合成功’"
+    },
+    {
+      "id": "F01",
+      "case_type": "failure",
+      "date": "2026-12-10",
+      "player": "梦幻西游葫芦兄弟",
+      "pet": "4只须弥宠",
+      "skill_count": null,
+      "goal": "须弥打书",
+      "books_used": null,
+      "cost_text": "标题自述血本连打",
+      "outcome": "4只中3负1胜",
+      "tactic_tags": [
+        "失败对照",
+        "小样本",
+        "成功率"
+      ],
+      "lesson": "同一个作者连打4只，只有1只成功；若只看‘成功’视频，会把1/4的小样本误读成高成功率。",
+      "source_refs": [
+        "bilibili:BV1wpCqzNEt5"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1wpCqzNEt5"
+      ],
+      "evidence_level": "视频标题自述；非完整实验"
+    },
+    {
+      "id": "F02",
+      "case_type": "failure",
+      "date": "2025-10-20",
+      "player": "我在梦幻当牛马",
+      "pet": "6技能猫灵",
+      "skill_count": 6,
+      "goal": "从高驱蓝书改追连善",
+      "books_used": null,
+      "cost_text": "自述多花3000多R",
+      "outcome": "改书后成本超预算，红温",
+      "tactic_tags": [
+        "改书",
+        "成本失控",
+        "止损"
+      ],
+      "lesson": "最初只要蓝书高驱；被水友劝说追连善，多花3000多R。上桌前先写终止条件，不要临场升级目标。",
+      "source_refs": [
+        "bilibili:BV124sNziEuJ"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV124sNziEuJ"
+      ],
+      "evidence_level": "视频标题+简介自述"
+    },
+    {
+      "id": "F03",
+      "case_type": "failure",
+      "date": "2026-06-17",
+      "player": "大司马（切片悍匪）",
+      "pet": "善恶犀牛",
+      "skill_count": null,
+      "goal": "3.5亿接手善恶打书",
+      "books_used": null,
+      "cost_text": "3.5亿",
+      "outcome": "打废；老板称零成本喜提全红宝宝（标题叙事）",
+      "tactic_tags": [
+        "贵特殊",
+        "打废",
+        "尾部风险"
+      ],
+      "lesson": "3.5亿金额的贵胚也会打废。只传播成功帖会产生‘贵书也能保’的错觉；先算归零承受力。",
+      "source_refs": [
+        "bilibili:BV1UVLX6MEop"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1UVLX6MEop"
+      ],
+      "evidence_level": "视频标题自述"
+    },
+    {
+      "id": "F04",
+      "case_type": "failure",
+      "date": "2025-11-21",
+      "player": "梦幻西游马虎",
+      "pet": "未说明",
+      "skill_count": null,
+      "goal": "打书",
+      "books_used": null,
+      "cost_text": "标题称万元循环",
+      "outcome": "万元循环，未按预期结束",
+      "tactic_tags": [
+        "万元循环",
+        "尾部成本",
+        "止损"
+      ],
+      "lesson": "成本尾部可以远高于直觉；预算不是只看一次书价，而是看循环次数尾部。",
+      "source_refs": [
+        "bilibili:BV1VvUVB2Eyk"
+      ],
+      "source_urls": [
+        "https://www.bilibili.com/video/BV1VvUVB2Eyk"
+      ],
+      "evidence_level": "视频标题自述"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "P01",
+      "statement": "成功案例中反复出现的可操作点，是‘先定可接受集合/停手线’，而不是某个固定技能位或时辰。",
+      "strength": "经验归纳（中等）",
+      "case_ids": [
+        "PC01",
+        "PC16",
+        "PC18",
+        "PC19",
+        "PC11"
+      ],
+      "action": "开打前写清‘必须保留/可以接受/何时收手’，达标即停；不要用‘再来一本就好了’替代边界。",
+      "caveat": "来自玩家自述的决策总结，不是对照实验；不能证明收手会提高单次成功率。"
+    },
+    {
+      "id": "P02",
+      "statement": "全红/四赐福成功常见于长期系列（第N只/第N天），而不是一次无循环。",
+      "strength": "经验归纳（中等）",
+      "case_ids": [
+        "PC01",
+        "PC02",
+        "PC05",
+        "PC06",
+        "PC07"
+      ],
+      "action": "把胚子、赐福、打书、套装和循环补书算成一个总预算包；不要按‘只剩一本’估总价。",
+      "caveat": "系列视频自然会偏向展示成功集；失败和放弃的集数也要计入分母。"
+    },
+    {
+      "id": "P03",
+      "statement": "最后留一本小蓝书/低书可能是最长的循环源。",
+      "strength": "个案+共识（中等）",
+      "case_ids": [
+        "PC01",
+        "PC02",
+        "PC08",
+        "PC17"
+      ],
+      "action": "若只剩难看的小蓝书，先比较‘忍/带套装’与‘继续追’的预算；给它预留充足上限。",
+      "caveat": "‘小幸运’18本是个案；不是所有蓝书都难掉，也不能反推某位置。"
+    },
+    {
+      "id": "P04",
+      "statement": "带特殊/高价值书时，每多打一本就多暴露一次；成功的少数并不证明有‘保特殊’方法。",
+      "strength": "经验归纳（较强方向，无数值）",
+      "case_ids": [
+        "PC19",
+        "F03",
+        "F04",
+        "PC01"
+      ],
+      "action": "先估计‘掉特殊后’不可承受的结果；愿意承担才上书；不要追加到超出归零承受力。",
+      "caveat": "我们没有官方逐技能权重；任何‘特殊更易掉/更不易掉’的精确说法都未证实。"
+    },
+    {
+      "id": "P05",
+      "statement": "低成本/蓝书/顶书路线也存在成功，目标是‘可用’不是‘全红’。",
+      "strength": "经验归纳（中等）",
+      "case_ids": [
+        "PC11",
+        "PC12",
+        "PC16",
+        "PC18"
+      ],
+      "action": "对预算有限的号，先定性价比配置（蓝书+套装/认证）；把省下的预算留给下一只胚子。",
+      "caveat": "样本是愿意发视频的玩家；有大量安静失败的蓝书尝试没有出现在搜索台上。"
+    },
+    {
+      "id": "P06",
+      "statement": "成功叙事有明显幸存者偏差：同一作者也有失败，同一个视频也可能只展示成功那一只。",
+      "strength": "直接反例（强提醒）",
+      "case_ids": [
+        "F01",
+        "F02",
+        "F03",
+        "F04",
+        "PC15"
+      ],
+      "action": "计算个人预算时用悲观锚点：默认会循环、默认贵书会掉；不要用头部主播的成功率当自己的期望。",
+      "caveat": "F01是4只的小样本；它只能说明‘成功帖之外有失败’，不能给出总体成功率。"
+    },
+    {
+      "id": "P07",
+      "statement": "‘顺风/光速/一本不掉’属于尾部好运，不应进策略；成功帖给出的教材顺序也不能直接复现。",
+      "strength": "证据质量提醒",
+      "case_ids": [
+        "PC04",
+        "PC15",
+        "PC17",
+        "PC18"
+      ],
+      "action": "看到‘几本必成/光速全红’先找分母：失败集在哪里？总样本多少？有没有事前记录？",
+      "caveat": "我们未取得所有成功/失败视频的完整样本，只能用少量可核验的失败对照来纠偏。"
+    }
+  ]
+}
