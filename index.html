@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0d1513">
+  <title>打书推演台 · 梦幻西游电脑版召唤兽打书模拟器</title>
+  <meta name="description" content="基于《梦幻西游》电脑版官方数据与玩家案例：271只召唤兽（261官方+10前瞻）、603个去重技能，支持打书模拟、概率揭示、硬冲突校验与目标达成蒙特卡洛。">
+  <link rel="canonical" href="https://zhayiping.github.io/mhxy-dabshu-simulator/">
+  <meta property="og:title" content="打书推演台 · 梦幻西游电脑版召唤兽打书模拟器">
+  <meta property="og:description" content="把下一本书，打在概率上。271只召唤兽（含10只开发测试前瞻）、603个技能，非官方概率模拟器。">
+  <meta property="og:url" content="https://zhayiping.github.io/mhxy-dabshu-simulator/">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d1714'/%3E%3Cpath d='M16 18h32v28H16z' fill='none' stroke='%23e7c66b' stroke-width='2'/%3E%3Cpath d='M22 24h20M22 31h20M22 38h13' stroke='%23e7c66b' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#lab">跳到推演台</a>
+<div class="ambient ambient-a" aria-hidden="true"></div>
+<div class="ambient ambient-b" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="topbar">
+    <a class="brand" href="#lab" data-view-link="lab" aria-label="打书推演台 首页">
+      <span class="brand-seal" aria-hidden="true">书</span>
+      <span class="brand-text"><strong>打书推演台</strong><small>梦幻西游电脑版 · 召唤兽技能实验室</small></span>
+    </a>
+    <nav class="main-nav" aria-label="主导航">
+      <button class="nav-btn is-active" type="button" data-view="lab" aria-current="page">推演台</button>
+      <button class="nav-btn" type="button" data-view="pets">召唤兽图鉴</button>
+      <button class="nav-btn" type="button" data-view="skills">技能图鉴</button>
+      <button class="nav-btn" type="button" data-view="cases">玩家案例</button>
+      <button class="nav-btn" type="button" data-view="rules">规则与假设</button>
+    </nav>
+    <div class="data-stamp" title="官方 gSync 数据 op_time：2026-12-15 08:30:02（version 2299）；2026-12-18 时间服开发测试前瞻 10 只">
+      <span class="dot"></span><span>官方 12-15</span><b>+ 前瞻 10</b>
+    </div>
+  </div>
+</header>
+
+<main id="app">
+  <section id="lab" class="view view-lab" data-view-panel="lab">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">FANTASY WESTWARD JOURNEY <span>·</span> 电脑版</p>
+        <h1>把下一本书，<br><em>打在概率上。</em></h1>
+        <p class="lede">从 271 只召唤兽（261 官方 + 10 只时间服开发测试前瞻）与 603 个去重技能名出发，推演每一次学习、加格与顶替。规则公示、玩家案例与玄学分开处理，随机结果也不必靠感觉。</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" type="button" data-quickstart="example">用一个例子开始 <span aria-hidden="true">→</span></button>
+          <button class="btn btn-ghost" type="button" data-view-link="rules">先看规则与假设</button>
+        </div>
+      </div>
+      <div class="hero-panel" aria-label="数据概况">
+        <div class="hero-orbit" aria-hidden="true"><span></span><i></i></div>
+        <p class="hero-panel-label">TODAY'S TABLE</p>
+        <div class="hero-number"><span id="hero-pet-count">271</span><small>只召唤兽 <em class="hero-preview-tag">含10只前瞻</em></small></div>
+        <div class="hero-mini-grid">
+          <div><b id="hero-skill-count">603</b><span>去重技能</span></div>
+          <div><b id="hero-related-count">211</b><span>召唤兽相关</span></div>
+          <div><b>125</b><span>参战分级线</span></div>
+        </div>
+        <p class="hero-footnote">官方 gSync 2026-12-15（v2299）<span>·</span>前瞻 2026-12-18</p>
+      </div>
+    </div>
+
+    <section class="update-banner" aria-label="2026-12-20 数据复核更新">
+      <div>
+        <p class="update-kicker">2026-12-20 复核更新 <span>·</span> 时间服 · 2027 资料片「筑梦成家」</p>
+        <p>新增 <strong>10 只开发测试前瞻</strong>（65–175级）：特处士65级三必带、草还丹/金击子105级稀有、寅将军125级·飞升、玉净瓶175级带「源源不绝」、五德星君175级·化圣带「克敌五行」。官方 gSync 仍为 12-15 / v2299，这 10 只单独标为“前瞻”，不混入官方 261。</p>
+        <p>已与 12-18 官方前瞻和 12-16 玩家图鉴互核；12-16 12:00–12-22 08:00 开发测试，预计 12-29 全服。畅玩服新宠未纳入。</p>
+      </div>
+      <button class="btn btn-ghost btn-small" type="button" data-goto-preview>查看10只前瞻 →</button>
+    </section>
+
+    <div class="lab-layout">
+      <aside class="panel pet-panel" aria-label="召唤兽选择">
+        <div class="panel-kicker"><span>01</span> 选一只召唤兽</div>
+        <div id="petCard" class="pet-card"><div class="skeleton"></div></div>
+        <div class="pet-panel-actions">
+          <button id="changePetBtn" class="btn btn-small btn-ghost" type="button">更换召唤兽</button>
+          <button id="randomInitialBtn" class="btn btn-small btn-ghost" type="button" title="教学用的随机初态，不代表游戏真实捕获概率">随机初态</button>
+        </div>
+        <div class="tiny-rule"></div>
+        <div class="suggest-head"><span>这只召唤兽可能带的技能</span><small>点击加入当前</small></div>
+        <div id="petSkillChips" class="chip-cloud" aria-label="召唤兽可能携带技能"></div>
+        <div class="pet-panel-footer">
+          <button id="loadInitialBtn" class="text-btn" type="button">载入它的初始技能</button>
+          <button id="clearBtn" class="text-btn text-btn-danger" type="button">清空台面</button>
+        </div>
+      </aside>
+
+      <section class="panel board-panel" aria-label="当前打书台">
+        <div class="board-head">
+          <div>
+            <div class="panel-kicker"><span>02</span> 当前技能台</div>
+            <h2 id="boardTitle">技能卡 <span id="slotMeta">0 / 4</span></h2>
+          </div>
+          <div class="board-head-actions">
+            <button id="undoBtn" class="btn btn-small btn-ghost" type="button" disabled>↩ 撤销一步</button>
+            <button id="resetExampleBtn" class="btn btn-small btn-ghost" type="button">重置示例</button>
+          </div>
+        </div>
+        <div id="skillGrid" class="skill-grid" aria-live="polite"></div>
+        <div id="emptyBoard" class="empty-board" hidden>
+          <div class="empty-rune">空</div>
+          <h3>台面是空的</h3>
+          <p>先载入这只召唤兽的初始技能，或从“选一本兽诀”开始：第一本必定学会，0 → 1 是 100%。</p>
+        </div>
+
+        <div class="book-dock" aria-label="选择要打的魔兽要诀">
+          <button id="openBookBtn" class="book-slot" type="button">
+            <span class="book-icon" aria-hidden="true">诀</span>
+            <span class="book-slot-copy"><small>选择下一本 · 搜 603 个技能</small><strong id="selectedBookName">还没有选书</strong></span>
+            <span class="book-slot-arrow" aria-hidden="true">⌕</span>
+          </button>
+          <button id="castBtn" class="btn btn-gold btn-cast" type="button" disabled>打这本书</button>
+        </div>
+
+        <div id="previewBox" class="preview-box" aria-live="polite"></div>
+        <div id="lastResult" class="last-result" aria-live="polite" hidden></div>
+      </section>
+
+      <aside class="panel odds-panel" aria-label="概率与目标">
+        <div class="panel-kicker"><span>03</span> 读一下概率</div>
+        <div class="odds-card" id="oddsCard">
+          <div class="odds-main"><span id="oddsNumber">—</span><small>本次加格概率</small></div>
+          <div class="odds-side"><span id="replaceNumber">—</span><small>顶替已有技能</small></div>
+          <div class="odds-bar" aria-hidden="true"><i id="oddsBarFill"></i></div>
+        </div>
+        <p id="oddsSentence" class="odds-sentence">选择一本兽诀后显示本次概率。</p>
+        <div class="carry-row">
+          <label for="carryInput">参战等级（用于阈值试算）</label>
+          <div class="carry-control"><input id="carryInput" type="number" min="0" max="175" step="1" value="45" inputmode="numeric"><span>级</span></div>
+        </div>
+        <p class="microcopy">阈值：3 个技能时，<b>&lt;125</b> 才是 5% 加格；<b>≥125</b> 不会加格。4 格以上必定顶替一本。</p>
+
+        <hr class="hairline">
+
+        <div class="target-head">
+          <div><div class="panel-kicker"><span>04</span> 目标与批量推演</div><h3>你最终想留下的技能</h3></div>
+          <button id="addTargetBtn" class="btn btn-small btn-ghost" type="button">+ 加目标</button>
+        </div>
+        <p class="microcopy">目标 = 最终要同时存在的<strong>完整</strong>技能集合，不只是缺的那一本。点技能卡的 ★ 也可以切换。</p>
+        <div id="targetList" class="mini-chips"></div>
+        <div class="target-actions">
+          <button id="lockCurrentBtn" class="text-btn" type="button">目标 = 当前全部</button>
+          <button id="clearTargetsBtn" class="text-btn" type="button">清空目标</button>
+        </div>
+        <div class="mc-controls">
+          <label>每局上限 <select id="maxBooksSelect"><option>50</option><option>100</option><option selected>200</option><option>300</option></select> 本</label>
+          <label>模拟 <select id="trialSelect"><option value="500">500</option><option value="1000" selected>1000</option><option value="2000">2000</option><option value="5000">5000</option></select> 次</label>
+        </div>
+        <button id="runMonteCarloBtn" class="btn btn-outline btn-block" type="button" disabled>模拟到达目标</button>
+        <div id="mcResult" class="mc-result" aria-live="polite" hidden></div>
+
+        <hr class="hairline">
+
+        <div class="history-head"><div class="panel-kicker"><span>05</span> 操作记录</div><span id="historyCount" class="history-count">0 步</span></div>
+        <ol id="historyList" class="history-list"></ol>
+      </aside>
+    </div>
+
+    <div class="model-note">
+      <span class="note-mark" aria-hidden="true">i</span>
+      <p><strong>先读这句：</strong>这是非官方概率模拟器。加格概率来自 2025 年游戏内“规则公示”截图；官方未公布“顶替时具体掉哪一本”的分布，本模拟器默认按<strong>每本已有技能等概率</strong>抽样。位置论/时辰论不建模。结果用于理解概率，不是消费建议。</p>
+      <button class="link-btn" type="button" data-view-link="rules">完整边界 →</button>
+    </div>
+  </section>
+
+  <section id="pets" class="view" data-view-panel="pets" hidden>
+    <div class="section-heading">
+      <div><p class="eyebrow">BESTIARY <span>·</span> 271 ENTRIES / 261 OFFICIAL + 10 PREVIEW</p><h1>召唤兽图鉴</h1><p class="lede">261 只官方 gSync 召唤兽 + 10 只 2026-12 时间服开发测试前瞻：参战等级、初始/可能/必带技能与获取场景。点击一只，把它带上推演台。</p></div>
+      <div class="heading-aside" id="petCodexCount"></div>
+    </div>
+    <div class="codex-toolbar">
+      <label class="search-field"><span class="sr-only">搜索召唤兽</span><span aria-hidden="true">⌕</span><input id="petSearch" type="search" placeholder="搜名字、技能、场景，例如：雷鸟人 / 须弥 / 鬼市" autocomplete="off"></label>
+      <div id="petGroupFilters" class="filter-chips" role="group" aria-label="按类型筛选"></div>
+    </div>
+    <div id="petCodexGrid" class="pet-grid"></div>
+    <div class="load-more-wrap"><button id="petLoadMore" class="btn btn-outline" type="button">加载更多</button><span id="petShownCount"></span></div>
+  </section>
+
+  <section id="skills" class="view" data-view-panel="skills" hidden>
+    <div class="section-heading">
+      <div><p class="eyebrow">SKILL ATLAS <span>·</span> 603 NAMES / 693 OFFICIAL IDS</p><h1>技能图鉴</h1><p class="lede">603 个去重技能名（602 官方 + 1 个前瞻新增“源源不绝”；693 条官方描述记录）。按“召唤兽相关 / 经典兽诀 / 超级技能”筛选，读懂每个技能再来谈打书。</p></div>
+      <div class="heading-aside" id="skillCodexCount"></div>
+    </div>
+    <div class="codex-toolbar">
+      <label class="search-field"><span class="sr-only">搜索技能</span><span aria-hidden="true">⌕</span><input id="skillSearch" type="search" placeholder="搜技能名、效果、技能家族，例如：连击 / 否定信仰 / 法术波动" autocomplete="off"></label>
+      <div id="skillFilters" class="filter-chips" role="group" aria-label="按技能范围筛选"></div>
+    </div>
+    <div id="skillCodexGrid" class="skill-codex-grid"></div>
+    <div class="load-more-wrap"><button id="skillLoadMore" class="btn btn-outline" type="button">加载更多</button><span id="skillShownCount"></span></div>
+  </section>
+
+  <section id="cases" class="view" data-view-panel="cases" hidden>
+    <div class="section-heading">
+      <div><p class="eyebrow">PLAYER CASES <span>·</span> SUCCESS, FAILURE &amp; STOP LOSS</p><h1>玩家成功案例</h1><p class="lede">23 条 2025–2026 玩家成功/混合/失败案例、7 条经验归纳。只看公开标题、简介、已存实录——未逐字稿、未逐帧；成功帖是经验，不是概率表。</p></div>
+      <div class="heading-aside" id="caseSummary">18 成功 · 1 混合 · 4 失败</div>
+    </div>
+    <div class="model-note"><span class="note-mark" aria-hidden="true">i</span><p><strong>先读这句：</strong>成功案例能借的是<strong>止损线、预算尾部、达标即停</strong>，不能拿来算官方掉率或平均花费。同库故意保留 4 条失败对照：4只须弥3负1胜、6技能猫灵追连善多花3000R、3.5亿善恶打废、万元循环。来源为 B站标题/简介、官方玩家实录与 17173 实录；<a class="link-btn" href="https://github.com/zhayiping/mhxy-dabshu-simulator/blob/main/docs/UPDATE_2026-12-20.md" target="_blank" rel="noopener">完整记录 ↗</a></p></div>
+    <div class="case-block-head"><h2>7 条经验模式</h2><span>P01–P07 · 每一条都有边界</span></div>
+    <div id="casePatterns" class="pattern-grid"></div>
+    <div class="case-block-head"><h2>23 条案例表</h2><span>日期 · 玩家/来源 · 宠物 · 结果 · 教训</span></div>
+    <div id="caseFilters" class="filter-chips case-filters" role="group" aria-label="按案例结果筛选"></div>
+    <div id="caseList" class="case-grid"></div>
+  </section>
+
+  <section id="rules" class="view" data-view-panel="rules" hidden>
+    <div class="section-heading">
+      <div><p class="eyebrow">RULES &amp; ASSUMPTIONS <span>·</span> READ BEFORE ROLLING</p><h1>规则与假设</h1><p class="lede">哪些是官方规则，哪些是流行玄学，哪些只是本模拟器为了能计算而做的假设——全部摊开讲。</p></div>
+      <div class="heading-aside"><span class="seal seal-small">非官方</span></div>
+    </div>
+
+    <div class="rules-layout">
+      <article class="panel rule-feature">
+        <div class="panel-kicker"><span>RULE 01</span> 加格的真实概率</div>
+        <h2>“不遗忘”，就是加一格。</h2>
+        <p>对不冲突的技能使用魔兽要诀必定学习成功；随后判断本次是否不遗忘。官方公示的概率只跟<strong>学习前技能数</strong>和<strong>参战等级</strong>有关：</p>
+        <div id="rulesProbabilityTable" class="probability-table"></div>
+        <figure class="rule-evidence"><a href="assets/rules_book_probability_2025.jpg" target="_blank" rel="noopener"><img src="assets/rules_book_probability_2025.jpg" alt="游戏内规则公示截图：0/1/2/3技能的不遗忘概率" loading="lazy"></a><figcaption>游戏内“规则公示”原图（2025-04-30 酸游文章转引）。点击查看大图。</figcaption></figure>
+        <p class="source-line">来源：游戏内“规则公示”截图（2025-04-30 酸游文章转引，截图在本地知识库）；官方 2009-01 公告补充了 &lt;125 / ≥125 的 3→4 门槛。2026-12-20 再次核对，官方 gSync 仍是 2026-12-15 的 v2299，未见加格概率方案更改。</p>
+        <div class="callout callout-gold"><strong>没有“第 N 本必成”。</strong><span>若把 3→4 的 5% 当成独立单次概率，20 本内成功至少一次约 64.2%，40 本约 87.1%——仍不是保底。</span></div>
+      </article>
+
+      <article class="panel rule-feature">
+        <div class="panel-kicker"><span>RULE 02</span> 不能靠玄学</div>
+        <h2>位置、时辰、服务器维护？</h2>
+        <p>社区有大量“当前图 / 队伍图 / 前推后推 / 卡位跳位”的教程，也有反方拆解主播话术的系列文章。双方都缺公开可复现的对照数据。</p>
+        <div class="verdict-chip verdict-contested">CONTROVERSIAL · 不是确定性规则</div>
+        <p>本模拟器<strong>不实现</strong>位置、时辰、周二维护、放宠室、交易、AI、古埃及等加权；它们没有被纳入官方公示，也不应当作为预算依据。</p>
+        <p class="source-line">相关证据与争议：本地知识库 claims K03–K05、“打书专题”1–3 与 17173/3DM 位置论材料。</p>
+      </article>
+
+      <article class="panel rule-feature rule-wide">
+        <div class="panel-kicker"><span>RULE 03</span> 硬互斥 ≠ 排序异常</div>
+        <h2>“冲突”这个词，至少有两种意思。</h2>
+        <p>本模拟器只执行<strong>已核实的硬互斥</strong>——这些技能不能共存/不能直接赋予。下列是数据中内置的冲突家族；未列入不代表连其余技能都可任意共存。</p>
+        <div id="conflictList" class="conflict-list"></div>
+        <p class="source-line">来源：官方 2009-02-24 维护公告（鬼魂/神佑）；17173 转官方论坛 2024-12-11 冲突整理（否定信仰、天狐之舞与信仰类）。</p>
+        <div class="callout"><strong>另一类“冲突”只是排序异常。</strong><span>比如“再生和须弥冲突”说的是同存时顺序不整齐，不是不能共存，也不能推出“必掉须弥”。</span></div>
+      </article>
+
+      <article class="panel rule-feature">
+        <div class="panel-kicker"><span>ASSUMPTION 01</span> 本模拟器的抽样假设</div>
+        <h2>顶替时，掉哪一本？</h2>
+        <p>官方公示只说“学习成功后，消失一个学习前已拥有的技能”，<strong>没有公布逐个技能的选中概率</strong>。本模拟器选择最简单透明的假设：</p>
+        <blockquote class="assumption-quote">从当前已有的 N 个技能中等概率抽一个来顶替。</blockquote>
+        <p>这是“可计算”的假设，不是官方声明。真实游戏若有权重/隐藏规则，本模拟器的数字会变；你可以把它当作理解随机性的教学盘。</p>
+        <p class="source-line">2026-12-20 复核：未发现逐技能概率表；2026-10-23 新浪黑猫有玩家投诉要求公示“各技能被覆盖的概率、覆盖规则、是否存在差异化权重或优先级”，状态仍处理中。投诉是单方陈述，不证明有隐藏权重，但“逐技能概率已经公开”不成立。</p>
+      </article>
+
+      <article class="panel rule-feature">
+        <div class="panel-kicker"><span>ASSUMPTION 02</span> 没有建模的部分</div>
+        <h2>这个模拟器不做什么？</h2>
+        <ul class="tick-list">
+          <li>不模拟赐福、超级兽诀专属规则与超级技能上限</li>
+          <li>不模拟法术认证、套装、内丹、孩子系统</li>
+          <li>不模拟价格、服务器行情、藏宝阁与交易税</li>
+          <li>不模拟“成品改书 / 回炉”“先蓝后红”等策略收益</li>
+          <li>不把主播经验帖或位置论当确定性规则</li>
+          <li>不预测未来版本的新技能与新公式</li>
+        </ul>
+        <p class="source-line">超级兽诀在本器里只当作一个普通技能做“单次打书概率”演示；真实超级兽诀有额外获得与上限规则，请以游戏内说明为准。</p>
+        <div class="callout callout-gold"><strong>官方例外：法术召唤兽认证。</strong><span>拥有雷击/落岩/水攻/烈火/奔雷咒/泰山压顶/水漫金山/地狱烈火/上古灵符之一的召唤兽可找花果山老马猴认证；认证后的“天赋技能”在打书时不受影响，神兽不能认证。本器尚未建模这个流程，<strong>已认证法宠不要套用本器等概率结果</strong>。官方没有所谓“特殊技能锁”。</span></div>
+      </article>
+
+      <article class="panel rule-feature rule-wide">
+        <div class="panel-kicker"><span>2026-12-18</span> 本轮联网复核 · 2027 资料片前瞻</div>
+        <h2>10只来自「筑梦成家」的开发测试新宠</h2>
+        <p>官方 gSync 仍是 <strong>2026-12-15 / v2299</strong>，尚未更新到时间服 12-16 开发测试新增的 10 只。官方 12-18/19 前瞻确认：10 只覆盖 65–175 级；官方 12-15 公告写明测试窗口为 12-16 12:00–12-22 08:00，17173 前瞻称 12-29 全服。以下单独作为 <strong>preview=true</strong> 层，未混入官方 261 只。</p>
+        <ul class="tick-list">
+          <li><strong>特处士</strong>（65级，普通）：必带势如破竹/弱点雷/感知；可带高级防御/偷袭。开发测试二手数据攻资1440、成长1.224。</li>
+          <li><strong>草还丹 / 金击子</strong>（105级，稀有，无必带）：前者带万物之灵（木），后者带力大无穷（金）；心得“共生”联动，本器不建模心得。</li>
+          <li><strong>寅将军</strong>（125级·飞升，普通）：必带强力/否定信仰；可带高级独行/高级反击/夜战。参战125按现行规则不能从3顶到4。</li>
+          <li><strong>玉净瓶</strong>（175级·渡劫，普通）：必带高级慧根；可带<strong>源源不绝</strong>/高级水属性吸收/幸运。源源不绝：五行为水时最大生命+40%，无法再触发神佑复生/鬼魂术。</li>
+          <li><strong>金/木/水/火/土德星君</strong>（175级·化圣）：五只技能表相同，必带<strong>克敌五行</strong>；可带进击必杀/高级神迹/招架/敏捷。克敌五行测试服调整：对五行克制/无五行目标大幅增伤，入场标记1只被自身五行克制的敌方召唤兽。</li>
+        </ul>
+        <p>这是时间服（电脑版）前瞻，<strong>不含畅玩服/手游</strong>；完整技能表来自 12-16 玩家图鉴（4张截图已归档），官方 gSync 的完整数值与图标尚未更新，开发测试可能改动。技能名 +1（源源不绝），去重技能 603、召唤兽相关 211。</p>
+        <p class="source-line">证据：<a href="https://xyq.163.com/news/20261218/4905_1323340.html" target="_blank" rel="noopener">官方12-18开发测试盘点 ↗</a> · 官方2026-12-15维护公告 · <a href="https://www.233leyuan.com/post-detail/2133026866289106944" target="_blank" rel="noopener">233玩家图鉴（12-16）↗</a> · <a href="https://news.17173.com/content/12192026/100557362.shtml" target="_blank" rel="noopener">17173前瞻直播回顾（12-19）↗</a></p>
+      </article>
+
+      <article class="panel rule-feature rule-wide">
+        <div class="panel-kicker"><span>SOURCES</span> 数据从哪来？</div>
+        <h2>官方数据 + 一条明确的分界线</h2>
+        <div id="sourceList" class="source-list"></div>
+        <p class="source-line" id="rulesUpdateLine"></p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <span>打书推演台</span><span>·</span><span>非官方道具/概率模拟 · 仅作学习与讨论</span><span>·</span><span>数据更新 2026-12-20 · 官方 gSync 2026-12-15 · 前瞻 2026-12-18</span>
+</footer>
+
+<dialog id="modal" class="modal" aria-labelledby="modalTitle">
+  <div class="modal-inner">
+    <header class="modal-head">
+      <div><p class="eyebrow" id="modalKicker">SELECT</p><h2 id="modalTitle">选择</h2></div>
+      <button class="icon-btn" type="button" id="modalClose" aria-label="关闭">×</button>
+    </header>
+    <div id="modalBody" class="modal-body"></div>
+  </div>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<noscript><div class="noscript">这个打书模拟器需要启用 JavaScript。请启用后刷新页面。</div></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
