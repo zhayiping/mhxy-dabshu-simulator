@@ -2,6 +2,7 @@ PASS initial load: 271 pets (261 official + 10 preview) / 603 skills / 211 relat
 PASS game-like board: official skill icons load; 4×3 12-slot pager works; reset restores example
 PASS manual initial skills: multi-select, save/replace, clear+reload, reset
 PASS cast one book → result & history; undo restores exact skills
+PASS undo: inline retry restores result + re-selects book; Ctrl+Z undoes last cast
 PASS carry threshold: 125 blocks 3→4; 124 allows 5%
 PASS book picker: search 高级连击 → choose → preview updates
 PASS targets: set 4 targets, Monte Carlo 1000 trials valid & rate 1
@@ -12,4 +13,4 @@ PASS empty board: 0→1 is 100%; first book adds a slot
 PASS player cases view: 7 patterns / 25 cases; failure5 / success19 filters; PC01 jump
 PASS rules view present; mobile 390px has no horizontal overflow
 
-ALL 13 E2E GROUPS PASSED · https://zhayiping.github.io/mhxy-dabshu-simulator/
+ALL 14 E2E GROUPS PASSED · https://zhayiping.github.io/mhxy-dabshu-simulator/
