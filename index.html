@@ -162,6 +162,10 @@
 
         <section id="adviceCard" class="advice-card" aria-label="打书建议与预计成功率" aria-live="polite">
           <div class="advice-head"><span>打书建议 · 规则测算</span><small id="adviceTag">先设目标</small></div>
+          <div class="advice-mode-switch" role="group" aria-label="选择测算模式">
+            <button id="adviceModeOfficial" class="is-active" type="button" data-advice-mode="official" aria-pressed="true">官方 / 等概率模型</button>
+            <button id="adviceModeLaoduan" type="button" data-advice-mode="laoduan" aria-pressed="false">老段位置论</button>
+          </div>
           <h3 id="adviceTitle">先定下要留下的技能</h3>
           <p id="adviceReason" class="advice-reason">把“可接受集合”设为目标，才能按规则测算下一步该怎么打。</p>
           <div class="advice-rates">
@@ -188,13 +192,13 @@
               <li><strong>显式假设：</strong>顶替时每个已有技能等概率——不是官方规则，本器据此测算。</li>
               <li><strong>已验证硬冲突 / 容量：</strong>先拦截不可共存；参战≥125 的3技能不能追4格。</li>
               <li><strong>玩家案例（只用于决策）：</strong>先定可接受目标、达标即停、预留循环预算；不把成功帖当概率。</li>
-              <li><strong>主模型不纳入：</strong>位置、时辰、垫书“精准掉书”没有可靠对照，不进上面的成功率。下方另列「老段位置论试算（玩家经验·未验证）」，只做风险提示。</li>
+              <li><strong>官方 / 等概率模式不纳入：</strong>位置、时辰、垫书“精准掉书”没有可靠对照。可点上方模式切换到「老段位置论」：只按视频明确示例改主建议/预计（例如视频口述须弥4号位+法连 → 保住约20%），并明确标为玩家经验。</li>
             </ul>
           </details>
           <div id="laoduanBox" class="laoduan-box">
             <div class="laoduan-head"><span>老段位置论试算</span><small>玩家经验 · 未验证</small></div>
             <p id="laoduanVerdict" class="laoduan-verdict">未命中视频明确示例</p>
-            <p id="laoduanExplain" class="laoduan-explain">按 2026-09-04 老段视频的「当前技能顺序图 / 冲突图」：只对视频明确说的须弥跑位与冲突对给风险提示；不改写官方概率，不进入上面的预计成功率。</p>
+            <p id="laoduanExplain" class="laoduan-explain">按 2026-09-04 老段视频的「当前技能顺序图 / 冲突图」：只对视频明确说的须弥跑位与冲突对给风险提示。切到上方「老段位置论」模式时，主建议/预计改用视频口述（未验证）；官方模式下只作提示、不改数值。</p>
             <p id="laoduanRate" class="laoduan-rate" hidden></p>
             <div class="laoduan-actions">
               <button id="laoduanDangerBtn" class="laoduan-example-btn" type="button">载入危险示例</button>
