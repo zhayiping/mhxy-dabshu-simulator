@@ -96,7 +96,7 @@
           <h2 id="boardTitle">打书</h2>
           <span class="mhxy-win-orn" aria-hidden="true">◆</span>
           <div class="board-head-actions">
-            <button id="undoBtn" class="mhxy-mini-btn" type="button" disabled>撤销上一步</button>
+            <button id="undoBtn" class="mhxy-mini-btn" type="button" disabled title="撤回上一本打书（Ctrl/⌘+Z）" aria-keyshortcuts="Control+Z Meta+Z">↶ 撤回上一本</button>
             <button id="resetExampleBtn" class="mhxy-mini-btn" type="button">重置示例</button>
           </div>
         </div>
@@ -159,6 +159,39 @@
           <div class="carry-control"><input id="carryInput" type="number" min="0" max="175" step="1" value="45" inputmode="numeric"><span>级</span></div>
         </div>
         <p class="microcopy">阈值：3 个技能时，<b>&lt;125</b> 才是 5% 加格；<b>≥125</b> 不会加格。4 格以上必定顶替一本。</p>
+
+        <section id="adviceCard" class="advice-card" aria-label="打书建议与预计成功率" aria-live="polite">
+          <div class="advice-head"><span>打书建议 · 规则测算</span><small id="adviceTag">先设目标</small></div>
+          <h3 id="adviceTitle">先定下要留下的技能</h3>
+          <p id="adviceReason" class="advice-reason">把“可接受集合”设为目标，才能按规则测算下一步该怎么打。</p>
+          <div class="advice-rates">
+            <div class="advice-rate-main">
+              <span id="adviceRateLabel">预算内预计达标率</span>
+              <strong id="adviceSuccessRate">—</strong>
+              <small id="adviceBudgetLabel">等待目标</small>
+            </div>
+            <div class="advice-rate-side">
+              <div><b id="adviceStepRate">—</b><span>下一本推进 1 格</span></div>
+              <div><b id="adviceMedian">—</b><span>成功中位本数</span></div>
+            </div>
+          </div>
+          <p id="adviceNote" class="advice-note">预计成功率按“官方加格门槛 + 硬冲突/容量拦截 + 等概率顶替假设”测算，不是官方公式。</p>
+          <div class="advice-actions">
+            <button id="adviceApplyBtn" class="btn btn-small btn-jade" type="button" disabled>采用建议</button>
+            <a class="text-btn advice-link" href="#rules" data-view-link="rules">规则与来源 →</a>
+          </div>
+          <details class="advice-basis">
+            <summary>这条建议凭哪些规律？</summary>
+            <ul>
+              <li><strong>官方公示：</strong>0→1 100%、1→2 20%、2→3 10%、3→4 5%（仅参战&lt;125）；4 格以上只顶替不加格。</li>
+              <li><strong>官方规则：</strong>使用魔兽要诀会赋予一个技能，同时消除一项原有技能；逐技能权重未公开。</li>
+              <li><strong>显式假设：</strong>顶替时每个已有技能等概率——不是官方规则，本器据此测算。</li>
+              <li><strong>已验证硬冲突 / 容量：</strong>先拦截不可共存；参战≥125 的3技能不能追4格。</li>
+              <li><strong>玩家案例（只用于决策）：</strong>先定可接受目标、达标即停、预留循环预算；不把成功帖当概率。</li>
+              <li><strong>未纳入：</strong>位置、时辰、垫书“精准掉书”没有可靠对照，不进成功率。</li>
+            </ul>
+          </details>
+        </section>
 
         <hr class="hairline">
 
@@ -318,6 +351,33 @@
         </ul>
         <div class="callout"><strong>本器可说 / 不可说：</strong><span>可说：在这些公开规则与“等概率顶替”的显式假设下，什么目标可达、预算内的估计成功率是多少。<br>不可说：保证游戏内单次更高掉率；或把未公开的逐技能分布说成官方规则。</span></div>
         <p class="source-line">2026-12-21 复核：官方 gSync 仍 2299；B站成功/失败切片与2026-12新例已归档到本地知识库；本轮“可达到上限”校验已应用到 <code>simulateToTargets</code>。</p>
+      </article>
+
+      <article class="panel rule-feature rule-wide" id="adviceModel">
+        <div class="panel-kicker"><span>ADVICE MODEL</span> 打书建议与预计成功率怎么算</div>
+        <h2>只用可核对的规则；假设单独标出。</h2>
+        <div class="advice-rule-grid">
+          <div class="advice-rule is-in">
+            <h3>纳入测算</h3>
+            <ul class="tick-list">
+              <li><strong>官方加格 / 不遗忘概率：</strong>0→1 100%、1→2 20%、2→3 10%、3→4 5%（仅参战&lt;125）；4格后只用顶替。</li>
+              <li><strong>硬冲突与容量：</strong>神佑↔鬼魂、否定信仰↔信仰类、天狐之舞↔出其不意等；3技能且参战≥125不能追4格。</li>
+              <li><strong>显式模型假设：</strong>顶替时每个已有技能等概率；每次只补缺失目标。这是假设，不是官方权重。</li>
+              <li><strong>决策原则（玩家案例归纳）：</strong>达标即停、先定可接受集合、预留循环预算。不把这些经验当单次概率。</li>
+            </ul>
+          </div>
+          <div class="advice-rule is-out">
+            <h3>不纳入测算</h3>
+            <ul class="tick-list">
+              <li><strong>位置 / 队伍图 / 时辰 / 垫书：</strong>没有可复现的事前对照，不能写成“更高掉率”。</li>
+              <li><strong>2026 搜索里的精确百分比：</strong>例如“1247份样本、成功率高62.8%”，无原始记录、无定义，不采用。</li>
+              <li><strong>官方未公开的逐技能权重：</strong>不知道就标为等概率假设，不假装知道。</li>
+              <li><strong>价格：</strong>本器没有兽诀价格数据；“多本缺失时选便宜的”只是决策提醒，没有算进成功率。</li>
+            </ul>
+          </div>
+        </div>
+        <p><strong>计算口径：</strong>当前技能 + 参战等级 + 目标集合 → 先做硬冲突/容量校验；再按官方加格率与等概率顶替，做 600 次固定 seed 的快速估算（点击“模拟到达目标”后显示你那次 1000 次的结果）。<strong>预算内预计达标率</strong>=成功局数/局数；<strong>下一本推进 1 格</strong>=本次加格 + 本次顶替到非目标技能的概率：<code>pAdd + pReplace × (非目标数 / 现有技能数)</code>。</p>
+        <p class="source-line">2026-12-21 检索补充：<a href="https://ngabbs.com/read.php?tid=47327508" target="_blank" rel="noopener">NGA 八技能实测记录 ↗</a>（19本约3000R，作者建议模拟“最终打几本上”的分布；“规则完全随机”）与 <a href="https://www.17173.hl.cn/collection/2026mhxydsjqgcfczmwdljjnkwzjss/" target="_blank" rel="noopener">自媒体“1247份样本”文 ↗</a>（无原始数据，不采信）。这些只支撑“控制预算/模拟分布”，不支持位置或时辰提效。</p>
       </article>
 
       <article class="panel rule-feature rule-wide">
