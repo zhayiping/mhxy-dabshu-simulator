@@ -19,11 +19,11 @@ let MODAL_STATE = null;
 let TOAST_TIMER = null;
 const LS_KEY = 'mhxy-dabshu-simulator-v1';
 const VIEWS = ['lab', 'pets', 'skills', 'cases', 'rules'];
-const SKILLS_PER_PAGE = 6;
+const SKILLS_PER_PAGE = 12;
 const TIER_ORDER = { '超级': 4, '高级': 3, '低级': 2, '特殊': 1 };
 
 const state = {
-  petId: null, carry: 45, skills: [], targets: new Set(), selectedBook: null,
+  petId: null, carry: 45, skills: [], initialSkills: [], targets: new Set(), selectedBook: null,
   history: [], lastResult: null, mcResult: null, mcMeta: null,
   skillPage: 0,
   ui: {
@@ -79,7 +79,7 @@ function petGroupDefs() {
 function saveState() {
   try {
     localStorage.setItem(LS_KEY, JSON.stringify({
-      v: 1, petId: state.petId, carry: state.carry, skills: state.skills,
+      v: 1, petId: state.petId, carry: state.carry, skills: state.skills, initialSkills: state.initialSkills,
       targets: [...state.targets], selectedBook: state.selectedBook,
       history: state.history, lastResult: state.lastResult,
     }));
@@ -95,6 +95,7 @@ function restoreState() {
     state.petId = String(raw.petId);
     state.carry = Number.isFinite(Number(raw.carry)) ? Number(raw.carry) : pet.carry;
     state.skills = clean(raw.skills);
+    state.initialSkills = Array.isArray(raw.initialSkills) ? clean(raw.initialSkills) : clean(pet.defaultSkills);
     state.targets = new Set(clean(raw.targets));
     state.selectedBook = E.skillsByName.has(raw.selectedBook) ? raw.selectedBook : null;
     state.history = Array.isArray(raw.history) ? raw.history.filter(h => h && E.skillsByName.has(h.book) && Array.isArray(h.before)) : [];
@@ -108,6 +109,7 @@ function selectExample(force = false) {
   state.petId = pet.id;
   state.carry = pet.carry;
   state.skills = [...pet.defaultSkills];
+  state.initialSkills = [...pet.defaultSkills];
   state.targets = new Set();
   state.history = [];
   state.lastResult = null;
@@ -127,6 +129,7 @@ function choosePet(petId, { quiet = false } = {}) {
   state.petId = pet.id;
   state.carry = pet.carry;
   state.skills = [...pet.defaultSkills];
+  state.initialSkills = [...pet.defaultSkills];
   state.targets = new Set();
   state.history = [];
   state.lastResult = null;
@@ -161,6 +164,7 @@ function randomInitial() {
   if (!out.length) out = [...pet.defaultSkills].slice(0, 4);
   if (!out.length) out = [...pet.stage1Skills].slice(0, 3);
   state.skills = [...new Set(out)];
+  state.initialSkills = [...state.skills];
   state.targets = new Set(); state.history = []; state.lastResult = null; state.mcResult = null; state.selectedBook = null;
   state.skillPage = 0;
   saveState(); renderLab();
@@ -169,11 +173,12 @@ function randomInitial() {
 
 function loadInitialSkills() {
   const pet = currentPet(); if (!pet) return;
-  if (!pet.defaultSkills.length) {
-    showToast('这只没有“必带/初始”技能；请用下方关联技能补，或试试随机初态。');
+  const initial = Array.isArray(state.initialSkills) ? state.initialSkills : pet.defaultSkills;
+  if (!initial.length) {
+    showToast('这只的初始技能是空的；先点“手动设置初始技能”。');
     return;
   }
-  state.skills = [...pet.defaultSkills]; state.targets = new Set(); state.history = []; state.lastResult = null; state.mcResult = null; state.selectedBook = null;
+  state.skills = [...initial]; state.targets = new Set(); state.history = []; state.lastResult = null; state.mcResult = null; state.selectedBook = null;
   state.skillPage = 0;
   saveState(); renderLab();
   showToast(`已载入 ${pet.name} 的初始技能（${state.skills.length} 个）`);
@@ -278,6 +283,126 @@ function openBookPicker(mode = 'book') {
   });
   renderPickerFilters(); renderPickerList();
   $('#pickerSearch').focus();
+}
+
+/* ------------------------- manual initial skills editor ------------------- */
+
+function filteredInitialSkills() {
+  const q = MODAL_STATE.query.trim().toLowerCase();
+  let list = CATALOG.skills.filter(s => {
+    if (MODAL_STATE.filter === 'relevant') return s.isSummonSkill || s.inOfficialTable;
+    if (MODAL_STATE.filter === 'selected') return MODAL_STATE.selected.includes(s.name);
+    return true;
+  });
+  if (q) list = list.filter(s => `${s.name} ${s.family} ${s.desc} ${s.previewDesc || ''}`.toLowerCase().includes(q));
+  return list.sort((a, b) => {
+    if (q) {
+      const as = a.name.toLowerCase().startsWith(q) ? 0 : 1, bs = b.name.toLowerCase().startsWith(q) ? 0 : 1;
+      if (as !== bs) return as - bs;
+    }
+    return (Number(b.standardBook) - Number(a.standardBook)) || (b.summonCount - a.summonCount) || ((TIER_ORDER[b.tier] || 0) - (TIER_ORDER[a.tier] || 0)) || a.name.localeCompare(b.name, 'zh');
+  });
+}
+
+function drawInitialSkillEditor() {
+  if (!MODAL_STATE || MODAL_STATE.mode !== 'initial') return;
+  const m = MODAL_STATE;
+  const list = filteredInitialSkills();
+  const full = m.selected.length >= E.maxSlots;
+  $('#initialFilterChips').innerHTML = [
+    ['relevant', '相关', CATALOG.meta.counts.relevantSkills],
+    ['selected', '已选', m.selected.length],
+    ['all', '全部', CATALOG.meta.counts.skillNames],
+  ].map(([key, label, n]) => `<button type="button" class="filter-chip ${m.filter === key ? 'is-active' : ''}" data-initial-filter="${key}">${label} <span>${n}</span></button>`).join('');
+  $('#initialSelectedCount').textContent = String(m.selected.length);
+  $('#initialSelectedMax').textContent = String(E.maxSlots);
+  $('#initialSelectedChips').innerHTML = m.selected.length
+    ? m.selected.map(name => `<button type="button" class="initial-chip" data-remove-initial="${esc(name)}" title="点击从初始技能移除">${skillIconHtml(E.skillsByName.get(name))}<span>${esc(name)}</span><b aria-hidden="true">×</b></button>`).join('')
+    : `<span class="mini-empty">还没选初始技能。可从下方 603 个技能名中挑选，或点“恢复本宠默认”。</span>`;
+  const conflicts = [];
+  for (let i = 0; i < m.selected.length; i++) for (let j = i + 1; j < m.selected.length; j++) {
+    if (E.hardConflict(m.selected[i], m.selected[j])) conflicts.push(`${m.selected[i]} ↔ ${m.selected[j]}`);
+  }
+  $('#initialWarning').hidden = !conflicts.length;
+  $('#initialWarning').textContent = conflicts.length
+    ? `注意：这些技能在真实游戏中硬互斥、不能同时拥有：${conflicts.slice(0, 3).join('；')}${conflicts.length > 3 ? ' 等' : ''}。仍可保存用于验证，但真实游戏不可达。`
+    : '';
+  const slice = list.slice(0, 160);
+  $('#initialSkillList').innerHTML = slice.length ? slice.map(s => {
+    const selected = m.selected.includes(s.name);
+    const disabled = !selected && full;
+    return `<button type="button" class="picker-item initial-pick ${selected ? 'is-current' : ''}" data-initial-skill="${esc(s.name)}" aria-pressed="${selected}" ${disabled ? 'disabled' : ''}>
+      <span class="initial-check" aria-hidden="true">${selected ? '✓' : ''}</span>
+      <span class="tier-badge" data-tier="${esc(s.tier)}">${esc(s.tier)}</span>
+      ${skillIconHtml(s)}
+      <span class="picker-copy"><strong>${esc(s.name)}${s.preview ? ' <span class="badge badge-red">测试新增</span>' : (s.previewDesc ? ' <span class="badge badge-red">测试调整</span>' : '')}</strong><small>${esc(s.family)}家族 · ${s.summonCount ? `出现于 ${s.summonCount} 只召唤兽` : (s.inOfficialTable ? '官方图鉴' : '技能字典')}</small><span class="picker-desc">${esc(skillDescText(s))}</span></span>
+      <span class="picker-extra">${selected ? '<span class="ok">已在初始</span>' : (disabled ? '<span class="warn">已满 24 格</span>' : '<span>点击选取</span>')}</span>
+    </button>`;
+  }).join('') : `<div class="codex-empty"><strong>没有匹配</strong>试试更短的关键词，或切换到“全部”。</div>`;
+  if (list.length > slice.length) $('#initialSkillList').insertAdjacentHTML('beforeend', `<p class="picker-note">还有 ${list.length - slice.length} 条结果；继续输入可缩小范围。</p>`);
+}
+
+function toggleInitialSkill(name) {
+  if (!MODAL_STATE || MODAL_STATE.mode !== 'initial' || !E.skillsByName.has(name)) return;
+  const i = MODAL_STATE.selected.indexOf(name);
+  if (i >= 0) MODAL_STATE.selected.splice(i, 1);
+  else if (MODAL_STATE.selected.length >= E.maxSlots) { showToast(`初始技能最多 ${E.maxSlots} 格。`); return; }
+  else MODAL_STATE.selected.push(name);
+  const top = $('#initialSkillList')?.scrollTop || 0;
+  drawInitialSkillEditor();
+  if ($('#initialSkillList')) $('#initialSkillList').scrollTop = top;
+}
+
+function openInitialSkillEditor() {
+  if (!E) return;
+  const pet = currentPet();
+  MODAL_STATE = {
+    mode: 'initial', query: '', filter: 'relevant',
+    selected: [...(state.initialSkills || pet?.defaultSkills || [])].filter(n => E.skillsByName.has(n)),
+  };
+  prepareModal('INITIAL SKILLS · 手动设置', '设置初始技能');
+  $('#modalBody').innerHTML = `
+    <p class="initial-lead">从 603 个技能名里勾选<strong>初始技能</strong>；已选顺序就是入台顺序。保存后，当前台面会替换成这份初始技能，并清空操作记录、撤销栈和蒙特卡洛结果。</p>
+    <div class="initial-topline">
+      <label class="search-field picker-search"><span aria-hidden="true">⌕</span><input id="initialSkillSearch" type="search" placeholder="搜技能名 / 家族 / 效果，例如：高级必杀、须弥" autocomplete="off" aria-label="搜索初始技能"></label>
+      <button id="initialDefaultBtn" class="btn btn-small btn-ghost" type="button">恢复本宠默认</button>
+    </div>
+    <div id="initialFilterChips" class="filter-chips picker-filters" role="group" aria-label="初始技能筛选"></div>
+    <div class="initial-selected">
+      <div class="initial-selected-head"><strong>已选 <span id="initialSelectedCount">0</span> / <span id="initialSelectedMax">24</span> 格</strong><span>点击已选标签可移除 · 只按下面顺序入台</span></div>
+      <div id="initialSelectedChips" class="initial-chips"></div>
+      <p id="initialWarning" class="initial-warning" hidden></p>
+    </div>
+    <div id="initialSkillList" class="initial-list"></div>
+    <div class="initial-actions">
+      <button id="initialClearBtn" class="text-btn text-btn-danger" type="button">全部清空</button>
+      <span class="initial-actions-note">未选任何技能也可保存：0 → 1 第一本必定学会。</span>
+      <button id="initialSaveBtn" class="btn btn-gold" type="button">保存并应用初始技能</button>
+    </div>`;
+  $('#initialSkillSearch').addEventListener('input', (e) => { MODAL_STATE.query = e.target.value; drawInitialSkillEditor(); });
+  $('#initialFilterChips').addEventListener('click', (e) => { const b = e.target.closest('button[data-initial-filter]'); if (b) { MODAL_STATE.filter = b.dataset.initialFilter; drawInitialSkillEditor(); } });
+  $('#initialSkillList').addEventListener('click', (e) => { const b = e.target.closest('button[data-initial-skill]'); if (b && !b.disabled) toggleInitialSkill(b.dataset.initialSkill); });
+  $('#initialSelectedChips').addEventListener('click', (e) => { const b = e.target.closest('button[data-remove-initial]'); if (b) toggleInitialSkill(b.dataset.removeInitial); });
+  $('#initialDefaultBtn').addEventListener('click', () => { if (!pet) return; MODAL_STATE.selected = [...pet.defaultSkills]; drawInitialSkillEditor(); });
+  $('#initialClearBtn').addEventListener('click', () => { MODAL_STATE.selected = []; drawInitialSkillEditor(); });
+  $('#initialSaveBtn').addEventListener('click', saveInitialSkills);
+  drawInitialSkillEditor();
+  $('#initialSkillSearch').focus();
+}
+
+function saveInitialSkills() {
+  if (!MODAL_STATE || MODAL_STATE.mode !== 'initial') return;
+  state.initialSkills = [...MODAL_STATE.selected];
+  state.skills = [...MODAL_STATE.selected];
+  state.history = [];
+  state.lastResult = null;
+  state.mcResult = null;
+  state.mcMeta = null;
+  state.skillPage = 0;
+  saveState();
+  closeModal();
+  renderLab();
+  showToast(`初始技能已设置：${state.initialSkills.length} 个`);
 }
 
 function filteredPickerSkills() {
@@ -408,14 +533,46 @@ function renderLab() {
   if (!CATALOG) return;
   const pet = currentPet();
   renderPetPanel(pet);
+  renderBoardChrome(pet);
   renderSkillGrid();
   renderPreview();
   renderTargets();
   renderHistory();
   const c = $('#carryInput'); if (c && document.activeElement !== c) c.value = state.carry;
   $('#undoBtn').disabled = !state.history.length;
-  const meta = $('#slotMeta'); if (meta) meta.textContent = `${state.skills.length} 个技能${pet ? ` · ${pet.name}` : ''}`;
+  const meta = $('#slotMeta');
+  if (meta) {
+    const manual = pet && Array.isArray(state.initialSkills) && JSON.stringify(state.initialSkills) !== JSON.stringify(pet.defaultSkills);
+    meta.textContent = `${state.skills.length} / ${E.maxSlots} 格 · 初始 ${state.initialSkills.length}${manual ? '（手动）' : ''}`;
+  }
   renderLastResult();
+}
+
+function renderBoardChrome(pet) {
+  const nameEl = $('#boardPetName'), levelEl = $('#boardPetLevel'), portrait = $('#boardPetPortrait'), statsEl = $('#boardStats');
+  if (nameEl) nameEl.textContent = pet ? pet.name : '未选择';
+  if (levelEl) levelEl.textContent = pet ? `参战 ${pet.carry} 级` : '';
+  if (portrait) portrait.innerHTML = pet
+    ? (pet.icon ? `<img src="${esc(pet.icon)}" alt="${esc(pet.name)}的召唤兽形象">` : `<span class="mhxy-portrait-fallback">${esc(pet.name.slice(0, 1))}</span>`)
+    : '';
+  if (!statsEl) return;
+  if (!pet) { statsEl.innerHTML = `<p class="mhxy-stats-empty">选择召唤兽后显示 gSync 资质区间。</p>`; return; }
+  const st = pet.stats || {};
+  const rng = (a) => {
+    if (!Array.isArray(a) || !a.length) return '—';
+    return a[0] === a[1] ? String(a[0]) : `${a[0]}–${a[1]}`;
+  };
+  const rows = [
+    ['攻击资质', rng(st.attack)], ['防御资质', rng(st.defense)],
+    ['体力资质', rng(st.hp)], ['法力资质', rng(st.mana)],
+    ['速度资质', rng(st.speed)], ['躲闪资质', rng(st.dodge)],
+    ['寿　　命', rng(st.lifespan)], ['成　　长', rng(st.growth)],
+    ['五　　行', '—'],
+  ];
+  statsEl.innerHTML = rows.map(([label, val]) => {
+    const title = label.includes('五') ? '官方 gSync 数据没有提供每只召唤兽的五行；这里不编造。' : '官方 gSync 数据区间；与游戏内个体实际资质可能不同。';
+    return `<div class="mhxy-stat" title="${esc(title)}"><span class="mhxy-stat-label">${esc(label)}</span><span class="mhxy-stat-value">${esc(val)}</span></div>`;
+  }).join('');
 }
 
 function renderPetPanel(pet) {
@@ -447,27 +604,24 @@ function renderSkillGrid() {
   const root = $('#skillGrid');
   const empty = $('#emptyBoard');
   const pager = $('#skillPager');
-  if (!state.skills.length) {
-    state.skillPage = 0;
-    root.innerHTML = ''; empty.hidden = false; if (pager) pager.hidden = true; return;
-  }
-  empty.hidden = true;
   const total = state.skills.length;
-  const pages = Math.ceil(total / SKILLS_PER_PAGE);
+  const pages = Math.max(1, Math.ceil(total / SKILLS_PER_PAGE));
   state.skillPage = Math.max(0, Math.min(Number(state.skillPage) || 0, pages - 1));
   const start = state.skillPage * SKILLS_PER_PAGE;
-  root.innerHTML = state.skills.slice(start, start + SKILLS_PER_PAGE).map((name, j) => {
+  const slots = Array.from({ length: SKILLS_PER_PAGE }, (_, j) => state.skills[start + j] || null);
+  root.innerHTML = slots.map((name, j) => {
+    if (!name) return `<div class="skill-slot-empty" aria-hidden="true"></div>`;
     const i = start + j;
     const s = E.skillsByName.get(name);
     const tier = s?.tier || '特殊';
-    const fam = s?.family && s.family !== name ? `${s.family}家族` : '独立 / 专属技能';
-    return `<article class="skill-card ${state.targets.has(name) ? 'is-target' : ''}" data-tier="${esc(tier)}" data-skill="${esc(name)}">
+    return `<article class="skill-card ${state.targets.has(name) ? 'is-target' : ''}" data-tier="${esc(tier)}" data-skill="${esc(name)}" tabindex="0" aria-label="${esc(`第${i + 1}格 ${name}，${tier}技能`)}" title="${esc(`${name} · ${skillDescText(s)}`)}">
       <span class="skill-card-icon-frame">${skillIconHtml(s)}</span>
-      <div class="skill-card-copy"><span class="tier-tag">${esc(tier)} · 0${i + 1}</span><strong>${esc(name)}</strong><span class="skill-family">${esc(fam)}</span></div>
+      <span class="skill-card-name">${esc(name)}</span>
       <button type="button" class="target-star ${state.targets.has(name) ? 'is-on' : ''}" data-action="target" data-name="${esc(name)}" aria-pressed="${state.targets.has(name)}" aria-label="${state.targets.has(name) ? '取消目标 ' : '设为目标 '}${esc(name)}" title="设为最终目标">★</button>
       <button type="button" class="skill-remove" data-action="remove" data-name="${esc(name)}" aria-label="从台面移除 ${esc(name)}" title="从台面移除">×</button>
     </article>`;
   }).join('');
+  empty.hidden = total > 0;
   if (pager) {
     pager.hidden = pages <= 1;
     $('#skillPageLabel').textContent = `${state.skillPage + 1} / ${pages}`;
@@ -570,11 +724,11 @@ function renderLastResult() {
   if (!state.lastResult) { el.hidden = true; el.innerHTML = ''; el.classList.remove('is-bad'); return; }
   el.hidden = false;
   const r = state.lastResult;
-  if (r.ok === false) { el.classList.add('is-bad'); el.innerHTML = `<strong>没有打出去：</strong>${esc(r.message || '条件不满足')}`; return; }
+  if (r.ok === false) { el.classList.add('is-bad'); el.innerHTML = `<span class="mhxy-result-title">无法使用魔兽要诀</span><strong>没有打出去：</strong>${esc(r.message || '条件不满足')}`; return; }
   el.classList.remove('is-bad');
   el.innerHTML = r.outcome === 'added'
-    ? `<strong>第 ${r.step} 本 · ${esc(r.book)}</strong> 学习成功：本次没有遗忘，技能 +1。`
-    : `<strong>第 ${r.step} 本 · ${esc(r.book)}</strong> 学习成功：顶替了 <span style="color:var(--red)">${esc(r.lost)}</span>。`;
+    ? `<span class="mhxy-result-title">这样物品发生了作用！</span><strong>第 ${r.step} 本 · ${esc(r.book)}</strong> 学习成功：本次没有遗忘，技能 +1。`
+    : `<span class="mhxy-result-title">这样物品发生了作用！</span><strong>第 ${r.step} 本 · ${esc(r.book)}</strong> 学习成功：顶替了 <span style="color:var(--red)">${esc(r.lost)}</span>。`;
 }
 
 /* ------------------------------------------------------------------ codex */
@@ -752,6 +906,8 @@ function bindEvents() {
   }));
 
   $('#changePetBtn').addEventListener('click', () => openPetPicker());
+  $('#petSelectTopBtn').addEventListener('click', () => openPetPicker());
+  $('#manualInitialBtn').addEventListener('click', openInitialSkillEditor);
   $('#loadInitialBtn').addEventListener('click', loadInitialSkills);
   $('#randomInitialBtn').addEventListener('click', randomInitial);
   $('#clearBtn').addEventListener('click', clearWorkspace);

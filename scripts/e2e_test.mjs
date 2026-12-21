@@ -58,20 +58,22 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.waitForTimeout(450);
 await snap('screenshot-lab.png', true);
 
-// ---- game-style skill icons + six-per-page pager ----------------------------
+// ---- game-style skill icons + 4×3 (12) per-page pager ----------------------
 await page.waitForFunction(() => [...document.querySelectorAll('#skillGrid img.skill-icon')].every(i => i.complete && i.naturalWidth > 0));
 assert.equal(await page.locator('#skillGrid .skill-card .skill-icon').count(), 3);
+assert.equal(await page.locator('#skillGrid .skill-slot-empty').count(), 9);
 assert.match(await page.locator('#skillGrid').innerText(), /飞行/);
 await page.evaluate(() => {
   const app = window.XYQ_SIM_APP;
-  ['高级必杀', '必杀', '高级连击', '连击'].forEach(n => app.addSkillToBoard(n));
+  ['高级必杀', '必杀', '高级连击', '连击', '高级偷袭', '偷袭', '高级吸血', '吸血', '高级夜战', '夜战'].forEach(n => app.addSkillToBoard(n));
 });
 assert.equal(await page.locator('#skillGrid .skill-card').count(), 1);
 assert.equal(await page.locator('#skillPager').isVisible(), true);
 assert.equal(await page.locator('#skillPageLabel').innerText(), '2 / 2');
-assert.match(await page.locator('#skillGrid').innerText(), /连击/);
+assert.match(await page.locator('#skillGrid').innerText(), /夜战/);
 await page.click('#skillPrev');
-assert.equal(await page.locator('#skillGrid .skill-card').count(), 6);
+assert.equal(await page.locator('#skillGrid .skill-card').count(), 12);
+assert.equal(await page.locator('#skillGrid .skill-slot-empty').count(), 0);
 assert.equal(await page.locator('#skillPageLabel').innerText(), '1 / 2');
 await page.click('#skillNext');
 assert.equal(await page.locator('#skillGrid .skill-card').count(), 1);
@@ -79,7 +81,38 @@ await page.click('#skillPrev');
 await page.click('#resetExampleBtn');
 assert.equal(await page.locator('#skillGrid .skill-card').count(), 3);
 assert.equal(await page.locator('#skillPager').isVisible(), false);
-ok('game-like board: official skill icons load; 6-per-page pager works; reset restores example');
+ok('game-like board: official skill icons load; 4×3 12-slot pager works; reset restores example');
+
+// ---- manual initial skills --------------------------------------------------
+await page.click('#manualInitialBtn');
+assert.equal(await page.locator('#modalTitle').innerText(), '设置初始技能');
+assert.equal(await page.locator('#initialSelectedCount').innerText(), '3');
+await snap('screenshot-initial-skills.png', true);
+await page.click('#initialClearBtn');
+assert.equal(await page.locator('#initialSelectedCount').innerText(), '0');
+for (const name of ['高级必杀', '须弥真言', '高级连击']) {
+  await page.fill('#initialSkillSearch', name);
+  await page.waitForTimeout(100);
+  await page.locator(`#initialSkillList button[data-initial-skill="${name}"]`).click();
+}
+assert.equal(await page.locator('#initialSelectedCount').innerText(), '3');
+await page.click('#initialSaveBtn');
+assert.equal(await page.locator('#modal').isVisible(), false);
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.initialSkills]), ['高级必杀', '须弥真言', '高级连击']);
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), ['高级必杀', '须弥真言', '高级连击']);
+assert.equal(await page.locator('#historyCount').innerText(), '0 步');
+assert.match(await page.locator('#slotMeta').innerText(), /初始 3（手动）/);
+await page.reload({ waitUntil: 'networkidle' });
+await page.waitForFunction(() => document.documentElement.dataset.simReady === '1');
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.initialSkills]), ['高级必杀', '须弥真言', '高级连击']);
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), ['高级必杀', '须弥真言', '高级连击']);
+await page.click('#clearBtn');
+assert.equal(await page.locator('#skillGrid .skill-card').count(), 0);
+await page.click('#loadInitialBtn');
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), ['高级必杀', '须弥真言', '高级连击']);
+await page.click('#resetExampleBtn');
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.initialSkills]), ['飞行', '弱点土', '雷击']);
+ok('manual initial skills: multi-select, save/replace, clear+reload, reset');
 
 // ---- cast + undo -----------------------------------------------------------
 const before = await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]);

@@ -90,51 +90,60 @@
         </div>
       </aside>
 
-      <section class="panel board-panel game-window" aria-label="当前打书台">
-        <div class="board-head game-window-bar">
-          <div class="game-window-ident">
-            <span class="game-window-rune" aria-hidden="true">兽</span>
-            <div><p class="game-window-caption">CALL BEAST · SKILLS</p><h2 id="boardTitle">召唤兽技能 <span id="slotMeta">0 个技能</span></h2></div>
-          </div>
+      <section class="panel board-panel mhxy-book-window" aria-label="当前打书台：游戏内打书窗口">
+        <div class="mhxy-win-top">
+          <span class="mhxy-win-orn" aria-hidden="true">◆</span>
+          <h2 id="boardTitle">打书</h2>
+          <span class="mhxy-win-orn" aria-hidden="true">◆</span>
           <div class="board-head-actions">
-            <button id="undoBtn" class="btn btn-small btn-ghost" type="button" disabled>↩ 撤销一步</button>
-            <button id="resetExampleBtn" class="btn btn-small btn-ghost" type="button">重置示例</button>
+            <button id="undoBtn" class="mhxy-mini-btn" type="button" disabled>撤销上一步</button>
+            <button id="resetExampleBtn" class="mhxy-mini-btn" type="button">重置示例</button>
           </div>
         </div>
-        <div class="game-tabsbar" aria-hidden="true">
-          <span class="game-tab is-on">技能</span>
-          <span class="game-tab is-on">当前图 <small>按入台顺序</small></span>
-          <span class="game-tab is-off" title="本模拟器不建模游戏内技能排序与队伍图">队伍图 <small>不模拟</small></span>
-          <span class="game-tab is-off">内丹</span>
-          <span class="game-tab is-off">进阶</span>
-        </div>
-        <div class="skill-window">
-          <div id="skillGrid" class="skill-grid" aria-live="polite"></div>
-          <div id="emptyBoard" class="empty-board" hidden>
-            <div class="empty-rune">空</div>
-            <h3>技能格是空的</h3>
-            <p>先载入这只召唤兽的初始技能，或从“使用魔兽要诀”开始：第一本必定学会，0 → 1 是 100%。</p>
+        <div class="mhxy-book-grid">
+          <div class="mhxy-book-left">
+            <div class="mhxy-pet-bar">
+              <button id="petSelectTopBtn" class="mhxy-pet-dropdown" type="button" title="点击更换召唤兽"><span id="boardPetName">—</span><span class="mhxy-caret" aria-hidden="true">⌄</span></button>
+              <span class="mhxy-level" id="boardPetLevel"></span>
+            </div>
+            <div class="mhxy-portrait" aria-label="召唤兽形象"><div id="boardPetPortrait"></div></div>
+            <div class="mhxy-tabs mhxy-tabs-left" aria-hidden="true"><span class="is-on">技能</span><span>内丹</span><span>进阶</span></div>
+            <div class="mhxy-skill-well">
+              <div id="skillGrid" class="skill-grid" aria-live="polite"></div>
+              <div id="emptyBoard" class="empty-board" hidden>
+                <div class="empty-rune">空</div>
+                <h3>技能格是空的</h3>
+                <p>先在左侧点关联技能、在右侧放入魔兽要诀，或使用“手动设置初始技能”。0 → 1 必定学会。</p>
+              </div>
+              <div id="skillPager" class="skill-pager" hidden>
+                <button id="skillPrev" class="skill-arrow" type="button" aria-label="上一页技能">◀</button>
+                <span id="skillPageLabel">1 / 1</span>
+                <button id="skillNext" class="skill-arrow" type="button" aria-label="下一页技能">▶</button>
+                <span class="skill-pager-note">每页 12 格 · 只按入台顺序显示，≠ 游戏内排序</span>
+              </div>
+            </div>
+            <div class="mhxy-left-foot">
+              <button id="manualInitialBtn" class="mhxy-mini-btn mhxy-mini-btn-accent" type="button">手动设置初始技能</button>
+              <span id="slotMeta" class="mhxy-slot-meta">0 个技能</span>
+            </div>
           </div>
-          <div id="skillPager" class="skill-pager" hidden>
-            <button id="skillPrev" class="skill-arrow" type="button" aria-label="上一页技能">◀</button>
-            <span id="skillPageLabel">1 / 1</span>
-            <button id="skillNext" class="skill-arrow" type="button" aria-label="下一页技能">▶</button>
-            <span class="skill-pager-note">每页 6 格 · 只按入台顺序显示，≠ 游戏内排序</span>
-          </div>
-        </div>
 
-        <p class="game-cast-title">使用魔兽要诀 <span>选中后单击“打这本书”；同一技能不可重复学习</span></p>
-        <div class="book-dock game-book-dock" aria-label="选择要打的魔兽要诀">
-          <button id="openBookBtn" class="book-slot" type="button">
-            <span class="book-icon" aria-hidden="true">诀</span>
-            <span class="book-slot-copy"><small>选择下一本 · 搜 603 个技能</small><strong id="selectedBookName">还没有选书</strong></span>
-            <span class="book-slot-arrow" aria-hidden="true">⌕</span>
-          </button>
-          <button id="castBtn" class="btn btn-gold btn-cast game-cast-btn" type="button" disabled>打这本书</button>
+          <div class="mhxy-book-right">
+            <div id="boardStats" class="mhxy-stats" aria-label="召唤兽资质（官方 gSync 数据范围）"></div>
+            <div class="mhxy-tabs mhxy-tabs-right" aria-hidden="true"><span class="is-on">打书</span><span>内丹</span><span>其他</span></div>
+            <div class="mhxy-learn-panel">
+              <p class="mhxy-learn-prompt">请放入魔兽要诀<span class="mhxy-prompt-or">或者高级魔兽要诀</span> <span class="mhxy-info" title="真实游戏规则：魔兽要诀会赋予召唤兽一个技能；每次使用同时消除一项原有技能。技能数量≤2的召唤兽有一定几率不消除原有技能。">i</span></p>
+              <button id="openBookBtn" class="mhxy-book-slot" type="button" aria-label="选择要放入的魔兽要诀">
+                <img src="assets/mhxy/book_scroll.png" alt="" width="69" height="68">
+                <span id="selectedBookName">还没有选书</span>
+                <small>点击选择兽诀</small>
+              </button>
+              <button id="castBtn" class="mhxy-learn-btn" type="button" disabled>学习</button>
+            </div>
+            <div id="previewBox" class="preview-box" aria-live="polite"></div>
+            <div id="lastResult" class="last-result" aria-live="polite" hidden></div>
+          </div>
         </div>
-
-        <div id="previewBox" class="preview-box" aria-live="polite"></div>
-        <div id="lastResult" class="last-result" aria-live="polite" hidden></div>
       </section>
 
       <aside class="panel odds-panel" aria-label="概率与目标">
