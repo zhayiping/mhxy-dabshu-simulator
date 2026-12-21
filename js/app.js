@@ -15,6 +15,7 @@ const arr = (v) => (v ? (Array.isArray(v) ? v : Object.values(v)) : []);
 let CATALOG = null;
 let E = null;
 let PLAYER_CASES = null;
+let LAODUAN = null;
 let MODAL_STATE = null;
 let TOAST_TIMER = null;
 const LS_KEY = 'mhxy-dabshu-simulator-v1';
@@ -25,7 +26,7 @@ const TIER_ORDER = { '超级': 4, '高级': 3, '低级': 2, '特殊': 1 };
 const state = {
   petId: null, carry: 45, skills: [], initialSkills: [], targets: new Set(), selectedBook: null,
   history: [], lastResult: null, mcResult: null, mcMeta: null,
-  skillPage: 0, adviceEstimate: null,
+  skillPage: 0, adviceEstimate: null, laoduanEstimate: null,
   ui: {
     petQuery: '', petGroup: '全部', petLimit: 48,
     skillQuery: '', skillFilter: 'relevant', skillLimit: 36,
@@ -561,6 +562,7 @@ function renderLab() {
   renderPreview();
   renderTargets();
   renderAdvice();
+  renderLaoduanAdvice();
   renderHistory();
   const c = $('#carryInput'); if (c && document.activeElement !== c) c.value = state.carry;
   $('#undoBtn').disabled = !state.history.length;
@@ -784,6 +786,61 @@ function renderAdvice() {
   if (missing.length > 1) {
     set('#adviceNote', '预计成功率 = 官方加格门槛 + 硬冲突/容量拦截 + 等概率顶替假设；不是官方承诺。多本缺失时同模型等价，实际优先选更便宜的书——本器没有价格数据。');
   }
+}
+
+function renderLaoduanAdvice() {
+  const box = $('#laoduanBox'); if (!box) return;
+  const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  if (!LAODUAN) {
+    box.dataset.level = 'none'; set('#laoduanVerdict', '老段规则数据未载入'); set('#laoduanExplain', '缺少 data/laoduan_position_2026_09.json。');
+    state.laoduanEstimate = { level: 'none' }; return;
+  }
+  const S = state.skills;
+  const hasFam = (fam) => S.some(x => familyOf(x) === fam);
+  const pos = (fam) => { const i = S.findIndex(x => familyOf(x) === fam); return i < 0 ? null : i + 1; };
+  const conflicts = LAODUAN.conflictPairs.filter(p => hasFam(p.a) && hasFam(p.b));
+  const xumiPos = pos('须弥真言');
+  let level = 'none', title = '未命中视频明确示例';
+  let explain = '视频明确示范的是 4 技能须弥的跑位与少量冲突对；当前台面没有可套用的提示，不能拿来预测。此层只是玩家经验。';
+  let rate = '';
+
+  if (xumiPos && S.length === 4 && xumiPos === 4 && hasFam('法术连击')) {
+    level = 'danger';
+    title = '老段位置论：高危 · 须弥在 4 号位 + 法连';
+    explain = '命中视频危险示例：4技能须弥，法连在2号位、须弥跑到4号位。视频说打大法很可能掉须弥，建议不要打，卖/回炉。这是作者口述，没有样本。';
+    rate = '视频口述：约 80% 掉须弥（保住约 20%）；无样本，不是官方概率。';
+  } else if (xumiPos === 1) {
+    level = 'safe';
+    title = '老段位置论：低风险 · 须弥在 1 号位';
+    explain = '命中视频安全示例：须弥本该末位却跑到1号位。视频称打大法只动后三个，1号位不动，很难掉、一般能成。这个说法与九游2023的事前预测反例冲突。';
+    rate = '视频说“很难掉 / 一般能成”，未给百分比。';
+  } else if (xumiPos) {
+    explain = `当前须弥真言在 ${xumiPos} 号位（共 ${S.length} 个技能）；不是视频明确举例的“4号位+法连”或“1号位”，无法套用。`;
+  }
+  if (conflicts.length) {
+    const names = conflicts.map(p => `${p.a} ↔ ${p.b}`).join('、');
+    if (level === 'none') { level = 'warn'; title = `老段位置论：命中冲突对 · ${names}`; }
+    explain += ` 另外命中视频冲突对：${names}（作者称“很容易二选一”；不是官方硬冲突，也不是确定掉率）。`;
+  }
+  box.dataset.level = level;
+  set('#laoduanVerdict', title);
+  set('#laoduanExplain', explain);
+  const rateEl = $('#laoduanRate');
+  rateEl.hidden = !rate; rateEl.textContent = rate;
+  state.laoduanEstimate = { level, title, rate, xumiPos, conflictPairs: conflicts.map(p => [p.a, p.b]), note: explain };
+}
+
+function loadLaoduanExample(kind) {
+  const ex = LAODUAN && LAODUAN.examples && LAODUAN.examples[kind];
+  if (!ex || !Array.isArray(ex.skills)) return;
+  state.skills = ex.skills.filter(n => E.skillsByName.has(n));
+  state.initialSkills = [...state.skills];
+  state.targets = new Set();
+  state.history = []; state.lastResult = null; state.mcResult = null; state.mcMeta = null;
+  state.skillPage = 0;
+  state.selectedBook = ex.book && E.skillsByName.has(ex.book) ? ex.book : null;
+  saveState(); switchView('lab'); renderLab();
+  showToast(`已载入老段${kind === 'danger' ? '危险' : '安全'}示例：图标识别，高低级可能混`);
 }
 
 function renderTargets() {
@@ -1042,6 +1099,8 @@ function bindEvents() {
     }
     if (a.action === 'pick-book' && a.book) { setSelectedBook(a.book); showToast(`已采用建议书：${a.book}`); }
   });
+  $('#laoduanDangerBtn').addEventListener('click', () => loadLaoduanExample('danger'));
+  $('#laoduanSafeBtn').addEventListener('click', () => loadLaoduanExample('safe'));
   $('#lastResult').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-action]'); if (!b) return;
     if (b.dataset.action === 'undo-last') undoStep();
@@ -1149,7 +1208,11 @@ async function boot() {
       const cr = await fetch('data/player_cases_2026_12.json', { cache: 'no-store' });
       if (cr.ok) PLAYER_CASES = await cr.json();
     } catch (err) { console.warn('player cases not loaded', err); }
-    window.XYQ_SIM_APP = { state, E, CATALOG, switchView, choosePet, selectExample, addTargetFromUi, addSkillToBoard, playerCases: PLAYER_CASES };
+    try {
+      const lr = await fetch('data/laoduan_position_2026_09.json', { cache: 'no-store' });
+      if (lr.ok) LAODUAN = await lr.json();
+    } catch (err) { console.warn('laoduan theory not loaded', err); }
+    window.XYQ_SIM_APP = { state, E, CATALOG, LAODUAN, switchView, choosePet, selectExample, addTargetFromUi, addSkillToBoard, playerCases: PLAYER_CASES };
     const meta = CATALOG.meta;
     $('#hero-pet-count').textContent = meta.counts.pets;
     $('#hero-skill-count').textContent = meta.counts.skillNames;

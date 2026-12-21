@@ -188,9 +188,19 @@
               <li><strong>显式假设：</strong>顶替时每个已有技能等概率——不是官方规则，本器据此测算。</li>
               <li><strong>已验证硬冲突 / 容量：</strong>先拦截不可共存；参战≥125 的3技能不能追4格。</li>
               <li><strong>玩家案例（只用于决策）：</strong>先定可接受目标、达标即停、预留循环预算；不把成功帖当概率。</li>
-              <li><strong>未纳入：</strong>位置、时辰、垫书“精准掉书”没有可靠对照，不进成功率。</li>
+              <li><strong>主模型不纳入：</strong>位置、时辰、垫书“精准掉书”没有可靠对照，不进上面的成功率。下方另列「老段位置论试算（玩家经验·未验证）」，只做风险提示。</li>
             </ul>
           </details>
+          <div id="laoduanBox" class="laoduan-box">
+            <div class="laoduan-head"><span>老段位置论试算</span><small>玩家经验 · 未验证</small></div>
+            <p id="laoduanVerdict" class="laoduan-verdict">未命中视频明确示例</p>
+            <p id="laoduanExplain" class="laoduan-explain">按 2026-09-04 老段视频的「当前技能顺序图 / 冲突图」：只对视频明确说的须弥跑位与冲突对给风险提示；不改写官方概率，不进入上面的预计成功率。</p>
+            <p id="laoduanRate" class="laoduan-rate" hidden></p>
+            <div class="laoduan-actions">
+              <button id="laoduanDangerBtn" class="laoduan-example-btn" type="button">载入危险示例</button>
+              <button id="laoduanSafeBtn" class="laoduan-example-btn" type="button">载入安全示例</button>
+            </div>
+          </div>
         </section>
 
         <hr class="hairline">
@@ -378,6 +388,7 @@
         </div>
         <p><strong>计算口径：</strong>当前技能 + 参战等级 + 目标集合 → 先做硬冲突/容量校验；再按官方加格率与等概率顶替，做 600 次固定 seed 的快速估算（点击“模拟到达目标”后显示你那次 1000 次的结果）。<strong>预算内预计达标率</strong>=成功局数/局数；<strong>下一本推进 1 格</strong>=本次加格 + 本次顶替到非目标技能的概率：<code>pAdd + pReplace × (非目标数 / 现有技能数)</code>。</p>
         <p class="source-line">2026-12-21 检索补充：<a href="https://ngabbs.com/read.php?tid=47327508" target="_blank" rel="noopener">NGA 八技能实测记录 ↗</a>（19本约3000R，作者建议模拟“最终打几本上”的分布；“规则完全随机”）与 <a href="https://www.17173.hl.cn/collection/2026mhxydsjqgcfczmwdljjnkwzjss/" target="_blank" rel="noopener">自媒体“1247份样本”文 ↗</a>（无原始数据，不采信）。这些只支撑“控制预算/模拟分布”，不支持位置或时辰提效。</p>
+        <div class="callout"><strong>已应用：老段位置论试算（玩家经验，未验证）。</strong><span>据 2026-09-04 抖音「梦幻西游（老段）」视频：当前技能顺序图/冲突图；视频明确举例——<strong>4技能须弥在4号位且带法连 → 打大法危险（口述约80%掉须弥）</strong>；<strong>须弥在1号位 → 很难掉</strong>；冲突对<strong>再生↔须弥真言、合纵↔法术波动</strong>“很容易二选一”。本器把这些做成独立性提示（可载入危险/安全示例），<strong>不进入官方概率或等概率模型的成功率</strong>；视频无样本、无逐帧校验，且与“6技能内顺序常乱、顺序只能事后解释”的既有反例冲突。</span></div>
       </article>
 
       <article class="panel rule-feature rule-wide">

@@ -642,6 +642,22 @@ h1, h2, h3, p { margin-top: 0; }
 .advice-rule h3 { margin: 0 0 5px; font-family: var(--serif); font-size: 16px; color: #e8f3e9; }
 .advice-rule .tick-list { margin: 0; font-size: 11px; line-height: 1.7; }
 
+/* ------------------------------------------------------------------ 老段位置论（玩家经验） */
+.laoduan-box { margin-top: 10px; padding: 9px 10px; border: 1px dashed rgba(195,167,240,.43); border-radius: 10px; background: rgba(195,167,240,.05); }
+.laoduan-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; color: #d5c1f4; font-size: 9px; font-weight: 800; letter-spacing: .04em; }
+.laoduan-head small { padding: 1px 5px; border: 1px solid rgba(195,167,240,.35); border-radius: 999px; color: #cbb7e8; font-size: 8px; font-weight: 500; white-space: nowrap; }
+.laoduan-verdict { margin: 0 0 4px; color: #f1e8ff; font-family: var(--serif); font-size: 17px; line-height: 1.4; }
+.laoduan-box[data-level="danger"] { border-color: rgba(238,138,118,.62); background: rgba(238,138,118,.08); }
+.laoduan-box[data-level="danger"] .laoduan-verdict { color: #ffd3c8; }
+.laoduan-box[data-level="safe"] { border-color: rgba(80,219,182,.44); background: rgba(80,219,182,.055); }
+.laoduan-box[data-level="safe"] .laoduan-verdict { color: #b8f5df; }
+.laoduan-box[data-level="warn"] .laoduan-verdict { color: #f5dbac; }
+.laoduan-explain { margin: 0; color: #c1c7c9; font-size: 10px; line-height: 1.65; }
+.laoduan-rate { margin: 5px 0 0; padding-left: 6px; border-left: 2px solid var(--red); color: #ffd0c5; font-size: 10px; line-height: 1.55; }
+.laoduan-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.laoduan-example-btn { border: 1px solid rgba(195,167,240,.3); border-radius: 4px; padding: 3px 6px; color: #d1c2ee; background: rgba(28,21,42,.48); font-size: 9px; line-height: 1.45; cursor: pointer; }
+.laoduan-example-btn:hover { border-color: var(--purple); color: #f0e9ff; }
+
 @media (max-width: 1250px) {
   .lab-layout { grid-template-columns: 288px minmax(0, 1fr); }
   .odds-panel { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; }
