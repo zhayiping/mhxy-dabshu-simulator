@@ -1,64 +1,91 @@
-# 验收记录（2026-12-20 第二轮复核后）
+# 验收记录（2026-12-21 第三轮：游戏内风格 UI + 技能图标 + 成功率边界）
 
-日期：2026-12-20（Asia/Shanghai）
+日期：2026-12-21（Asia/Shanghai）
 
 ## 线上
 
 - URL：<https://zhayiping.github.io/mhxy-dabshu-simulator/>
 - 仓库：<https://github.com/zhayiping/mhxy-dabshu-simulator>
-- 部署：GitHub Pages legacy，来源分支 `gh-pages`，路径 `/`，HTTPS enforced。
-- Pages build：`status=built`，build commit `ebb8c0190021605d76ba3aa296080cd3022c7e9f`（2026-12-20 10:21 UTC）。
-- 源码 main：`16e09f8adc2e5f7384d74cde97523c10d9f5828b`。
-- 本地 Git 恢复说明：重初始化时旧对象库损坏，保留了远端旧 main 为分支 `archive-2026-12-20-before-second-pass`（`e21a534…`）；新的 main 从当前完整工作树创建。
-- 公网首页、`data/catalog.json`、`data/player_cases_2026_12.json`、`js/app.js`、`js/engine.js`、CSS、图标加载成功；完整 E2E 直接对公网 URL 运行通过。
+- 部署：GitHub Pages legacy，来源 `gh-pages`，路径 `/`，HTTPS enforced。
+- 源码 main：`db48fbfad46435713d6127945d8872e83e4ca959`
+- Pages build commit：`0e92281a0aec738f2aba1b373ec36a1950f6d38f`，`status=built`。
+- 公网完整 E2E 通过；首页已见游戏内风格“召唤兽技能”窗口、3×2 技能格和技能图标。
+
+## 本轮改变
+
+### 界面：游戏内风格技能窗
+
+- 中央技能台改为：金边“召唤兽技能”窗口、3×2 每页 6 格、翻页箭头、金色图标框、`当前图 / 队伍图（不模拟）` 页签、底部“使用魔兽要诀”。
+- 明确标注“只按入台顺序显示 ≠ 游戏内排序”；没有把本器顺序说成官方顺序。
+- 每个技能格有官方 40×40 图标（或字印兜底）、等级、顺序、★设目标、×移除；超过 6 个技能可翻页。
+- 视觉风格仿游戏内 UI，但不是网易官方客户端资源；不宣称像素级复刻。
+
+### 图标：313个，相关技能 211/211 全覆盖
+
+- 官方工具 JS 使用 `https://cbg-xyq.res.netease.com/images/skill/{id}.gif`（3 位编码补 0；5 位直接用原 ID）。
+- 成功下载 **312** 个技能名的官方图标（覆盖全部 **210** 个官方相关技能）。
+- 新技能 `源源不绝` 用 2026-12-16 玩家图鉴截图裁剪，得到 **211/211** 相关技能全覆盖。
+- 全量 603 个技能名中 **313** 个有图标；其余 290 个多为非召唤兽技能字典条目，无同源图标，用 `skill-icon-fallback` 字印兜底（不冒充官方图标）。
+- `data/skill_icon_map.json` 记录 技能名→id/本地文件/URL/来源；`scripts/fetch_skill_icons.py` 可重新抓取/生成映射。
+- 新图标用于：技能格、左栏“关联技能”标签、技能弹窗、技能图鉴、详情页技能列表。
+
+### 准确率：把“提高成功率”说准确
+
+本轮再次联网搜索 2026-12 的玩家视频/攻略、直播切片与数学讨论，新增发现：
+
+- 16技能雷鸟人打成“全红净台四季宝宝”的成功报道（2026-12-09，仍是曝光个案，不披露总数/全部前置失败）。
+- 6只10+技能特殊宝宝样本：文章标题称“一本掉率50%，成品率仅16.7%”；是反例，不是概率表。
+- 多篇“2026 42%/22% 位置概率”“成功率70%-80%”等精确数字仍无原始记录/可复核方法，不采信。
+
+应用：
+
+- `simulateToTargets` 增加**可达到上限**校验：`maxReachable = max(当前技能数, 参战<125 ? 4 : 3)`。3技能且参战≥125要4格、4格后还向更多格，直接 `valid:false` 并指出最多可达数；不再跑无意义的 0% 模拟。
+- 规则页新增「把提高成功率说准确」段：不实现位置/时辰/垫书提效；可做的是别做0%的事、定可接受集合/止损、官方认证（本器未建模）。
+- 2026-12-21 补录玩家案例：25条=19成功/1混合/5失败，7条模式；`player_case_patterns` 未增造新“成功秘诀”。
+- 仍保留 **等概率顶替** 显式假设；没有把它说成官方概率。
 
 ## 自动化测试
 
 ### 规则引擎 / 数据（Node，`scripts/test_engine.mjs`）
 
-结果：**ALL 11 TEST GROUPS PASSED**（完整输出见 `docs/test-engine.txt`）。
+结果：**ALL 11 TEST GROUPS PASSED**（`docs/test-engine.txt`）。
 
-覆盖：271 / 603 / 211 数据与前瞻层分离、特处士/源源不绝/克敌五行前瞻断言、官方概率表、硬冲突家族、preview 校验、逐结果（加格、顶替、冲突不修改状态）、固定种子蒙特卡洛、5% 分布、空台到目标、不可能目标拒绝、已满足目标。
+覆盖：271/603/211、技能图标 313/211 与本地文件存在、前瞻分离、官方概率表、硬冲突、加格/顶替边界、撤销不变性、固定种子 Monte Carlo、5% 分布、空台到目标、硬冲突拒绝、**容量上限拒绝**、已满足目标。
 
-### 玩家案例校验（Python，`scripts/validate_player_cases.py`）
+### 玩家案例（Python，`scripts/validate_player_cases.py`）
 
-结果：**PASS player cases: 23 {'success': 18, 'mixed': 1, 'failure': 4}；PASS patterns: 7，case_ids 全部可解析**。
+结果：**PASS player cases: 25 {'success': 19, 'mixed': 1, 'failure': 5}；PASS patterns: 7，case_ids 全部可解析**。
 
 ### 浏览器 E2E（Playwright + Chromium，`scripts/e2e_test.mjs`）
 
-对本地和公网各跑通一次；日志见 `docs/test-e2e-local.txt`、`docs/test-e2e-live.txt`：
+本地与公网各跑通一次；日志 `docs/test-e2e-local.txt`、`docs/test-e2e-live.txt`：
 
 ```text
-ALL 11 E2E GROUPS PASSED · https://zhayiping.github.io/mhxy-dabshu-simulator/
+ALL 12 E2E GROUPS PASSED · https://zhayiping.github.io/mhxy-dabshu-simulator/
 ```
 
-覆盖：初始 271/603/211（261官方+10前瞻）、前瞻筛选→特处士详情→返回、打一本+撤销、参战 125↔124 阈值、选书搜索、4 目标 1000 次蒙特卡洛、localStorage 刷新保持、谛听详情→上场、技能图鉴→源源不绝/克敌五行/拿来打、空台 0→1 100%、玩家案例7模式/23例与成功18/失败4筛选、PC01 跳转、规则页 + 390px 无横向溢出。浏览器 `pageerror` / `console.error` 为 0。
+覆盖：271/603/211；官方图标自然宽>0；6格分页加至7技能翻页/切回；前瞻→特处士详情；打一本+撤销；125↔124阈值；选书搜索；4目标1000次MC；localStorage刷新；谛听详情；技能图鉴→源源不绝/克敌五行/拿来打；0→1=100%；玩家案例7模式/25例、成功19/失败5筛选；规则页、390px无横向溢出。浏览器 pageerror/console.error=0。
 
-截图：`docs/screenshot-lab.png`（桌面全页）、`screenshot-cases.png`（玩家案例）、`screenshot-pets.png`、`screenshot-rules.png`、`screenshot-mobile.png`。
-
-## 数据快照哈希
+## SHA-256
 
 见 `data/SHA256SUMS`：
 
-- 官方 gSync 原始：`e7af49d239e2d5b013ab54979791ecbabca385a48d671a212e32004796ec0670`（与 2026-12-20 重新请求完全一致）
-- 前瞻层 `data/upcoming_2026_12.json`：`9fc5043189f3c989c7e0ab2b5df9db3ad58907961fe0af9d9657a45e0b106a5f`
-- 玩家案例 `data/player_cases_2026_12.json`：`2cfd2aaa363d5ae2fc9bb1af54b2ec687a1b1c4f88247adf27dff1a286181e03`
-- 归一化 catalog：`7db2b30ce446bc02104d82afedc07f50bb9cc21537b9d5c1d4afab91d9fb6148`
-- app：`5fe6a5aa53cc8bfb48f993ff433df5709b28154188c72d7d70a618d1fc96fc5a`
-- index：`96e0c23e66ad22e7bc729ca369cffb2aa53b7bbbd7eb2e8fa9e5317cd069809c`
+- 官方 gSync 原始：`e7af49d239e2d5b013ab54979791ecbabca385a48d671a212e32004796ec0670`
+- upcoming：`9fc5043189f3c989c7e0ab2b5df9db3ad58907961fe0af9d9657a45e0b106a5f`
+- player_cases：`4352087e4879ebe37ea60e2253bfd74548aa3687424997b103cbe996526fede6`
+- skill_icon_map：`d36753ff6a59282afa491894818d439bd9e6c8faf2cd15e801479eaa8b2aeed7`
+- catalog：`9ba3b15a60c6f82d7dd61bf74f909f2bfd4afbdcb7cdc7e3893f7518034714be`
+- engine：`6aa0313d446aadb6768a6179249ac3559dd7a89ad9472eef3357497d0de44f4f`
+- app：`ad16f4b16c34e27eaab028676c173513bb2e5134c21b98d0b95261033f0935a0`
+- index：`9e87a4911cfdba372e74c70ae741aeffeb6fe52ffecbf2de77aec9a49b677973`
+- CSS：`b28f241bb65e12cd1a61ec675564bf0b7af6e63358b0e6dd0d7dac46fb054370`
 
-官方数据 op_time：**2026-12-15 08:30:02**，gSync 版本 2299；本轮重新请求仍是最新版本。另加 **10 只** 时间服开发测试前瞻（`preview=true`，2026-12-16 起测试，预计 12-29 全服）。
+官方数据 op_time **2026-12-15 08:30:02**，gSync v2299（2026-12-21 仍未更新）；含10只时间服开发测试前瞻 preview=true。
 
-## 本轮范围
+## 诚实边界
 
-- 新宠/新技能只收**时间服（电脑版）**「筑梦成家」开发测试：10只新宠、新技能源源不绝、克敌五行测试调整；**不含畅玩服与手游**。
-- 玩家案例只来自公开标题/简介/已存正文，未逐条转写/逐帧；18成功/1混合/4失败，不能当概率。
-- 知识库本轮：B站候选 1594 / 核心 649、攻略 63 / 核心 39、claims 21 / 91、player_cases 23、patterns 7、coverage_gaps 11。
-
-## 说明
-
-- 这是非官方概率教学盘；官方没有公布逐技能的顶替选中分布，**等概率抽样是显式假设**。
-- 2026-10-23 新浪黑猫的投诉是玩家单方陈述、处理中：不能证明隐藏权重，但支持“逐技能概率未公开”的判断。
-- 2026 SEO 的 41.5%、32%-38%、假“白皮书”和“特殊技能锁”不采用；官方只有“法术认证”例外，且模拟器未建模。
-- 线上验收只证明页面/交互/规则引擎按我们定义的模型运行；不代表本模拟器能预测真实服务器上的单次掉落。
-- 实际游戏当前规则以游戏内说明为准；官方 gSync 更新后需重新拉取并替换前瞻层。
+- 非官方工具；无网易授权。界面“像游戏内”是视觉借用，不是客户端 UI 源码复用。
+- 官方没公布逐技能覆盖权重；“等概率顶替”仍是显式假设，模拟器的成功率是模型内的条件概率，不保证游戏账户。
+- 没有任何方法被证实能提高官方单次掉率；本器不实现位置/时辰/垫书“提效”。能提高的是目标达成机会：避免不可达目标、在预算内止损、官方法术认证（未建模）。
+- 图标 313/603 非全量：211个相关技能全覆盖，另外290个通用字典无官方同源图标，用字印兜底。
+- 2026 SEO 的精确掉率/“特殊技能锁”不采信；官方只有法术认证。
