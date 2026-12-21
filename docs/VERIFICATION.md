@@ -7,8 +7,8 @@
 - URL：<https://zhayiping.github.io/mhxy-dabshu-simulator/>
 - 仓库：<https://github.com/zhayiping/mhxy-dabshu-simulator>
 - 部署：GitHub Pages legacy，来源 `gh-pages`，路径 `/`，HTTPS enforced。
-- 源码 main：`db48fbfad46435713d6127945d8872e83e4ca959`
-- Pages build commit：`0e92281a0aec738f2aba1b373ec36a1950f6d38f`，`status=built`。
+- 源码 main（功能 + 页脚）：`9582c2d`（验收 docs 之后另有一笔纯文档提交）
+- Pages build commit：`1e4dae5f55e53fcddbe4c1ce28c0eb954b061c45`，`status=built`（2026-12-21 00:46 UTC）。
 - 公网完整 E2E 通过；首页已见游戏内风格“召唤兽技能”窗口、3×2 技能格和技能图标。
 
 ## 本轮改变
@@ -77,7 +77,7 @@ ALL 12 E2E GROUPS PASSED · https://zhayiping.github.io/mhxy-dabshu-simulator/
 - catalog：`9ba3b15a60c6f82d7dd61bf74f909f2bfd4afbdcb7cdc7e3893f7518034714be`
 - engine：`6aa0313d446aadb6768a6179249ac3559dd7a89ad9472eef3357497d0de44f4f`
 - app：`ad16f4b16c34e27eaab028676c173513bb2e5134c21b98d0b95261033f0935a0`
-- index：`9e87a4911cfdba372e74c70ae741aeffeb6fe52ffecbf2de77aec9a49b677973`
+- index：`4363fae95fee27e4f36cf6cf2cb7517b04d9cbaaed3fd4fd1caa6d3b29850c72`
 - CSS：`b28f241bb65e12cd1a61ec675564bf0b7af6e63358b0e6dd0d7dac46fb054370`
 
 官方数据 op_time **2026-12-15 08:30:02**，gSync v2299（2026-12-21 仍未更新）；含10只时间服开发测试前瞻 preview=true。
