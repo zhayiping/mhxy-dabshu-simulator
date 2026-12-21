@@ -19,11 +19,13 @@ let MODAL_STATE = null;
 let TOAST_TIMER = null;
 const LS_KEY = 'mhxy-dabshu-simulator-v1';
 const VIEWS = ['lab', 'pets', 'skills', 'cases', 'rules'];
+const SKILLS_PER_PAGE = 6;
 const TIER_ORDER = { '超级': 4, '高级': 3, '低级': 2, '特殊': 1 };
 
 const state = {
   petId: null, carry: 45, skills: [], targets: new Set(), selectedBook: null,
   history: [], lastResult: null, mcResult: null, mcMeta: null,
+  skillPage: 0,
   ui: {
     petQuery: '', petGroup: '全部', petLimit: 48,
     skillQuery: '', skillFilter: 'relevant', skillLimit: 36,
@@ -52,6 +54,10 @@ function previewBadge(pet) { return pet?.preview ? '<span class="badge badge-red
 function skillDescText(s) {
   if (!s) return '';
   return s.previewDesc ? `【开发测试调整】${s.previewDesc}（现行：${s.desc}）` : (s.desc || '');
+}
+function skillIconHtml(s) {
+  if (s && s.icon) return `<img class="skill-icon" src="${esc(s.icon)}" alt="" width="40" height="40" loading="lazy" decoding="async">`;
+  return `<span class="skill-icon skill-icon-fallback" aria-hidden="true">${esc((s && s.name ? s.name : '?').slice(0, 1))}</span>`;
 }
 function petSearchBlob(p) {
   return `${p.name} ${p.epithet || ''} ${p.scene || ''} ${p.desc || ''} ${p.carryNote || ''} ${[...p.baseSkills, ...p.possibleSkills, ...p.stage1Skills, ...p.stage2Skills].join(' ')}`.toLowerCase();
@@ -107,6 +113,7 @@ function selectExample(force = false) {
   state.lastResult = null;
   state.mcResult = null;
   state.mcMeta = null;
+  state.skillPage = 0;
   state.selectedBook = E.skillsByName.has('高级必杀') ? '高级必杀' : null;
   state.ui.petGroup = '全部'; state.ui.petQuery = ''; state.ui.petLimit = 48;
   if (force) showToast('已载入示例：雷鸟人 + 高级必杀');
@@ -125,6 +132,7 @@ function choosePet(petId, { quiet = false } = {}) {
   state.lastResult = null;
   state.mcResult = null;
   state.mcMeta = null;
+  state.skillPage = 0;
   state.selectedBook = null;
   saveState();
   switchView('lab');
@@ -139,6 +147,7 @@ function clearWorkspace() {
   state.lastResult = null;
   state.mcResult = null;
   state.selectedBook = null;
+  state.skillPage = 0;
   saveState(); renderLab();
 }
 
@@ -153,6 +162,7 @@ function randomInitial() {
   if (!out.length) out = [...pet.stage1Skills].slice(0, 3);
   state.skills = [...new Set(out)];
   state.targets = new Set(); state.history = []; state.lastResult = null; state.mcResult = null; state.selectedBook = null;
+  state.skillPage = 0;
   saveState(); renderLab();
   showToast('已生成教学用随机初态（不代表真实捕获概率）');
 }
@@ -164,6 +174,7 @@ function loadInitialSkills() {
     return;
   }
   state.skills = [...pet.defaultSkills]; state.targets = new Set(); state.history = []; state.lastResult = null; state.mcResult = null; state.selectedBook = null;
+  state.skillPage = 0;
   saveState(); renderLab();
   showToast(`已载入 ${pet.name} 的初始技能（${state.skills.length} 个）`);
 }
@@ -172,7 +183,7 @@ function addSkillToBoard(name, announce = true) {
   if (!E.skillsByName.has(name)) return;
   if (state.skills.includes(name)) { if (announce) showToast(`已在台面：${name}`); return; }
   if (state.skills.length >= E.maxSlots) { showToast(`本模拟器上限 ${E.maxSlots} 格，已满。`); return; }
-  state.skills.push(name); state.mcResult = null; state.mcMeta = null;
+  state.skills.push(name); state.skillPage = Math.floor((state.skills.length - 1) / SKILLS_PER_PAGE); state.mcResult = null; state.mcMeta = null;
   saveState(); renderLab();
 }
 
@@ -200,6 +211,7 @@ function undoStep() {
   const last = state.history.pop();
   state.skills = [...last.before];
   state.lastResult = null; state.mcResult = null; state.mcMeta = null;
+  state.skillPage = 0;
   state.selectedBook = last.book || null;
   saveState(); renderLab();
   showToast('已撤销上一本');
@@ -217,6 +229,7 @@ function castBook() {
   const step = state.history.length + 1;
   state.history.push({ step, book, outcome: res.outcome, lost: res.lost, pAdd: res.pAdd, before: res.previous });
   state.skills = res.state.skills;
+  state.skillPage = Math.floor(Math.max(0, state.skills.indexOf(book)) / SKILLS_PER_PAGE);
   state.lastResult = { ok: true, step, book, outcome: res.outcome, lost: res.lost, pAdd: res.pAdd };
   state.selectedBook = null;
   state.mcResult = null; state.mcMeta = null;
@@ -330,6 +343,7 @@ function renderPickerList() {
     const current = (isBook && state.selectedBook === s.name) || (!isBook && state.targets.has(s.name));
     html += `<button type="button" class="picker-item ${current ? 'is-current' : ''}" data-pick-skill="${esc(s.name)}" ${disabled ? 'disabled' : ''} aria-label="${esc(isBook ? '选择兽诀 ' : '设为目标 ') + esc(s.name)}">
       <span class="tier-badge" data-tier="${esc(s.tier)}">${esc(s.tier)}</span>
+      ${skillIconHtml(s)}
       <span class="picker-copy"><strong>${esc(s.name)}${s.preview ? ' <span class="badge badge-red">测试新增</span>' : (s.previewDesc ? ' <span class="badge badge-red">测试调整</span>' : '')}</strong><small>${esc(s.family)}家族 · ${s.summonCount ? `出现于 ${s.summonCount} 只召唤兽` : (s.inOfficialTable ? '官方图鉴' : '技能字典')}</small><span class="picker-desc">${esc(skillDescText(s))}</span></span>
       <span class="picker-extra">${extra}</span>
     </button>`;
@@ -356,7 +370,7 @@ function addTargetFromUi(name) {
 function openPetDetail(petId) {
   const pet = E.petsById.get(String(petId)); if (!pet) return;
   prepareModal(pet.preview ? 'BESTIARY ENTRY · 开发测试前瞻' : 'BESTIARY ENTRY · 官方数据', pet.name);
-  const tierChip = (name) => `<span class="detail-skill" data-tier="${esc(skillTier(name))}">${esc(name)}</span>`;
+  const tierChip = (name) => `<span class="detail-skill" data-tier="${esc(skillTier(name))}">${skillIconHtml(E.skillsByName.get(name))}${esc(name)}</span>`;
   const block = (title, list) => list.length ? `<div class="detail-block"><h3>${title}</h3><div class="detail-skills">${list.map(tierChip).join('')}</div></div>` : '';
   const statLabels = [['attack', '攻击资质'], ['defense', '防御资质'], ['hp', '体力资质'], ['mana', '法力资质'], ['speed', '速度资质'], ['dodge', '躲闪资质'], ['growth', '成长'], ['lifespan', '寿命']];
   const stats = statLabels.map(([k, label]) => {
@@ -421,7 +435,7 @@ function renderPetPanel(pet) {
   const chips = $('#petSkillChips');
   chips.innerHTML = suggestions.map(name => {
     const tier = skillTier(name);
-    return `<button type="button" class="skill-chip ${hasSkill(name) ? 'is-in' : ''}" data-add-skill="${esc(name)}" data-tier="${esc(tier)}" aria-pressed="${hasSkill(name)}" title="${esc(skillDescText(E.skillsByName.get(name)))}">${esc(name)}</button>`;
+    return `<button type="button" class="skill-chip ${hasSkill(name) ? 'is-in' : ''}" data-add-skill="${esc(name)}" data-tier="${esc(tier)}" aria-pressed="${hasSkill(name)}" title="${esc(skillDescText(E.skillsByName.get(name)))}">${skillIconHtml(E.skillsByName.get(name))}${esc(name)}</button>`;
   }).join('') || `<span class="mini-empty">官方数据未列关联技能。</span>`;
   chips.onclick = (e) => { const b = e.target.closest('button[data-add-skill]'); if (b) addSkillToBoard(b.dataset.addSkill); };
   $('#petSkillChips').previousElementSibling.querySelector('span').textContent = pet.preview
@@ -432,20 +446,34 @@ function renderPetPanel(pet) {
 function renderSkillGrid() {
   const root = $('#skillGrid');
   const empty = $('#emptyBoard');
+  const pager = $('#skillPager');
   if (!state.skills.length) {
-    root.innerHTML = ''; empty.hidden = false; return;
+    state.skillPage = 0;
+    root.innerHTML = ''; empty.hidden = false; if (pager) pager.hidden = true; return;
   }
   empty.hidden = true;
-  root.innerHTML = state.skills.map((name, i) => {
+  const total = state.skills.length;
+  const pages = Math.ceil(total / SKILLS_PER_PAGE);
+  state.skillPage = Math.max(0, Math.min(Number(state.skillPage) || 0, pages - 1));
+  const start = state.skillPage * SKILLS_PER_PAGE;
+  root.innerHTML = state.skills.slice(start, start + SKILLS_PER_PAGE).map((name, j) => {
+    const i = start + j;
     const s = E.skillsByName.get(name);
     const tier = s?.tier || '特殊';
     const fam = s?.family && s.family !== name ? `${s.family}家族` : '独立 / 专属技能';
-    return `<article class="skill-card ${state.targets.has(name) ? 'is-target' : ''}" data-tier="${esc(tier)}">
+    return `<article class="skill-card ${state.targets.has(name) ? 'is-target' : ''}" data-tier="${esc(tier)}" data-skill="${esc(name)}">
+      <span class="skill-card-icon-frame">${skillIconHtml(s)}</span>
       <div class="skill-card-copy"><span class="tier-tag">${esc(tier)} · 0${i + 1}</span><strong>${esc(name)}</strong><span class="skill-family">${esc(fam)}</span></div>
       <button type="button" class="target-star ${state.targets.has(name) ? 'is-on' : ''}" data-action="target" data-name="${esc(name)}" aria-pressed="${state.targets.has(name)}" aria-label="${state.targets.has(name) ? '取消目标 ' : '设为目标 '}${esc(name)}" title="设为最终目标">★</button>
       <button type="button" class="skill-remove" data-action="remove" data-name="${esc(name)}" aria-label="从台面移除 ${esc(name)}" title="从台面移除">×</button>
     </article>`;
   }).join('');
+  if (pager) {
+    pager.hidden = pages <= 1;
+    $('#skillPageLabel').textContent = `${state.skillPage + 1} / ${pages}`;
+    $('#skillPrev').disabled = state.skillPage <= 0;
+    $('#skillNext').disabled = state.skillPage >= pages - 1;
+  }
 }
 
 function renderPreview() {
@@ -620,7 +648,7 @@ function renderSkillCodex() {
   const slice = list.slice(0, state.ui.skillLimit);
   $('#skillCodexCount').textContent = `${list.length} 个技能名 · ${CATALOG.meta.counts.skillIds} 条官方 ID`;
   $('#skillCodexGrid').innerHTML = slice.length ? slice.map(s => `<article class="skill-tile" data-tier="${esc(s.tier)}">
-    <div class="skill-tile-head"><span class="tier-badge" data-tier="${esc(s.tier)}">${esc(s.tier)}</span><h3>${esc(s.name)}</h3>${s.standardBook ? '<span class="badge badge-gold">经典兽诀</span>' : ''}${s.isSuper ? '<span class="badge badge-purple">超级</span>' : ''}${s.preview ? '<span class="badge badge-red">开发测试新增</span>' : ''}${s.previewDesc ? '<span class="badge badge-red">开发测试调整</span>' : ''}</div>
+    <div class="skill-tile-head">${skillIconHtml(s)}<span class="tier-badge" data-tier="${esc(s.tier)}">${esc(s.tier)}</span><h3>${esc(s.name)}</h3>${s.standardBook ? '<span class="badge badge-gold">经典兽诀</span>' : ''}${s.isSuper ? '<span class="badge badge-purple">超级</span>' : ''}${s.preview ? '<span class="badge badge-red">开发测试新增</span>' : ''}${s.previewDesc ? '<span class="badge badge-red">开发测试调整</span>' : ''}</div>
     <p class="skill-tile-desc">${esc(skillDescText(s))}</p>
     <div class="skill-tile-foot"><span>${s.summonCount ? `出现于 ${s.summonCount} 只` : (s.inOfficialTable ? '官方图鉴' : '技能字典')} · ${esc(s.family)}家族</span><span><button type="button" class="text-btn" data-action="skill-book" data-name="${esc(s.name)}">拿来打</button>　<button type="button" class="text-btn" data-action="skill-target" data-name="${esc(s.name)}">设为目标</button></span></div>
   </article>`).join('') : `<div class="codex-empty"><strong>没有这样的技能</strong>试试更短的关键词，或把筛选切回“召唤兽相关”。</div>`;
@@ -741,6 +769,8 @@ function bindEvents() {
     if (b.dataset.action === 'target') toggleTarget(b.dataset.name);
     if (b.dataset.action === 'remove') removeSkillFromBoard(b.dataset.name);
   });
+  $('#skillPrev').addEventListener('click', () => { if (state.skillPage > 0) { state.skillPage -= 1; renderSkillGrid(); } });
+  $('#skillNext').addEventListener('click', () => { state.skillPage += 1; renderSkillGrid(); });
   $('#carryInput').addEventListener('change', (e) => {
     state.carry = safeInt(e.target.value, state.carry); e.target.value = state.carry; state.mcResult = null; state.mcMeta = null; saveState(); renderLab();
   });

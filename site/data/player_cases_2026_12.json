@@ -578,6 +578,60 @@
         "https://www.bilibili.com/video/BV1VvUVB2Eyk"
       ],
       "evidence_level": "视频标题自述"
+    },
+    {
+      "id": "PC20",
+      "case_type": "success",
+      "date": "2026-12-09",
+      "player": "兽哥（叶子猪/网易号报道）",
+      "pet": "16技能雷鸟人",
+      "skill_count": 16,
+      "goal": "全红净台四季宝宝",
+      "books_used": null,
+      "cost_text": "未披露",
+      "outcome": "报道称打成“首只16技能全红净台四季宝宝”",
+      "tactic_tags": [
+        "16技能",
+        "高技能数",
+        "依次补书",
+        "高幸运开场"
+      ],
+      "lesson": "12月的新成功案例仍是自述+报道摘要：16技能也能全红，但报道未给总书数和全部前置失败；只能说明‘有人成功’，不能计算平均成功率。",
+      "source_refs": [
+        "web:163_2026_12_09_16skill",
+        "web:sohu_2026_12_09_16skill"
+      ],
+      "source_urls": [
+        "https://www.163.com/dy/article/LDN0U0KL0526D9CJ_pdya11y.html",
+        "https://news.sohu.com/a/1112303782_121143647"
+      ],
+      "evidence_level": "网易号/搜狐转载报道摘要（2026-12-09）；未看视频全文"
+    },
+    {
+      "id": "F05",
+      "case_type": "failure",
+      "date": "2026-12",
+      "player": "微信公众号文章（自媒体）",
+      "pet": "6只10+技能特殊宝宝",
+      "skill_count": null,
+      "goal": "6只10+技能特殊宝宝打书",
+      "books_used": null,
+      "cost_text": "未披露",
+      "outcome": "标题称：一本掉率50%，成品率仅16.7%（约6只成1只）；其余2只一本掉、最后一只也没全红",
+      "tactic_tags": [
+        "小样本",
+        "6只样本",
+        "高风险",
+        "失败对照"
+      ],
+      "lesson": "另一组更大的小样本也只有约1/6成品；看单个成功切片会产生严重幸存者偏差。它不是大样本统计，但足以提醒不要把成功视频当成功率。",
+      "source_refs": [
+        "web:wechat_2026_12_6special_pets"
+      ],
+      "source_urls": [
+        "https://mp.weixin.qq.com/s?__biz=MzkyOTkxOTg2MA==&mid=2247487649&idx=1&sn=18ffaf5608924bc0411b0a5f36f1c105"
+      ],
+      "evidence_level": "微信文章搜索标题/摘要；正文有验证码未取得；非研究样本"
     }
   ],
   "patterns": [
@@ -657,7 +711,8 @@
         "F02",
         "F03",
         "F04",
-        "PC15"
+        "PC15",
+        "F05"
       ],
       "action": "计算个人预算时用悲观锚点：默认会循环、默认贵书会掉；不要用头部主播的成功率当自己的期望。",
       "caveat": "F01是4只的小样本；它只能说明‘成功帖之外有失败’，不能给出总体成功率。"

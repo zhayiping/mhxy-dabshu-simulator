@@ -26,6 +26,8 @@
   "petsWithPossibleSkills": 223,
   "previewPets": 10,
   "previewNewSkills": 1,
+  "skillIcons": 313,
+  "relevantSkillIcons": 211,
   "official": {
    "pets": 261,
    "petsByGroup": {

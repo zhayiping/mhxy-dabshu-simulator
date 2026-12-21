@@ -58,6 +58,29 @@ await page.evaluate(() => window.scrollTo(0, 0));
 await page.waitForTimeout(450);
 await snap('screenshot-lab.png', true);
 
+// ---- game-style skill icons + six-per-page pager ----------------------------
+await page.waitForFunction(() => [...document.querySelectorAll('#skillGrid img.skill-icon')].every(i => i.complete && i.naturalWidth > 0));
+assert.equal(await page.locator('#skillGrid .skill-card .skill-icon').count(), 3);
+assert.match(await page.locator('#skillGrid').innerText(), /飞行/);
+await page.evaluate(() => {
+  const app = window.XYQ_SIM_APP;
+  ['高级必杀', '必杀', '高级连击', '连击'].forEach(n => app.addSkillToBoard(n));
+});
+assert.equal(await page.locator('#skillGrid .skill-card').count(), 1);
+assert.equal(await page.locator('#skillPager').isVisible(), true);
+assert.equal(await page.locator('#skillPageLabel').innerText(), '2 / 2');
+assert.match(await page.locator('#skillGrid').innerText(), /连击/);
+await page.click('#skillPrev');
+assert.equal(await page.locator('#skillGrid .skill-card').count(), 6);
+assert.equal(await page.locator('#skillPageLabel').innerText(), '1 / 2');
+await page.click('#skillNext');
+assert.equal(await page.locator('#skillGrid .skill-card').count(), 1);
+await page.click('#skillPrev');
+await page.click('#resetExampleBtn');
+assert.equal(await page.locator('#skillGrid .skill-card').count(), 3);
+assert.equal(await page.locator('#skillPager').isVisible(), false);
+ok('game-like board: official skill icons load; 6-per-page pager works; reset restores example');
+
 // ---- cast + undo -----------------------------------------------------------
 const before = await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]);
 await page.click('#castBtn');
@@ -189,12 +212,12 @@ await snap('screenshot-rules.png', false);
 await page.click('.nav-btn[data-view="cases"]');
 await page.waitForTimeout(200);
 assert.equal(await page.locator('#casePatterns .pattern-card').count(), 7);
-assert.equal(await page.locator('#caseList .case-card').count(), 23);
+assert.equal(await page.locator('#caseList .case-card').count(), 25);
 assert.match(await page.locator('#caseList').innerText(), /18\s*本/);
 await page.click('#caseFilters [data-case-filter="failure"]');
-assert.equal(await page.locator('#caseList .case-card').count(), 4);
+assert.equal(await page.locator('#caseList .case-card').count(), 5);
 await page.click('#caseFilters [data-case-filter="success"]');
-assert.equal(await page.locator('#caseList .case-card').count(), 18);
+assert.equal(await page.locator('#caseList .case-card').count(), 19);
 await page.click('#caseFilters [data-case-filter="all"]');
 await page.locator('#casePatterns [data-case-jump="PC01"]').first().click();
 await page.waitForTimeout(200);
@@ -202,7 +225,7 @@ await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'aut
 await page.evaluate(() => window.scrollTo(0, 0));
 await page.waitForTimeout(250);
 await snap('screenshot-cases.png', false);
-ok('player cases view: 7 patterns / 23 cases; failure4 / success18 filters; PC01 jump');
+ok('player cases view: 7 patterns / 25 cases; failure5 / success19 filters; PC01 jump');
 
 await page.click('.nav-btn[data-view="pets"]');
 await page.fill('#petSearch', '');

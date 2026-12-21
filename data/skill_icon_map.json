@@ -1,0 +1,2177 @@
+{
+ "asOf": "2026-12-21",
+ "source": "官方 CBG 技能图标（cbg-xyq.res.netease.com/images/skill/{id}.gif，来自官方工具 JS）+ 2026-12-16玩家图鉴裁剪的源源不绝",
+ "mapped": 313,
+ "byName": {
+  "万物之灵（土）": {
+   "id": "453",
+   "file": "assets/skills/0453.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0453.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "万物之灵（木）": {
+   "id": "454",
+   "file": "assets/skills/0454.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0454.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "万物之灵（水）": {
+   "id": "451",
+   "file": "assets/skills/0451.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0451.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "万物之灵（火）": {
+   "id": "450",
+   "file": "assets/skills/0450.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0450.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "万物之灵（金）": {
+   "id": "452",
+   "file": "assets/skills/0452.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0452.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "上古灵符": {
+   "id": "553",
+   "file": "assets/skills/0553.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0553.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "不息火种": {
+   "id": "56161",
+   "file": "assets/skills/56161.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56161.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "与生俱来": {
+   "id": "481",
+   "file": "assets/skills/0481.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0481.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "义薄云天": {
+   "id": "482",
+   "file": "assets/skills/0482.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0482.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "乘胜追击": {
+   "id": "517",
+   "file": "assets/skills/0517.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0517.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "五谷丰登": {
+   "id": "56155",
+   "file": "assets/skills/56155.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56155.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "从天而降": {
+   "id": "672",
+   "file": "assets/skills/0672.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0672.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "以牙还牙": {
+   "id": "56157",
+   "file": "assets/skills/56157.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56157.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "余音绕梁": {
+   "id": "56169",
+   "file": "assets/skills/56169.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56169.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "借你一用": {
+   "id": "56126",
+   "file": "assets/skills/56126.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56126.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "健壮（土）": {
+   "id": "358",
+   "file": "assets/skills/0358.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0358.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "健壮（木）": {
+   "id": "359",
+   "file": "assets/skills/0359.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0359.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "健壮（水）": {
+   "id": "356",
+   "file": "assets/skills/0356.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0356.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "健壮（火）": {
+   "id": "355",
+   "file": "assets/skills/0355.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0355.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "健壮（金）": {
+   "id": "357",
+   "file": "assets/skills/0357.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0357.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "偷袭": {
+   "id": "325",
+   "file": "assets/skills/0325.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0325.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "克敌五行": {
+   "id": "56005",
+   "file": "assets/skills/56005.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56005.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "八凶法阵": {
+   "id": "593",
+   "file": "assets/skills/0593.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0593.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "再生": {
+   "id": "309",
+   "file": "assets/skills/0309.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0309.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "冥思": {
+   "id": "310",
+   "file": "assets/skills/0310.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0310.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "冲冠一怒": {
+   "id": "56197",
+   "file": "assets/skills/56197.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56197.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "净台妙谛": {
+   "id": "689",
+   "file": "assets/skills/0689.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0689.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "凝光炼彩": {
+   "id": "690",
+   "file": "assets/skills/0690.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0690.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "凭风借力": {
+   "id": "518",
+   "file": "assets/skills/0518.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0518.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "出其不意": {
+   "id": "441",
+   "file": "assets/skills/0441.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0441.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "出奇制胜": {
+   "id": "462",
+   "file": "assets/skills/0462.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0462.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "剑荡四方": {
+   "id": "597",
+   "file": "assets/skills/0597.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0597.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "力劈华山": {
+   "id": "571",
+   "file": "assets/skills/0571.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0571.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "力大无穷（土）": {
+   "id": "458",
+   "file": "assets/skills/0458.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0458.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "力大无穷（木）": {
+   "id": "459",
+   "file": "assets/skills/0459.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0459.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "力大无穷（水）": {
+   "id": "456",
+   "file": "assets/skills/0456.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0456.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "力大无穷（火）": {
+   "id": "455",
+   "file": "assets/skills/0455.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0455.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "力大无穷（金）": {
+   "id": "457",
+   "file": "assets/skills/0457.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0457.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "势如破竹": {
+   "id": "442",
+   "file": "assets/skills/0442.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0442.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "北冥之渊": {
+   "id": "697",
+   "file": "assets/skills/0697.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0697.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "千钧一怒": {
+   "id": "662",
+   "file": "assets/skills/0662.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0662.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "反击": {
+   "id": "302",
+   "file": "assets/skills/0302.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0302.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "反震": {
+   "id": "303",
+   "file": "assets/skills/0303.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0303.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "叱咤风云": {
+   "id": "686",
+   "file": "assets/skills/0686.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0686.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "合纵": {
+   "id": "640",
+   "file": "assets/skills/0640.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0640.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "名副其实": {
+   "id": "56187",
+   "file": "assets/skills/56187.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56187.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "否定信仰": {
+   "id": "323",
+   "file": "assets/skills/0323.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0323.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "吸血": {
+   "id": "304",
+   "file": "assets/skills/0304.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0304.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "善恶有报": {
+   "id": "554",
+   "file": "assets/skills/0554.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0554.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "嗜血追击": {
+   "id": "596",
+   "file": "assets/skills/0596.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0596.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "因果连环": {
+   "id": "56184",
+   "file": "assets/skills/56184.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56184.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "土属性吸收": {
+   "id": "331",
+   "file": "assets/skills/0331.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0331.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "圣婴大王": {
+   "id": "56003",
+   "file": "assets/skills/56003.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56003.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "地狱烈火": {
+   "id": "429",
+   "file": "assets/skills/0429.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0429.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "壁垒击破": {
+   "id": "595",
+   "file": "assets/skills/0595.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0595.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "夜战": {
+   "id": "301",
+   "file": "assets/skills/0301.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0301.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "夜舞倾城": {
+   "id": "572",
+   "file": "assets/skills/0572.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0572.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "大快朵颐": {
+   "id": "667",
+   "file": "assets/skills/0667.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0667.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "天狐之舞": {
+   "id": "461",
+   "file": "assets/skills/0461.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0461.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "天降灵葫": {
+   "id": "663",
+   "file": "assets/skills/0663.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0663.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "天降鸿福": {
+   "id": "56189",
+   "file": "assets/skills/56189.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56189.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "太古灵符": {
+   "id": "56164",
+   "file": "assets/skills/56164.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56164.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "奔雷咒": {
+   "id": "426",
+   "file": "assets/skills/0426.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0426.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "好梦连连": {
+   "id": "656",
+   "file": "assets/skills/0656.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0656.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "妙手灵丹": {
+   "id": "56004",
+   "file": "assets/skills/56004.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56004.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "巨力踩踏": {
+   "id": "56181",
+   "file": "assets/skills/56181.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56181.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "幸运": {
+   "id": "317",
+   "file": "assets/skills/0317.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0317.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "弱点土": {
+   "id": "502",
+   "file": "assets/skills/0502.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0502.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "弱点水": {
+   "id": "503",
+   "file": "assets/skills/0503.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0503.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "弱点火": {
+   "id": "504",
+   "file": "assets/skills/0504.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0504.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "弱点雷": {
+   "id": "501",
+   "file": "assets/skills/0501.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0501.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "弱肉强食": {
+   "id": "56286",
+   "file": "assets/skills/56286.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56286.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "强力": {
+   "id": "334",
+   "file": "assets/skills/0334.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0334.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "归去来兮": {
+   "id": "56144",
+   "file": "assets/skills/56144.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56144.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "必杀": {
+   "id": "316",
+   "file": "assets/skills/0316.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0316.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "惊心一剑": {
+   "id": "551",
+   "file": "assets/skills/0551.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0551.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "愈战愈勇": {
+   "id": "56148",
+   "file": "assets/skills/56148.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56148.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "感知": {
+   "id": "308",
+   "file": "assets/skills/0308.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0308.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "慧根": {
+   "id": "315",
+   "file": "assets/skills/0315.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0315.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "扶摇万里": {
+   "id": "700",
+   "file": "assets/skills/0700.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0700.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "拘魂索命": {
+   "id": "520",
+   "file": "assets/skills/0520.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0520.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "招架": {
+   "id": "320",
+   "file": "assets/skills/0320.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0320.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "招财进宝": {
+   "id": "447",
+   "file": "assets/skills/0447.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0447.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "拨云见月": {
+   "id": "56166",
+   "file": "assets/skills/56166.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56166.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "振翅生风": {
+   "id": "56185",
+   "file": "assets/skills/56185.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56185.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "挺身而出": {
+   "id": "56179",
+   "file": "assets/skills/56179.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56179.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "摧枯拉朽": {
+   "id": "56186",
+   "file": "assets/skills/56186.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56186.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "敏捷": {
+   "id": "322",
+   "file": "assets/skills/0322.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0322.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "无畏布施": {
+   "id": "671",
+   "file": "assets/skills/0671.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0671.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "无赦魔诀": {
+   "id": "444",
+   "file": "assets/skills/0444.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0444.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "星火燎原": {
+   "id": "56158",
+   "file": "assets/skills/56158.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56158.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "映雪棱镜": {
+   "id": "487",
+   "file": "assets/skills/0487.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0487.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "昼伏夜出": {
+   "id": "692",
+   "file": "assets/skills/0692.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0692.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "月光": {
+   "id": "669",
+   "file": "assets/skills/0669.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0669.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "未明之赐": {
+   "id": "56230",
+   "file": "assets/skills/56230.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56230.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "柚备而来": {
+   "id": "56147",
+   "file": "assets/skills/56147.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56147.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "柳暗花明": {
+   "id": "480",
+   "file": "assets/skills/0480.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0480.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "桀骜自恃": {
+   "id": "56002",
+   "file": "assets/skills/56002.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56002.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "欣欣向荣": {
+   "id": "449",
+   "file": "assets/skills/0449.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0449.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "死亡召唤": {
+   "id": "552",
+   "file": "assets/skills/0552.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0552.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "毒": {
+   "id": "314",
+   "file": "assets/skills/0314.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0314.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "气吞万象·水火": {
+   "id": "490",
+   "file": "assets/skills/0490.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0490.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "气吞万象·雷土": {
+   "id": "491",
+   "file": "assets/skills/0491.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0491.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "气贯长虹": {
+   "id": "483",
+   "file": "assets/skills/0483.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0483.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "水击三千": {
+   "id": "699",
+   "file": "assets/skills/0699.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0699.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "水属性吸收": {
+   "id": "332",
+   "file": "assets/skills/0332.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0332.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "水攻": {
+   "id": "328",
+   "file": "assets/skills/0328.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0328.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "水攻精通": {
+   "id": "396",
+   "file": "assets/skills/0396.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0396.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "水漫金山": {
+   "id": "428",
+   "file": "assets/skills/0428.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0428.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "永恒": {
+   "id": "321",
+   "file": "assets/skills/0321.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0321.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "法力陷阱": {
+   "id": "638",
+   "file": "assets/skills/0638.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0638.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "法术反震": {
+   "id": "337",
+   "file": "assets/skills/0337.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0337.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "法术抵抗": {
+   "id": "626",
+   "file": "assets/skills/0626.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0626.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "法术暴击": {
+   "id": "575",
+   "file": "assets/skills/0575.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0575.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "法术波动": {
+   "id": "576",
+   "file": "assets/skills/0576.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0576.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "法术连击": {
+   "id": "510",
+   "file": "assets/skills/0510.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0510.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "法术防御": {
+   "id": "579",
+   "file": "assets/skills/0579.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0579.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "泡泡三角": {
+   "id": "56180",
+   "file": "assets/skills/56180.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56180.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "泡泡相伴": {
+   "id": "489",
+   "file": "assets/skills/0489.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0489.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "泰山压顶": {
+   "id": "427",
+   "file": "assets/skills/0427.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0427.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "洞察": {
+   "id": "448",
+   "file": "assets/skills/0448.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0448.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "津津有味": {
+   "id": "687",
+   "file": "assets/skills/0687.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0687.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "流光溢彩": {
+   "id": "56175",
+   "file": "assets/skills/56175.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56175.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "流沙轻音": {
+   "id": "691",
+   "file": "assets/skills/0691.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0691.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "浮云神马": {
+   "id": "660",
+   "file": "assets/skills/0660.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0660.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "清风之华": {
+   "id": "486",
+   "file": "assets/skills/0486.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0486.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "溜之大吉": {
+   "id": "694",
+   "file": "assets/skills/0694.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0694.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "火属性吸收": {
+   "id": "333",
+   "file": "assets/skills/0333.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0333.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "火舞龙蛇": {
+   "id": "56218",
+   "file": "assets/skills/56218.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56218.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "灰飞烟灭": {
+   "id": "56176",
+   "file": "assets/skills/56176.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56176.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "灵山禅语": {
+   "id": "673",
+   "file": "assets/skills/0673.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0673.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "灵水漫山": {
+   "id": "56160",
+   "file": "assets/skills/56160.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56160.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "灵能激发": {
+   "id": "639",
+   "file": "assets/skills/0639.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0639.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "烈火": {
+   "id": "329",
+   "file": "assets/skills/0329.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0329.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "烈火精通": {
+   "id": "394",
+   "file": "assets/skills/0394.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0394.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "焚天陨火": {
+   "id": "695",
+   "file": "assets/skills/0695.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0695.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "焰火烁星": {
+   "id": "56010",
+   "file": "assets/skills/56010.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56010.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "牛气冲天": {
+   "id": "56173",
+   "file": "assets/skills/56173.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56173.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "物竞天择": {
+   "id": "56283",
+   "file": "assets/skills/56283.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56283.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "狂莽一击": {
+   "id": "652",
+   "file": "assets/skills/0652.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0652.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "狂风大作": {
+   "id": "56192",
+   "file": "assets/skills/56192.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56192.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "狩猎本能": {
+   "id": "56145",
+   "file": "assets/skills/56145.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56145.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "独行": {
+   "id": "336",
+   "file": "assets/skills/0336.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0336.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "猴戏连台": {
+   "id": "56183",
+   "file": "assets/skills/56183.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56183.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "理直气壮": {
+   "id": "685",
+   "file": "assets/skills/0685.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0685.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "盾气": {
+   "id": "628",
+   "file": "assets/skills/0628.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0628.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "真灵（土）": {
+   "id": "353",
+   "file": "assets/skills/0353.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0353.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "真灵（木）": {
+   "id": "354",
+   "file": "assets/skills/0354.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0354.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "真灵（水）": {
+   "id": "351",
+   "file": "assets/skills/0351.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0351.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "真灵（火）": {
+   "id": "350",
+   "file": "assets/skills/0350.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0350.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "真灵（金）": {
+   "id": "352",
+   "file": "assets/skills/0352.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0352.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "真龙血脉": {
+   "id": "56214",
+   "file": "assets/skills/56214.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56214.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "神佑复生": {
+   "id": "311",
+   "file": "assets/skills/0311.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0311.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "神出鬼没": {
+   "id": "693",
+   "file": "assets/skills/0693.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0693.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "神来气旺": {
+   "id": "696",
+   "file": "assets/skills/0696.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0696.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "神迹": {
+   "id": "319",
+   "file": "assets/skills/0319.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0319.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "离火无相": {
+   "id": "56178",
+   "file": "assets/skills/56178.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56178.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "移花接木": {
+   "id": "599",
+   "file": "assets/skills/0599.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0599.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "穿云压顶": {
+   "id": "56162",
+   "file": "assets/skills/56162.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56162.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "精神集中": {
+   "id": "318",
+   "file": "assets/skills/0318.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0318.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "胖揍": {
+   "id": "56182",
+   "file": "assets/skills/56182.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56182.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "自告奋勇": {
+   "id": "56154",
+   "file": "assets/skills/56154.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56154.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "节节高升": {
+   "id": "56045",
+   "file": "assets/skills/56045.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56045.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "花好月圆": {
+   "id": "460",
+   "file": "assets/skills/0460.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0460.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "苍鸾怒击": {
+   "id": "650",
+   "file": "assets/skills/0650.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0650.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "茁壮": {
+   "id": "349",
+   "file": "assets/skills/0349.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0349.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "落岩": {
+   "id": "327",
+   "file": "assets/skills/0327.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0327.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "落岩精通": {
+   "id": "397",
+   "file": "assets/skills/0397.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0397.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "葫星高照": {
+   "id": "56211",
+   "file": "assets/skills/56211.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56211.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "蓄势待发": {
+   "id": "360",
+   "file": "assets/skills/0360.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0360.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "薪火相传": {
+   "id": "446",
+   "file": "assets/skills/0446.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0446.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "虎虎生风": {
+   "id": "653",
+   "file": "assets/skills/0653.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0653.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "虎视眈眈": {
+   "id": "56149",
+   "file": "assets/skills/56149.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56149.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "蟠桃盛宴": {
+   "id": "56198",
+   "file": "assets/skills/56198.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56198.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "观照万象": {
+   "id": "440",
+   "file": "assets/skills/0440.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0440.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "诸天正法": {
+   "id": "56006",
+   "file": "assets/skills/56006.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56006.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "起床气": {
+   "id": "56174",
+   "file": "assets/skills/56174.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56174.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级三昧真火": {
+   "id": "56001",
+   "file": "assets/skills/56001.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56001.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级偷袭": {
+   "id": "55425",
+   "file": "assets/skills/55425.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55425.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级再生": {
+   "id": "55409",
+   "file": "assets/skills/55409.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55409.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级冥思": {
+   "id": "55410",
+   "file": "assets/skills/55410.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55410.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级反击": {
+   "id": "55402",
+   "file": "assets/skills/55402.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55402.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级反震": {
+   "id": "55403",
+   "file": "assets/skills/55403.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55403.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级合纵": {
+   "id": "55641",
+   "file": "assets/skills/55641.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55641.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级否定信仰": {
+   "id": "55423",
+   "file": "assets/skills/55423.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55423.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级吸血": {
+   "id": "55404",
+   "file": "assets/skills/55404.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55404.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级土属性吸收": {
+   "id": "55431",
+   "file": "assets/skills/55431.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55431.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级地狱烈火": {
+   "id": "55429",
+   "file": "assets/skills/55429.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55429.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级壁垒击破": {
+   "id": "55595",
+   "file": "assets/skills/55595.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55595.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级夜战": {
+   "id": "55401",
+   "file": "assets/skills/55401.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55401.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级奔雷咒": {
+   "id": "55426",
+   "file": "assets/skills/55426.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55426.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级幸运": {
+   "id": "55417",
+   "file": "assets/skills/55417.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55417.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级强力": {
+   "id": "55434",
+   "file": "assets/skills/55434.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55434.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级必杀": {
+   "id": "55416",
+   "file": "assets/skills/55416.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55416.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级感知": {
+   "id": "55408",
+   "file": "assets/skills/55408.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55408.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级慧根": {
+   "id": "55415",
+   "file": "assets/skills/55415.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55415.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级招架": {
+   "id": "55420",
+   "file": "assets/skills/55420.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55420.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级敏捷": {
+   "id": "55422",
+   "file": "assets/skills/55422.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55422.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级毒": {
+   "id": "55414",
+   "file": "assets/skills/55414.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55414.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级水属性吸收": {
+   "id": "55432",
+   "file": "assets/skills/55432.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55432.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级水攻精通": {
+   "id": "55496",
+   "file": "assets/skills/55496.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55496.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级水漫金山": {
+   "id": "55428",
+   "file": "assets/skills/55428.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55428.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级永恒": {
+   "id": "55421",
+   "file": "assets/skills/55421.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55421.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级法术抵抗": {
+   "id": "55627",
+   "file": "assets/skills/55627.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55627.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级法术暴击": {
+   "id": "55577",
+   "file": "assets/skills/55577.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55577.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级法术波动": {
+   "id": "55578",
+   "file": "assets/skills/55578.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55578.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级法术连击": {
+   "id": "55573",
+   "file": "assets/skills/55573.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55573.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级泰山压顶": {
+   "id": "55427",
+   "file": "assets/skills/55427.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55427.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级火属性吸收": {
+   "id": "55433",
+   "file": "assets/skills/55433.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55433.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级烈火精通": {
+   "id": "55494",
+   "file": "assets/skills/55494.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55494.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级盾气": {
+   "id": "55629",
+   "file": "assets/skills/55629.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55629.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级神柚复生": {
+   "id": "658",
+   "file": "assets/skills/0658.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0658.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级神迹": {
+   "id": "55419",
+   "file": "assets/skills/55419.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55419.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级精神集中": {
+   "id": "55418",
+   "file": "assets/skills/55418.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55418.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级落岩精通": {
+   "id": "55497",
+   "file": "assets/skills/55497.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55497.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级进击必杀": {
+   "id": "55438",
+   "file": "assets/skills/55438.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55438.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级进击法暴": {
+   "id": "55439",
+   "file": "assets/skills/55439.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55439.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级连击": {
+   "id": "55405",
+   "file": "assets/skills/55405.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55405.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级遗志": {
+   "id": "55443",
+   "file": "assets/skills/55443.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55443.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级金蝉蜕壳": {
+   "id": "55493",
+   "file": "assets/skills/55493.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55493.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级防御": {
+   "id": "55435",
+   "file": "assets/skills/55435.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55435.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级隐身": {
+   "id": "55407",
+   "file": "assets/skills/55407.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55407.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级雷击精通": {
+   "id": "55495",
+   "file": "assets/skills/55495.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55495.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级雷属性吸收": {
+   "id": "55430",
+   "file": "assets/skills/55430.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55430.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级飞行": {
+   "id": "55406",
+   "file": "assets/skills/55406.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55406.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级驱鬼": {
+   "id": "55413",
+   "file": "assets/skills/55413.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55413.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "超级魔之心": {
+   "id": "55424",
+   "file": "assets/skills/55424.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/55424.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "蹂躏": {
+   "id": "56284",
+   "file": "assets/skills/56284.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56284.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "迅风出击": {
+   "id": "654",
+   "file": "assets/skills/0654.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0654.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "进击必杀": {
+   "id": "338",
+   "file": "assets/skills/0338.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0338.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "进击法暴": {
+   "id": "339",
+   "file": "assets/skills/0339.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0339.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "连中三元": {
+   "id": "56213",
+   "file": "assets/skills/56213.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56213.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "连击": {
+   "id": "305",
+   "file": "assets/skills/0305.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0305.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "连吃带拿": {
+   "id": "56177",
+   "file": "assets/skills/56177.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56177.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "迟钝": {
+   "id": "505",
+   "file": "assets/skills/0505.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0505.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "逍遥游": {
+   "id": "698",
+   "file": "assets/skills/0698.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0698.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "遗志": {
+   "id": "343",
+   "file": "assets/skills/0343.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0343.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "金蝉蜕壳": {
+   "id": "393",
+   "file": "assets/skills/0393.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0393.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "防御": {
+   "id": "335",
+   "file": "assets/skills/0335.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0335.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "随鸡应变": {
+   "id": "56199",
+   "file": "assets/skills/56199.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56199.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "隐身": {
+   "id": "307",
+   "file": "assets/skills/0307.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0307.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "雀羽衔雷": {
+   "id": "56163",
+   "file": "assets/skills/56163.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56163.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "雨露之泽": {
+   "id": "484",
+   "file": "assets/skills/0484.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0484.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "雷击": {
+   "id": "326",
+   "file": "assets/skills/0326.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0326.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "雷击精通": {
+   "id": "395",
+   "file": "assets/skills/0395.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0395.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "雷属性吸收": {
+   "id": "330",
+   "file": "assets/skills/0330.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0330.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "须弥真言": {
+   "id": "661",
+   "file": "assets/skills/0661.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0661.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "顾盼生姿": {
+   "id": "519",
+   "file": "assets/skills/0519.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0519.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "风沙之盾": {
+   "id": "485",
+   "file": "assets/skills/0485.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0485.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "风泽同临": {
+   "id": "56170",
+   "file": "assets/skills/56170.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56170.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "风起龙游": {
+   "id": "445",
+   "file": "assets/skills/0445.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0445.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "飞行": {
+   "id": "306",
+   "file": "assets/skills/0306.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0306.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "食指大动": {
+   "id": "684",
+   "file": "assets/skills/0684.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0684.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "马不停蹄": {
+   "id": "56131",
+   "file": "assets/skills/56131.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56131.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "马踏飞焰": {
+   "id": "56159",
+   "file": "assets/skills/56159.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56159.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "驱鬼": {
+   "id": "313",
+   "file": "assets/skills/0313.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0313.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级偷袭": {
+   "id": "425",
+   "file": "assets/skills/0425.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0425.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级再生": {
+   "id": "409",
+   "file": "assets/skills/0409.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0409.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级冥思": {
+   "id": "410",
+   "file": "assets/skills/0410.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0410.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级反击": {
+   "id": "402",
+   "file": "assets/skills/0402.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0402.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级反震": {
+   "id": "403",
+   "file": "assets/skills/0403.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0403.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级合纵": {
+   "id": "641",
+   "file": "assets/skills/0641.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0641.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级否定信仰": {
+   "id": "423",
+   "file": "assets/skills/0423.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0423.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级吸血": {
+   "id": "404",
+   "file": "assets/skills/0404.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0404.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级土属性吸收": {
+   "id": "431",
+   "file": "assets/skills/0431.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0431.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级夜战": {
+   "id": "401",
+   "file": "assets/skills/0401.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0401.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级幸运": {
+   "id": "417",
+   "file": "assets/skills/0417.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0417.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级强力": {
+   "id": "434",
+   "file": "assets/skills/0434.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0434.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级必杀": {
+   "id": "416",
+   "file": "assets/skills/0416.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0416.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级感知": {
+   "id": "408",
+   "file": "assets/skills/0408.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0408.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级慧根": {
+   "id": "415",
+   "file": "assets/skills/0415.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0415.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级招架": {
+   "id": "420",
+   "file": "assets/skills/0420.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0420.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级敏捷": {
+   "id": "422",
+   "file": "assets/skills/0422.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0422.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级毒": {
+   "id": "414",
+   "file": "assets/skills/0414.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0414.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级水属性吸收": {
+   "id": "432",
+   "file": "assets/skills/0432.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0432.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级水攻精通": {
+   "id": "496",
+   "file": "assets/skills/0496.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0496.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级永恒": {
+   "id": "421",
+   "file": "assets/skills/0421.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0421.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级法术反震": {
+   "id": "437",
+   "file": "assets/skills/0437.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0437.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级法术抵抗": {
+   "id": "627",
+   "file": "assets/skills/0627.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0627.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级法术暴击": {
+   "id": "577",
+   "file": "assets/skills/0577.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0577.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级法术波动": {
+   "id": "578",
+   "file": "assets/skills/0578.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0578.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级法术连击": {
+   "id": "573",
+   "file": "assets/skills/0573.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0573.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级火属性吸收": {
+   "id": "433",
+   "file": "assets/skills/0433.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0433.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级烈火精通": {
+   "id": "494",
+   "file": "assets/skills/0494.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0494.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级独行": {
+   "id": "436",
+   "file": "assets/skills/0436.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0436.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级盾气": {
+   "id": "629",
+   "file": "assets/skills/0629.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0629.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级神佑复生": {
+   "id": "411",
+   "file": "assets/skills/0411.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0411.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级神迹": {
+   "id": "419",
+   "file": "assets/skills/0419.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0419.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级精神集中": {
+   "id": "418",
+   "file": "assets/skills/0418.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0418.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级落岩精通": {
+   "id": "497",
+   "file": "assets/skills/0497.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0497.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级蓄势待发": {
+   "id": "492",
+   "file": "assets/skills/0492.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0492.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级进击必杀": {
+   "id": "438",
+   "file": "assets/skills/0438.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0438.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级进击法暴": {
+   "id": "439",
+   "file": "assets/skills/0439.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0439.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级连击": {
+   "id": "405",
+   "file": "assets/skills/0405.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0405.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级遗志": {
+   "id": "443",
+   "file": "assets/skills/0443.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0443.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级金蝉蜕壳": {
+   "id": "493",
+   "file": "assets/skills/0493.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0493.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级防御": {
+   "id": "435",
+   "file": "assets/skills/0435.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0435.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级隐身": {
+   "id": "407",
+   "file": "assets/skills/0407.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0407.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级雷击精通": {
+   "id": "495",
+   "file": "assets/skills/0495.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0495.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级雷属性吸收": {
+   "id": "430",
+   "file": "assets/skills/0430.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0430.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级飞行": {
+   "id": "406",
+   "file": "assets/skills/0406.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0406.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级驱鬼": {
+   "id": "413",
+   "file": "assets/skills/0413.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0413.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级鬼魂术": {
+   "id": "412",
+   "file": "assets/skills/0412.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0412.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "高级魔之心": {
+   "id": "424",
+   "file": "assets/skills/0424.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0424.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "鬼魂术": {
+   "id": "312",
+   "file": "assets/skills/0312.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0312.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "魅影重重": {
+   "id": "56188",
+   "file": "assets/skills/56188.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56188.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "魔之心": {
+   "id": "324",
+   "file": "assets/skills/0324.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0324.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "鲸吞": {
+   "id": "56285",
+   "file": "assets/skills/56285.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56285.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "鼠势浩大": {
+   "id": "56156",
+   "file": "assets/skills/56156.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56156.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "龙吟雷动": {
+   "id": "56171",
+   "file": "assets/skills/56171.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56171.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "龙行风雨": {
+   "id": "56040",
+   "file": "assets/skills/56040.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/56040.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "龙魂": {
+   "id": "624",
+   "file": "assets/skills/0624.gif",
+   "url": "https://cbg-xyq.res.netease.com/images/skill/0624.gif",
+   "source": "official_cbg_skill_id"
+  },
+  "源源不绝": {
+   "id": null,
+   "file": "assets/skills/yuanyuanbujue.png",
+   "source": "2026-12-16玩家图鉴截图裁剪"
+  }
+ },
+ "missingNames": [
+  "“完美计划”",
+  "“惊天奇谋”",
+  "一叶菩提",
+  "一桃之恩",
+  "万宝金甲",
+  "万物有时",
+  "三头六臂",
+  "三星灭魔",
+  "三昧真火",
+  "三荒尽灭",
+  "上古灵符(冰冻)",
+  "上古灵符(心火)",
+  "上古灵符(怒雷)",
+  "上古灵符(流沙)",
+  "不动如山",
+  "东方启明",
+  "久战",
+  "乌纱帽",
+  "乘龙破浪",
+  "九子粽",
+  "二阶段冥蚀",
+  "二龙戏珠",
+  "五行之力（土）",
+  "五行之力（木）",
+  "五行之力（水）",
+  "五行之力（火）",
+  "五行之力（金）",
+  "五行法术",
+  "五雷咒",
+  "从者如云",
+  "仙人指路",
+  "仙力激发",
+  "佛门普渡",
+  "修罗隐身",
+  "傀儡",
+  "光阴似箭",
+  "八卦纳甲",
+  "八戒上身",
+  "兽魂锥",
+  "冥蚀",
+  "决一死战",
+  "分光",
+  "切割",
+  "切骨之仇",
+  "判决",
+  "判官令",
+  "判汝有罪",
+  "利啄",
+  "剑气四溢",
+  "力之音",
+  "力竭",
+  "勘山",
+  "勾魂",
+  "匠心·固甲",
+  "匠心·蓄锐",
+  "十步一人",
+  "千手",
+  "千锤百炼",
+  "双相",
+  "召唤",
+  "后发制人",
+  "后羿法相",
+  "吸收",
+  "呼风唤雨",
+  "哪吒法相",
+  "唧唧歪歪",
+  "善变",
+  "善恶有报(善报)",
+  "善恶有报(恶报)",
+  "喘息",
+  "嘉年华快乐",
+  "嘉年华打铁花",
+  "囚笼",
+  "四海龙宫绝技",
+  "四面埋伏",
+  "地涌金莲",
+  "地藏王改写生死簿",
+  "坚盾",
+  "坚盾·固定伤害",
+  "坚盾·法术",
+  "坚盾·物理",
+  "墨笔追魂",
+  "大吃大嚼",
+  "天可汗",
+  "天子",
+  "天庭巨口",
+  "天时感应",
+  "天策上将",
+  "天雷斩",
+  "天魔咒术",
+  "奔月",
+  "女儿情",
+  "姐妹同心",
+  "威慑",
+  "孟婆汤",
+  "守望相助",
+  "定穴1",
+  "定穴2",
+  "定身符",
+  "对诗",
+  "寻龙",
+  "峰回路转",
+  "年兽宝宝减伤",
+  "年兽宝宝复活",
+  "幻痛",
+  "幽冥鬼眼",
+  "应龙法相",
+  "开怀畅饮",
+  "开门见山",
+  "张弛有道",
+  "归元",
+  "当头一棒",
+  "彩丝戏蛟",
+  "御法",
+  "御盾",
+  "怒号",
+  "急速冷却",
+  "性如烈火",
+  "怨怖之泣",
+  "悬壶济世",
+  "扫平",
+  "拍打",
+  "撞击",
+  "救治",
+  "文思泉涌",
+  "斗战不休",
+  "无所遁形",
+  "时来运转",
+  "暴烈",
+  "暴起",
+  "朋朋",
+  "杀气诀",
+  "杨柳甘露",
+  "极度疯狂",
+  "柔之音",
+  "桃园结义",
+  "楚楚可怜",
+  "横夺",
+  "横扫十军",
+  "横扫千军",
+  "横扫百军",
+  "死谏",
+  "民心所向",
+  "永世",
+  "汲魂",
+  "沙僧盾的buff",
+  "沙河净佑",
+  "治疗",
+  "波涛汹涌",
+  "泽龙之影",
+  "浊念buff占段",
+  "海龟发射",
+  "混世烈斩",
+  "混世魔王法相",
+  "游移",
+  "游龙化形",
+  "潜力激发",
+  "潜能激发",
+  "激励",
+  "火树银花",
+  "火海",
+  "火烧",
+  "灰头土脸",
+  "灵吉一动",
+  "灵魂吸收击杀所有玩家",
+  "灵魂释放复活单体",
+  "灵魂释放复活群体",
+  "灵魂释放复活群体玩家",
+  "炸毛",
+  "炼气化神",
+  "烟雨剑法",
+  "焚营-伤害",
+  "焚营-回血",
+  "煽风点火",
+  "熊的力量！",
+  "熊部之灵",
+  "熊部秘术",
+  "爆发",
+  "爆炸",
+  "犬矢",
+  "狂妖显相",
+  "狂风暴雨",
+  "狂飙",
+  "狼部之灵",
+  "狼部秘术",
+  "猴子猴孙",
+  "玉璧切换",
+  "玲珑香粽",
+  "瑞兔呈祥",
+  "生死封印",
+  "白龙怒涛",
+  "百毒不侵",
+  "百虫噬心",
+  "相知",
+  "相胜",
+  "盾牌格挡",
+  "真龙之魂(被动)",
+  "知己知彼",
+  "知足常乐",
+  "石像追击",
+  "破伤",
+  "破体",
+  "祈胜",
+  "神针撼海",
+  "离经叛道",
+  "秘传龙卷雨击",
+  "空相",
+  "窃取",
+  "端茶送水",
+  "红线",
+  "美梦连连",
+  "能量引导",
+  "腐木逢生",
+  "腾云跨风",
+  "船如箭发单轮",
+  "艾束棕髻",
+  "花开富贵",
+  "蔓延",
+  "虎部之灵",
+  "虎部秘术",
+  "蚩尤之搏",
+  "蜜润",
+  "袈裟护身",
+  "裂石",
+  "裂魂咬",
+  "裂魂追击",
+  "覆海帮绝技",
+  "触类旁通",
+  "诡蝠之刑",
+  "豹部之灵",
+  "豹部秘术",
+  "赴汤蹈火",
+  "超级匠魂（巨型哒哒）",
+  "超级匠魂（巨型哒妹）",
+  "超级龙爪",
+  "超级龙腾",
+  "超量暴击",
+  "辉耀",
+  "还魂咒",
+  "还魂归魄",
+  "连横",
+  "追加护盾",
+  "追加治疗",
+  "追加法术攻击",
+  "追加物理攻击",
+  "遏制",
+  "遮天",
+  "酒足",
+  "金仙秘术",
+  "金刚护体",
+  "金蝉佛心",
+  "金身舍利",
+  "针灸",
+  "针锋相对",
+  "钟馗论道",
+  "铁血生风",
+  "锋芒毕露",
+  "镇鬼",
+  "阎王号令",
+  "阎罗令",
+  "附体",
+  "降魔护法",
+  "陷足",
+  "随心巧变",
+  "雷伤",
+  "雾杀",
+  "青丘狐祖法相",
+  "鞭笞",
+  "顺昌逆亡",
+  "风祖飞廉法相",
+  "风龙之息",
+  "飞砂走石",
+  "饕餮",
+  "驭兽术",
+  "高级厄运",
+  "鬼击",
+  "鬼车",
+  "魂断生缘",
+  "魅惑",
+  "魔劲激发",
+  "鱼跃龙门",
+  "黑雾",
+  "鼓舞",
+  "鼾声如雷",
+  "龙卷雨击",
+  "龙威",
+  "龙爪",
+  "龙王虚影",
+  "龙腾",
+  "龙驭万灵"
+ ],
+ "missingRelevant": []
+}

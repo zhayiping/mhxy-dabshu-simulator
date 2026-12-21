@@ -22,11 +22,18 @@ assert.equal(catalog.meta.counts.official.skillNames, 602);
 assert.equal(catalog.meta.counts.official.relevantSkills, 210);
 assert.equal(catalog.meta.counts.previewPets, 10);
 assert.equal(catalog.meta.counts.previewNewSkills, 1);
+assert.equal(catalog.meta.counts.skillIcons, 313);
+assert.equal(catalog.meta.counts.relevantSkillIcons, 211);
 assert.equal(catalog.pets.filter(p => p.preview).length, 10);
 assert.equal(new Set(catalog.pets.map(p => p.id)).size, 271);
 assert.equal(new Set(catalog.skills.map(s => s.name)).size, 603);
 assert(catalog.pets.every(p => p.name && Number.isInteger(p.carry)));
 assert(catalog.skills.every(s => s.name && s.desc && s.tier));
+assert(catalog.skills.filter(s => s.isSummonSkill || s.inOfficialTable).every(s => s.icon));
+assert(catalog.skills.filter(s => s.icon).every(s => fs.existsSync(path.join(here, '../site', s.icon))));
+assert.equal(catalog.skills.find(s => s.name === '高级必杀').icon, 'assets/skills/0416.gif');
+assert.equal(catalog.skills.find(s => s.name === '观照万象').icon, 'assets/skills/0440.gif');
+assert.equal(catalog.skills.find(s => s.name === '源源不绝').icon, 'assets/skills/yuanyuanbujue.png');
 ok('catalog integrity / counts');
 const texushi = catalog.pets.find(p => p.name === '特处士');
 assert.equal(texushi.carry, 65);
@@ -134,7 +141,11 @@ ok('Monte Carlo empty -> target');
 // invalid conflict targets and base conflict
 assert.equal(E.simulateToTargets({ currentSkills: ['鬼魂术'], carry: 95, targets: ['神佑复生'], trials: 10 }).valid, false);
 assert.equal(E.simulateToTargets({ currentSkills: [], carry: 95, targets: ['神佑复生', '鬼魂术'], trials: 10 }).valid, false);
-ok('Monte Carlo rejects impossible hard-conflict targets');
+const mcCap = E.simulateToTargets({ currentSkills: ['必杀', '连击', '吸血'], carry: 125, targets: ['必杀', '连击', '吸血', '偷袭'], trials: 10 });
+assert.equal(mcCap.valid, false);
+assert.match(mcCap.validation[0], /最多可达 3 个/);
+assert.equal(E.simulateToTargets({ currentSkills: ['必杀', '连击', '吸血'], carry: 124, targets: ['必杀', '连击', '吸血', '偷袭'], trials: 10 }).valid, true);
+ok('Monte Carlo rejects impossible hard-conflict and capacity targets');
 
 // target already present
 const mc5 = E.simulateToTargets({ currentSkills: ['必杀', '连击'], carry: 45, targets: ['必杀'], trials: 10 });

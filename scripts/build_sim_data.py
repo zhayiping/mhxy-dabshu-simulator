@@ -308,6 +308,21 @@ def main():
             s["summonCount"] = len(skill_pet_ids.get(s["name"], set()))
             s["isSummonSkill"] = s["summonCount"] > 0
 
+    # ---- official CBG skill icons by gsync skill id (+ one preview-image crop)
+    icon_map_path = ROOT / "data" / "skill_icon_map.json"
+    skill_icon_map = json.loads(icon_map_path.read_text(encoding="utf-8")) if icon_map_path.exists() else {"byName": {}}
+    icon_by_name = skill_icon_map.get("byName", {})
+    for s in skills:
+        hit = icon_by_name.get(s["name"])
+        if hit:
+            s["icon"] = hit["file"]
+            s["iconSource"] = hit.get("source")
+            s["iconId"] = hit.get("id")
+        else:
+            s["icon"] = None
+            s["iconSource"] = None
+            s["iconId"] = None
+
     # Sort by carry then group then name; stable ID tiebreak
     group_order = {"普通召唤兽": 0, "稀有召唤兽": 1, "神兽": 2, "泡泡灵仙": 3}
     pets.sort(key=lambda p: (p["carry"], group_order.get(p["group"], 9), p["name"],
@@ -329,6 +344,8 @@ def main():
         "petsWithPossibleSkills": sum(1 for p in pets if p["possibleSkills"]),
         "previewPets": sum(1 for p in pets if p.get("preview")),
         "previewNewSkills": preview_new_skills,
+        "skillIcons": sum(1 for s in skills if s.get("icon")),
+        "relevantSkillIcons": sum(1 for s in skills if (s["isSummonSkill"] or s["inOfficialTable"]) and s.get("icon")),
         "official": official_totals,
     }
 
@@ -385,6 +402,13 @@ def main():
             "url": "https://tousu.sina.com.cn/complaint/view/17402427469",
             "fetched_at": TODAY,
             "what": "2026-10-23：投诉者称打书界面未显著公示逐技能覆盖概率/权重/风险并要求客服书面说明。投诉未结论，不能证明隐藏权重，但反映公开性不足；支持本器把逐技能分布标为未公开假设。",
+        },
+        {
+            "id": "official_skill_icons_2026_12_21",
+            "title": "网易 CBG 召唤兽技能图标资源 · 按 gsync 技能 ID 取得",
+            "url": "https://cbg-xyq.res.netease.com/images/skill/",
+            "fetched_at": "2026-12-21",
+            "what": "官方工具 JS 使用 cbg-xyq/images/skill/{补足4位或原ID}.gif。成功取得 312 个技能名图标（覆盖全部 210 个官方相关技能）；新增预览技能“源源不绝”的图标是 2026-12-16 玩家图鉴截图裁剪，非官方单独图标。其余 290 个非召唤兽技能字典条目无同源图标，用字印兜底。",
         },
     ]
     if upcoming:

@@ -90,31 +90,47 @@
         </div>
       </aside>
 
-      <section class="panel board-panel" aria-label="当前打书台">
-        <div class="board-head">
-          <div>
-            <div class="panel-kicker"><span>02</span> 当前技能台</div>
-            <h2 id="boardTitle">技能卡 <span id="slotMeta">0 / 4</span></h2>
+      <section class="panel board-panel game-window" aria-label="当前打书台">
+        <div class="board-head game-window-bar">
+          <div class="game-window-ident">
+            <span class="game-window-rune" aria-hidden="true">兽</span>
+            <div><p class="game-window-caption">CALL BEAST · SKILLS</p><h2 id="boardTitle">召唤兽技能 <span id="slotMeta">0 个技能</span></h2></div>
           </div>
           <div class="board-head-actions">
             <button id="undoBtn" class="btn btn-small btn-ghost" type="button" disabled>↩ 撤销一步</button>
             <button id="resetExampleBtn" class="btn btn-small btn-ghost" type="button">重置示例</button>
           </div>
         </div>
-        <div id="skillGrid" class="skill-grid" aria-live="polite"></div>
-        <div id="emptyBoard" class="empty-board" hidden>
-          <div class="empty-rune">空</div>
-          <h3>台面是空的</h3>
-          <p>先载入这只召唤兽的初始技能，或从“选一本兽诀”开始：第一本必定学会，0 → 1 是 100%。</p>
+        <div class="game-tabsbar" aria-hidden="true">
+          <span class="game-tab is-on">技能</span>
+          <span class="game-tab is-on">当前图 <small>按入台顺序</small></span>
+          <span class="game-tab is-off" title="本模拟器不建模游戏内技能排序与队伍图">队伍图 <small>不模拟</small></span>
+          <span class="game-tab is-off">内丹</span>
+          <span class="game-tab is-off">进阶</span>
+        </div>
+        <div class="skill-window">
+          <div id="skillGrid" class="skill-grid" aria-live="polite"></div>
+          <div id="emptyBoard" class="empty-board" hidden>
+            <div class="empty-rune">空</div>
+            <h3>技能格是空的</h3>
+            <p>先载入这只召唤兽的初始技能，或从“使用魔兽要诀”开始：第一本必定学会，0 → 1 是 100%。</p>
+          </div>
+          <div id="skillPager" class="skill-pager" hidden>
+            <button id="skillPrev" class="skill-arrow" type="button" aria-label="上一页技能">◀</button>
+            <span id="skillPageLabel">1 / 1</span>
+            <button id="skillNext" class="skill-arrow" type="button" aria-label="下一页技能">▶</button>
+            <span class="skill-pager-note">每页 6 格 · 只按入台顺序显示，≠ 游戏内排序</span>
+          </div>
         </div>
 
-        <div class="book-dock" aria-label="选择要打的魔兽要诀">
+        <p class="game-cast-title">使用魔兽要诀 <span>选中后单击“打这本书”；同一技能不可重复学习</span></p>
+        <div class="book-dock game-book-dock" aria-label="选择要打的魔兽要诀">
           <button id="openBookBtn" class="book-slot" type="button">
             <span class="book-icon" aria-hidden="true">诀</span>
             <span class="book-slot-copy"><small>选择下一本 · 搜 603 个技能</small><strong id="selectedBookName">还没有选书</strong></span>
             <span class="book-slot-arrow" aria-hidden="true">⌕</span>
           </button>
-          <button id="castBtn" class="btn btn-gold btn-cast" type="button" disabled>打这本书</button>
+          <button id="castBtn" class="btn btn-gold btn-cast game-cast-btn" type="button" disabled>打这本书</button>
         </div>
 
         <div id="previewBox" class="preview-box" aria-live="polite"></div>
@@ -196,13 +212,13 @@
 
   <section id="cases" class="view" data-view-panel="cases" hidden>
     <div class="section-heading">
-      <div><p class="eyebrow">PLAYER CASES <span>·</span> SUCCESS, FAILURE &amp; STOP LOSS</p><h1>玩家成功案例</h1><p class="lede">23 条 2025–2026 玩家成功/混合/失败案例、7 条经验归纳。只看公开标题、简介、已存实录——未逐字稿、未逐帧；成功帖是经验，不是概率表。</p></div>
-      <div class="heading-aside" id="caseSummary">18 成功 · 1 混合 · 4 失败</div>
+      <div><p class="eyebrow">PLAYER CASES <span>·</span> SUCCESS, FAILURE &amp; STOP LOSS</p><h1>玩家成功案例</h1><p class="lede">25 条 2025–2026 玩家成功/混合/失败案例、7 条经验归纳。只看公开标题、简介、已存实录——未逐字稿、未逐帧；成功帖是经验，不是概率表。</p></div>
+      <div class="heading-aside" id="caseSummary">19 成功 · 1 混合 · 5 失败</div>
     </div>
     <div class="model-note"><span class="note-mark" aria-hidden="true">i</span><p><strong>先读这句：</strong>成功案例能借的是<strong>止损线、预算尾部、达标即停</strong>，不能拿来算官方掉率或平均花费。同库故意保留 4 条失败对照：4只须弥3负1胜、6技能猫灵追连善多花3000R、3.5亿善恶打废、万元循环。来源为 B站标题/简介、官方玩家实录与 17173 实录；<a class="link-btn" href="https://github.com/zhayiping/mhxy-dabshu-simulator/blob/main/docs/UPDATE_2026-12-20.md" target="_blank" rel="noopener">完整记录 ↗</a></p></div>
     <div class="case-block-head"><h2>7 条经验模式</h2><span>P01–P07 · 每一条都有边界</span></div>
     <div id="casePatterns" class="pattern-grid"></div>
-    <div class="case-block-head"><h2>23 条案例表</h2><span>日期 · 玩家/来源 · 宠物 · 结果 · 教训</span></div>
+    <div class="case-block-head"><h2>25 条案例表</h2><span>日期 · 玩家/来源 · 宠物 · 结果 · 教训</span></div>
     <div id="caseFilters" class="filter-chips case-filters" role="group" aria-label="按案例结果筛选"></div>
     <div id="caseList" class="case-grid"></div>
   </section>
@@ -256,7 +272,7 @@
         <h2>这个模拟器不做什么？</h2>
         <ul class="tick-list">
           <li>不模拟赐福、超级兽诀专属规则与超级技能上限</li>
-          <li>不模拟法术认证、套装、内丹、孩子系统</li>
+          <li>不建模法术认证流程（见下方官方例外）、套装、内丹、孩子系统</li>
           <li>不模拟价格、服务器行情、藏宝阁与交易税</li>
           <li>不模拟“成品改书 / 回炉”“先蓝后红”等策略收益</li>
           <li>不把主播经验帖或位置论当确定性规则</li>
@@ -279,6 +295,20 @@
         </ul>
         <p>这是时间服（电脑版）前瞻，<strong>不含畅玩服/手游</strong>；完整技能表来自 12-16 玩家图鉴（4张截图已归档），官方 gSync 的完整数值与图标尚未更新，开发测试可能改动。技能名 +1（源源不绝），去重技能 603、召唤兽相关 211。</p>
         <p class="source-line">证据：<a href="https://xyq.163.com/news/20261218/4905_1323340.html" target="_blank" rel="noopener">官方12-18开发测试盘点 ↗</a> · 官方2026-12-15维护公告 · <a href="https://www.233leyuan.com/post-detail/2133026866289106944" target="_blank" rel="noopener">233玩家图鉴（12-16）↗</a> · <a href="https://news.17173.com/content/12192026/100557362.shtml" target="_blank" rel="noopener">17173前瞻直播回顾（12-19）↗</a></p>
+      </article>
+
+      <article class="panel rule-feature rule-wide">
+        <div class="panel-kicker"><span>APPLIED · 2026-12-21</span> 把“提高成功率”说准确</div>
+        <h2>能提高的是“达成目标的机会”，不是单次掉率。</h2>
+        <p>我们再次搜了 2026-12 的视频、攻略、直播切片与数学讨论：没有找到可复现的“位置/时辰提高掉落概率”对照；也找不到官方逐技能权重。因此本器不实现任何假提效。能做的三件事都很朴素：</p>
+        <ul class="tick-list">
+          <li><strong>别做 0% 的事：</strong>3 技能且参战 ≥125 不能顶到 4；4 格以上不再加格；目标里有硬互斥直接不可达。本次更新已让目标模拟**提前拒绝“超过可达到上限”的目标**，而不是跑完 1000 次再说 0%。</li>
+          <li><strong>先定可接受集合，达标即停：</strong>18本才全红的案例、10技能谛听5本止损、10技能力劈8本带套装收手——提高的是“预算内拿到可用结果”的机会，不是改写官方概率。</li>
+          <li><strong>用官方保护：</strong>法术召唤兽认证的天赋技能不会被顶（本器尚未建模）；神兽不能认证。</li>
+          <li><strong>不要相信：</strong>当前位置/队伍图/时辰/维护/“垫书改变概率”的精确百分比。2026-12 新看到“6只10+特殊宝宝：成品率16.7%”的短视频样本与“16技能全红”的成功报道，都再次说明：成功帖不能当分母，没看到的那部分才是关键。</li>
+        </ul>
+        <div class="callout"><strong>本器可说 / 不可说：</strong><span>可说：在这些公开规则与“等概率顶替”的显式假设下，什么目标可达、预算内的估计成功率是多少。<br>不可说：保证游戏内单次更高掉率；或把未公开的逐技能分布说成官方规则。</span></div>
+        <p class="source-line">2026-12-21 复核：官方 gSync 仍 2299；B站成功/失败切片与2026-12新例已归档到本地知识库；本轮“可达到上限”校验已应用到 <code>simulateToTargets</code>。</p>
       </article>
 
       <article class="panel rule-feature rule-wide">

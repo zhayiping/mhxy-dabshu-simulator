@@ -151,6 +151,13 @@ export function createEngine(catalog) {
       // A target that hard-conflicts with a non-target present skill must first be freed.
       for (const s of base) if (!targetList.includes(s) && hardConflict(t, s)) validation.push(`目标 ${t} 与当前 ${s} 硬互斥，先移除 ${s} 才能学。`);
     }
+    // Public slot rule: <125 can reach 4, >=125 can reach 3; an already-larger
+    // pet keeps its current slots but cannot gain more. Never promise an
+    // impossible “current + missing” target.
+    const maxReachable = Math.max(base.length, carry < 125 ? 4 : 3);
+    if (targetList.length > maxReachable) {
+      validation.push(`当前 ${base.length} 个技能、参战 ${carry}：在现行加格规则下最多可达 ${maxReachable} 个（不认证），目标 ${targetList.length} 个不可能达成。`);
+    }
     if (validation.length) return { valid: false, validation, trials: 0 };
     if (targetList.every(t => base.includes(t))) {
       return { valid: true, validation: [], trials, successRate: 1, successCount: trials, median: 0, mean: 0, p90: 0, p10: 0, maxBooks, maxSuccess: 0 };

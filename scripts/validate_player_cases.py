@@ -8,8 +8,8 @@ root = Path(__file__).resolve().parents[1]
 data = json.loads((root / "data" / "player_cases_2026_12.json").read_text(encoding="utf-8"))
 cases = data["cases"]
 ids = [c["id"] for c in cases]
-assert len(ids) == len(set(ids)) == 23
-assert Counter(c["case_type"] for c in cases) == {"success": 18, "mixed": 1, "failure": 4}
+assert len(ids) == len(set(ids)) == 25
+assert Counter(c["case_type"] for c in cases) == {"success": 19, "mixed": 1, "failure": 5}
 for c in cases:
     for k in ("id", "case_type", "date", "player", "pet", "goal", "outcome", "lesson", "source_refs", "source_urls", "evidence_level"):
         assert c.get(k), (c["id"], k)

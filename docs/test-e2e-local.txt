@@ -1,4 +1,5 @@
 PASS initial load: 271 pets (261 official + 10 preview) / 603 skills / 211 related; preview filter opens 特处士
+PASS game-like board: official skill icons load; 6-per-page pager works; reset restores example
 PASS cast one book → result & history; undo restores exact skills
 PASS carry threshold: 125 blocks 3→4; 124 allows 5%
 PASS book picker: search 高级连击 → choose → preview updates
@@ -7,7 +8,7 @@ PASS localStorage persistence after reload
 PASS pet codex: filter 谛听 → detail → use (default example skills loaded)
 PASS skill codex: search 高级连击 → 拿来打 → back to lab with book selected
 PASS empty board: 0→1 is 100%; first book adds a slot
-PASS player cases view: 7 patterns / 23 cases; failure4 / success18 filters; PC01 jump
+PASS player cases view: 7 patterns / 25 cases; failure5 / success19 filters; PC01 jump
 PASS rules view present; mobile 390px has no horizontal overflow
 
-ALL 11 E2E GROUPS PASSED · http://127.0.0.1:8765/
+ALL 12 E2E GROUPS PASSED · http://127.0.0.1:8765/
