@@ -26,7 +26,7 @@ const TIER_ORDER = { '超级': 4, '高级': 3, '低级': 2, '特殊': 1 };
 const state = {
   petId: null, carry: 45, skills: [], initialSkills: [], targets: new Set(), selectedBook: null,
   history: [], lastResult: null, mcResult: null, mcMeta: null,
-  skillPage: 0, adviceEstimate: null, laoduanEstimate: null,
+  skillPage: 0, adviceEstimate: null, laoduanEstimate: null, adviceMode: 'official',
   ui: {
     petQuery: '', petGroup: '全部', petLimit: 48,
     skillQuery: '', skillFilter: 'relevant', skillLimit: 36,
@@ -82,7 +82,7 @@ function saveState() {
     localStorage.setItem(LS_KEY, JSON.stringify({
       v: 1, petId: state.petId, carry: state.carry, skills: state.skills, initialSkills: state.initialSkills,
       targets: [...state.targets], selectedBook: state.selectedBook,
-      history: state.history, lastResult: state.lastResult,
+      history: state.history, lastResult: state.lastResult, adviceMode: state.adviceMode,
     }));
   } catch (_) { /* private mode / storage disabled is fine */ }
 }
@@ -101,6 +101,7 @@ function restoreState() {
     state.selectedBook = E.skillsByName.has(raw.selectedBook) ? raw.selectedBook : null;
     state.history = Array.isArray(raw.history) ? raw.history.filter(h => h && E.skillsByName.has(h.book) && Array.isArray(h.before)) : [];
     state.lastResult = raw.lastResult && typeof raw.lastResult === 'object' ? raw.lastResult : null;
+    state.adviceMode = raw.adviceMode === 'laoduan' ? 'laoduan' : 'official';
     return true;
   } catch (_) { return false; }
 }
@@ -561,8 +562,8 @@ function renderLab() {
   renderSkillGrid();
   renderPreview();
   renderTargets();
-  renderAdvice();
   renderLaoduanAdvice();
+  renderAdvice();
   renderHistory();
   const c = $('#carryInput'); if (c && document.activeElement !== c) c.value = state.carry;
   $('#undoBtn').disabled = !state.history.length;
@@ -703,6 +704,12 @@ function renderAdvice() {
   const card = $('#adviceCard'); if (!card) return;
   const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
   const btn = $('#adviceApplyBtn');
+  const mode = state.adviceMode === 'laoduan' ? 'laoduan' : 'official';
+  $$('[data-advice-mode]').forEach(b => {
+    const on = b.dataset.adviceMode === mode;
+    b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', String(on));
+  });
+  if (mode === 'laoduan') { renderLaoduanPrimaryAdvice(); return; }
   const maxBooks = Math.max(1, Math.min(500, Number($('#maxBooksSelect')?.value) || 200));
   const targets = [...state.targets];
   const usingFormal = !!(state.mcResult && state.mcMeta && state.mcMeta.maxBooks === maxBooks && state.mcResult.trials);
@@ -788,6 +795,64 @@ function renderAdvice() {
   }
 }
 
+function renderLaoduanPrimaryAdvice() {
+  const a = state.laoduanEstimate || { level: 'none' };
+  const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  const btn = $('#adviceApplyBtn');
+  if (a.level === 'danger') {
+    set('#adviceTag', '老段 · 高危');
+    set('#adviceTitle', '老段：停手，别打大法');
+    set('#adviceReason', a.note);
+    set('#adviceRateLabel', '按老段口述 · 保住须弥');
+    set('#adviceSuccessRate', '20%');
+    set('#adviceStepRate', '80%');
+    set('#adviceMedian', '—');
+    set('#adviceBudgetLabel', '视频口述 · 无样本');
+    set('#adviceNote', '视频原话：“很有可能80%的概率都掉须弥”。若须弥是必须保留的目标，保住概率约20%。不是官方概率，不能与官方模型混读。');
+    state.adviceEstimate = { status: 'laoduan', action: null, level: 'danger' };
+    if (btn) { btn.disabled = true; btn.textContent = '老段：停手，不要打'; }
+    return;
+  }
+  if (a.level === 'safe') {
+    const book = state.selectedBook || '大法';
+    set('#adviceTag', '老段 · 低风险');
+    set('#adviceTitle', `老段：可打「${book}」`);
+    set('#adviceReason', a.note);
+    set('#adviceRateLabel', '按老段 · 成功机会');
+    set('#adviceSuccessRate', '高');
+    set('#adviceStepRate', '—');
+    set('#adviceMedian', '—');
+    set('#adviceBudgetLabel', '视频称“很难掉”，未给百分比');
+    set('#adviceNote', '视频称1号位须弥很难掉、一般能成，但没有给任何百分比；这里只显示“高/低”，不伪造数字。');
+    state.adviceEstimate = { status: 'laoduan', action: state.selectedBook ? 'pick-book' : null, book: state.selectedBook || null };
+    if (btn) { btn.disabled = !state.selectedBook; btn.textContent = state.selectedBook ? `采用：选「${state.selectedBook}」` : '先选一本大法'; }
+    return;
+  }
+  if (a.level === 'warn') {
+    set('#adviceTag', '老段 · 冲突对');
+    set('#adviceTitle', '老段：冲突对，可能二选一');
+    set('#adviceReason', a.note);
+    set('#adviceRateLabel', '按老段 · 冲突提示');
+    set('#adviceSuccessRate', '二选一');
+    set('#adviceStepRate', '—'); set('#adviceMedian', '—');
+    set('#adviceBudgetLabel', '视频口述 · 无样本');
+    set('#adviceNote', '作者说两个冲突技能同在时“很容易二选一”；没有具体比例，也没有官方权重表。不是官方硬冲突。');
+    state.adviceEstimate = { status: 'laoduan', action: null, level: 'warn' };
+    if (btn) { btn.disabled = true; btn.textContent = '老段：先看冲突对'; }
+    return;
+  }
+  set('#adviceTag', '老段 · 无结论');
+  set('#adviceTitle', '老段：此状态没有可套结论');
+  set('#adviceReason', '老段视频只明确示范了须弥的跑位与少量冲突对；当前状态不在这些例子里，所以不编造预测。请切回“官方 / 等概率模型”看规则测算。');
+  set('#adviceRateLabel', '按老段 · 无结论');
+  set('#adviceSuccessRate', '—');
+  set('#adviceStepRate', '—'); set('#adviceMedian', '—');
+  set('#adviceBudgetLabel', '视频未覆盖此状态');
+  set('#adviceNote', '视频只覆盖少量示例，不能推广成全量概率。主模型见“官方 / 等概率模型”。');
+  state.adviceEstimate = { status: 'laoduan', action: null, level: 'none' };
+  if (btn) { btn.disabled = true; btn.textContent = '老段：无结论'; }
+}
+
 function renderLaoduanAdvice() {
   const box = $('#laoduanBox'); if (!box) return;
   const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
@@ -839,6 +904,7 @@ function loadLaoduanExample(kind) {
   state.history = []; state.lastResult = null; state.mcResult = null; state.mcMeta = null;
   state.skillPage = 0;
   state.selectedBook = ex.book && E.skillsByName.has(ex.book) ? ex.book : null;
+  state.adviceMode = 'laoduan';
   saveState(); switchView('lab'); renderLab();
   showToast(`已载入老段${kind === 'danger' ? '危险' : '安全'}示例：图标识别，高低级可能混`);
 }
@@ -1101,6 +1167,12 @@ function bindEvents() {
   });
   $('#laoduanDangerBtn').addEventListener('click', () => loadLaoduanExample('danger'));
   $('#laoduanSafeBtn').addEventListener('click', () => loadLaoduanExample('safe'));
+  $$('[data-advice-mode]').forEach(b => b.addEventListener('click', () => {
+    const m = b.dataset.adviceMode === 'laoduan' ? 'laoduan' : 'official';
+    if (state.adviceMode === m) return;
+    state.adviceMode = m; saveState(); renderLab();
+    showToast(m === 'laoduan' ? '已切换：老段位置论（玩家经验，未验证）' : '已切换：官方 / 等概率模型');
+  }));
   $('#lastResult').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-action]'); if (!b) return;
     if (b.dataset.action === 'undo-last') undoStep();

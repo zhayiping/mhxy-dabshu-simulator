@@ -267,6 +267,10 @@ await page.click('#resetExampleBtn');
 await page.click('#laoduanDangerBtn');
 assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), ['感知', '法术连击', '土属性吸收', '须弥真言']);
 assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.laoduanEstimate.level), 'danger');
+assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.adviceMode), 'laoduan');
+assert.equal(await page.locator('#adviceSuccessRate').innerText(), '20%');
+assert.match(await page.locator('#adviceTitle').innerText(), /停手/);
+assert.equal(await page.locator('#adviceApplyBtn').isDisabled(), true);
 assert.match(await page.locator('#laoduanVerdict').innerText(), /高危|4 号位/);
 assert.match(await page.locator('#laoduanRate').innerText(), /80%/);
 assert.equal(await page.locator('#laoduanRate').isVisible(), true);
@@ -277,9 +281,14 @@ await page.click('#laoduanSafeBtn');
 assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), ['须弥真言', '防御', '强力', '法术暴击']);
 assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.laoduanEstimate.level), 'safe');
 assert.match(await page.locator('#laoduanVerdict').innerText(), /低风险|1 号位/);
+assert.equal(await page.locator('#adviceSuccessRate').innerText(), '高');
+assert.match(await page.locator('#adviceTitle').innerText(), /可打/);
+await page.click('#adviceModeOfficial');
+assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.adviceMode), 'official');
+assert.equal(await page.locator('#adviceModeOfficial').getAttribute('aria-pressed'), 'true');
 await page.click('#resetExampleBtn');
 assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.laoduanEstimate.level), 'none');
-ok('老段位置论：危险/安全示例可一键载入并给出玩家经验风险提示（未改写官方概率）');
+ok('老段位置论：模式切换后危险例预计保住须弥20%/建议停手，安全例可打；可切回官方模型');
 
 // ---- rules + screenshots ----------------------------------------------------
 await page.click('.nav-btn[data-view="rules"]');
