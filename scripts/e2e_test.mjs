@@ -29,9 +29,9 @@ const snap = async (name, fullPage = true) => {
   await page.screenshot({ path: path.join(OUT, name), fullPage });
 };
 
-await page.goto(BASE, { waitUntil: 'networkidle' });
+await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.evaluate(() => localStorage.clear());
-await page.reload({ waitUntil: 'networkidle' });
+await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForFunction(() => document.documentElement.dataset.simReady === '1');
 
 assert.equal(await page.locator('#hero-pet-count').innerText(), '271');
@@ -102,7 +102,7 @@ assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.initialS
 assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), ['高级必杀', '须弥真言', '高级连击']);
 assert.equal(await page.locator('#historyCount').innerText(), '0 步');
 assert.match(await page.locator('#slotMeta').innerText(), /初始 3（手动）/);
-await page.reload({ waitUntil: 'networkidle' });
+await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForFunction(() => document.documentElement.dataset.simReady === '1');
 assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.initialSkills]), ['高级必杀', '须弥真言', '高级连击']);
 assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), ['高级必杀', '须弥真言', '高级连击']);
@@ -207,7 +207,7 @@ assert.ok(Math.abs(adviceRateAfterMc - mc.successRate) < 0.0006, `${adviceRateAf
 ok('targets: set 4 targets, Monte Carlo 1000 trials valid & rate ' + mc.successRate);
 
 // ---- persistence ------------------------------------------------------------
-await page.reload({ waitUntil: 'networkidle' });
+await page.reload({ waitUntil: 'domcontentloaded', timeout: 60000 });
 await page.waitForFunction(() => document.documentElement.dataset.simReady === '1');
 assert.equal(await page.locator('.pet-name').innerText(), '雷鸟人');
 assert.equal(await page.locator('#targetList .mini-chip').count(), 4);
