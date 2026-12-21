@@ -128,6 +128,20 @@ assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills])
 assert.equal(await page.locator('#historyCount').innerText(), '0 步');
 ok('cast one book → result & history; undo restores exact skills');
 
+// ---- undo UI + keyboard + retry --------------------------------------------
+const undoBook = await page.locator('#selectedBookName').innerText();
+await page.click('#castBtn');
+assert.equal(await page.locator('#historyCount').innerText(), '1 步');
+await page.click('#lastResult [data-action="undo-retry"]');
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), before);
+assert.equal(await page.locator('#selectedBookName').innerText(), undoBook);
+assert.equal(await page.locator('#historyCount').innerText(), '0 步');
+await page.click('#castBtn');
+await page.keyboard.press('Control+z');
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), before);
+assert.equal(await page.locator('#historyCount').innerText(), '0 步');
+ok('undo: inline retry restores result + re-selects book; Ctrl+Z undoes last cast');
+
 // ---- carry threshold --------------------------------------------------------
 await page.locator('#carryInput').fill('125');
 await page.locator('#carryInput').press('Enter');
@@ -157,12 +171,25 @@ ok('book picker: search 高级连击 → choose → preview updates');
 // ---- target + Monte Carlo ---------------------------------------------------
 await page.click('#lockCurrentBtn');
 assert.equal(await page.locator('#targetList .mini-chip').count(), 3);
+assert.equal(await page.locator('#adviceTag').innerText(), '已达成');
+assert.match(await page.locator('#adviceTitle').innerText(), /建议停手/);
+assert.equal(await page.locator('#adviceApplyBtn').isDisabled(), true);
 await page.click('#addTargetBtn');
 await page.fill('#pickerSearch', '高级连击');
 await page.waitForTimeout(80);
 await page.locator('#pickerList .picker-item').first().click();
 assert.equal(await page.locator('#targetList .mini-chip').count(), 4);
 assert.equal(await page.locator('#runMonteCarloBtn').isEnabled(), true);
+assert.equal(await page.locator('#adviceTag').innerText(), '可测算');
+assert.match(await page.locator('#adviceTitle').innerText(), /下一本：高级连击/);
+assert.equal(await page.locator('#adviceStepRate').innerText(), '5%');
+const adviceBefore = await page.evaluate(() => window.XYQ_SIM_APP.state.adviceEstimate);
+assert.equal(adviceBefore.status, 'active');
+assert.equal(adviceBefore.book, '高级连击');
+assert.ok(adviceBefore.successRate > 0.95);
+await page.evaluate(() => window.scrollTo(0, 0));
+await page.waitForTimeout(350);
+await snap('screenshot-advice.png', true);
 await page.click('#runMonteCarloBtn');
 await page.waitForFunction(() => document.querySelector('#mcResult').hidden === false);
 const mc = await page.evaluate(() => {
@@ -174,6 +201,9 @@ assert.equal(mc.trials, 1000);
 assert.ok(mc.successRate > 0.95 && mc.successRate <= 1, JSON.stringify(mc));
 assert.match(await page.locator('#mcResult').innerText(), /1,000 次 · 到目标/);
 assert.match(await page.locator('#mcResult').innerText(), /成功/);
+assert.match(await page.locator('#adviceBudgetLabel').innerText(), /1,000 次模拟/);
+const adviceRateAfterMc = parseFloat(await page.locator('#adviceSuccessRate').innerText()) / 100;
+assert.ok(Math.abs(adviceRateAfterMc - mc.successRate) < 0.0006, `${adviceRateAfterMc} vs ${mc.successRate}`);
 ok('targets: set 4 targets, Monte Carlo 1000 trials valid & rate ' + mc.successRate);
 
 // ---- persistence ------------------------------------------------------------

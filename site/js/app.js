@@ -25,7 +25,7 @@ const TIER_ORDER = { '超级': 4, '高级': 3, '低级': 2, '特殊': 1 };
 const state = {
   petId: null, carry: 45, skills: [], initialSkills: [], targets: new Set(), selectedBook: null,
   history: [], lastResult: null, mcResult: null, mcMeta: null,
-  skillPage: 0,
+  skillPage: 0, adviceEstimate: null,
   ui: {
     petQuery: '', petGroup: '全部', petLimit: 48,
     skillQuery: '', skillFilter: 'relevant', skillLimit: 36,
@@ -211,15 +211,37 @@ function setSelectedBook(name) {
   saveState(); renderLab();
 }
 
-function undoStep() {
-  if (!state.history.length) return;
+function undoStep(announce = true) {
+  if (!state.history.length) { if (announce) showToast('没有可撤回的打书。'); return; }
   const last = state.history.pop();
   state.skills = [...last.before];
   state.lastResult = null; state.mcResult = null; state.mcMeta = null;
   state.skillPage = 0;
   state.selectedBook = last.book || null;
   saveState(); renderLab();
-  showToast('已撤销上一本');
+  if (announce) showToast(`已撤回上一本：${last.book}`);
+}
+
+function undoToStep(step) {
+  const i = state.history.findIndex(h => Number(h.step) === Number(step));
+  if (i < 0) return;
+  const rec = state.history[i];
+  state.skills = [...rec.before];
+  state.history = state.history.slice(0, i);
+  state.lastResult = null; state.mcResult = null; state.mcMeta = null;
+  state.skillPage = 0;
+  state.selectedBook = rec.book || null;
+  saveState(); renderLab();
+  showToast(`已撤回第 ${step} 步及之后`);
+}
+
+function undoAndRetry() {
+  if (!state.history.length) return;
+  const book = state.history[state.history.length - 1].book;
+  undoStep(false);
+  state.selectedBook = book;
+  saveState(); renderLab();
+  showToast(`已撤回并重新选中：${book}（学习按钮可重打）`);
 }
 
 function castBook() {
@@ -251,6 +273,7 @@ function runMonteCarlo() {
   const res = E.simulateToTargets({ currentSkills: state.skills, carry: state.carry, targets: [...state.targets], trials, maxBooks, seed });
   state.mcResult = res; state.mcMeta = { trials, maxBooks, seed };
   renderMCResult();
+  renderAdvice();
 }
 
 /* ------------------------------------------------------------------ modals */
@@ -537,6 +560,7 @@ function renderLab() {
   renderSkillGrid();
   renderPreview();
   renderTargets();
+  renderAdvice();
   renderHistory();
   const c = $('#carryInput'); if (c && document.activeElement !== c) c.value = state.carry;
   $('#undoBtn').disabled = !state.history.length;
@@ -673,6 +697,95 @@ function renderPreview() {
   cast.disabled = false; cast.disabled = false; cast.removeAttribute('aria-disabled');
 }
 
+function renderAdvice() {
+  const card = $('#adviceCard'); if (!card) return;
+  const set = (sel, text) => { const el = $(sel); if (el) el.textContent = text; };
+  const btn = $('#adviceApplyBtn');
+  const maxBooks = Math.max(1, Math.min(500, Number($('#maxBooksSelect')?.value) || 200));
+  const targets = [...state.targets];
+  const usingFormal = !!(state.mcResult && state.mcMeta && state.mcMeta.maxBooks === maxBooks && state.mcResult.trials);
+  const setAction = (action, book = null, text = '') => {
+    state.adviceEstimate = { ...(state.adviceEstimate || {}), action, book };
+    if (btn) { btn.disabled = !action; btn.textContent = text || '采用建议'; }
+  };
+  const resetRates = (label = '预算内预计达标率') => {
+    set('#adviceRateLabel', label); set('#adviceSuccessRate', '—'); set('#adviceStepRate', '—'); set('#adviceMedian', '—');
+  };
+
+  if (!targets.length) {
+    set('#adviceTag', '先设目标');
+    set('#adviceTitle', '先定下要留下的技能');
+    set('#adviceReason', state.skills.length
+      ? '把“可接受集合”设为目标，才能按规则测算下一步该怎么打。可以点下面“采用：目标 = 当前全部”，再点“+ 加目标”补一个想追的技能。'
+      : '台面还是空的。先等 0→1 的 100% 机会；设目标后再测算。');
+    resetRates('等待目标');
+    set('#adviceBudgetLabel', '设目标后自动测算');
+    set('#adviceNote', '预计成功率按“官方加格门槛 + 硬冲突/容量拦截 + 等概率顶替假设”测算，不是官方公式。');
+    state.adviceEstimate = { status: 'no-target' };
+    setAction(state.skills.length ? 'lock-current' : null, null, state.skills.length ? '采用：目标 = 当前全部' : '先载入初始技能');
+    return;
+  }
+
+  const sim = usingFormal ? state.mcResult : E.simulateToTargets({
+    currentSkills: state.skills, carry: state.carry, targets, trials: 600, maxBooks, seed: 20261221,
+  });
+  if (!sim.valid) {
+    set('#adviceTag', '不可达');
+    set('#adviceTitle', '这个目标目前不可达');
+    set('#adviceReason', sim.validation.join(' '));
+    resetRates('无法测算');
+    set('#adviceBudgetLabel', '先修目标或换胚子');
+    set('#adviceNote', '不满足规则的目标不会给出虚假的“成功率”；容量、硬冲突等必须先解决。');
+    state.adviceEstimate = { status: 'invalid', validation: sim.validation };
+    setAction(null, null, '先修目标');
+    return;
+  }
+
+  const missing = targets.filter(t => !state.skills.includes(t));
+  if (!missing.length) {
+    set('#adviceTag', '已达成');
+    set('#adviceTitle', '目标已达成 · 建议停手');
+    set('#adviceReason', '当前技能已经包含你的全部目标。继续打只会增加失去已有目标的风险；把“达标即停”当成规则，而不是再赌一本。');
+    set('#adviceRateLabel', '目标达成率'); set('#adviceSuccessRate', '100%'); set('#adviceStepRate', '—'); set('#adviceMedian', '0 本');
+    set('#adviceBudgetLabel', '当前状态已满足');
+    set('#adviceNote', '如果你还想追更多技能，先把新目标加进去再重新测算。');
+    state.adviceEstimate = { status: 'done', successRate: 1, median: 0, stepRate: null };
+    setAction(null, null, '已达成，无需再打');
+    return;
+  }
+
+  const n = state.skills.length;
+  const k = targets.length - missing.length;
+  const book = missing.includes(state.selectedBook) ? state.selectedBook : missing[0];
+  const pv = E.preview({ skills: state.skills, carry: state.carry }, book);
+  const nonTarget = Math.max(0, n - k);
+  const pStep = pv.ok ? pv.pAdd + (n ? pv.pReplace * nonTarget / n : 0) : null;
+  const missingPreview = missing.length <= 3 ? missing.map(esc).join('、') : `${missing.slice(0, 3).map(esc).join('、')} 等 ${missing.length} 个`;
+  set('#adviceTag', '可测算');
+  set('#adviceTitle', missing.length === 1 ? `下一本：${book}` : `缺 ${missing.length} 个：先打 ${book}`);
+  set('#adviceReason', missing.length === 1
+    ? `只差「${book}」。当前 ${n} 个技能、参战 ${state.carry}：官方加格 ${pv.ok ? pct(pv.pAdd) : '—'}${nonTarget ? `；顶替到 ${nonTarget} 个非目标技能也能补齐` : ''}。下一本推进 1 格概率 ${pStep === null ? '—' : pct(pStep)}。`
+    : `还缺 ${missingPreview}。等概率模型下，先打哪一本缺失目标没有可证实的顺序优势；这里按目标顺序示例选「${book}」。下一本推进 1 格概率 ${pStep === null ? '—' : pct(pStep)}。`);
+  set('#adviceRateLabel', '预算内预计达标率');
+  set('#adviceSuccessRate', pct(sim.successRate));
+  set('#adviceStepRate', pStep === null ? '—' : pct(pStep));
+  set('#adviceMedian', sim.median === null || sim.median === undefined ? '—' : `${sim.median} 本`);
+  set('#adviceBudgetLabel', usingFormal
+    ? `${state.mcMeta.trials.toLocaleString()} 次模拟 · 每局 ${maxBooks} 本`
+    : `快速估算 600 次 · 每局 ${maxBooks} 本`);
+  set('#adviceNote', '预计成功率 = 官方加格门槛 + 已验证硬冲突/容量拦截 + “等概率顶替”显式假设；不是官方承诺。缺失目标按随机补书策略估算。');
+  state.adviceEstimate = {
+    status: 'active', successRate: sim.successRate, median: sim.median, stepRate: pStep,
+    book, missing: [...missing], maxBooks, trials: usingFormal ? state.mcMeta.trials : 600,
+  };
+  setAction('pick-book', book, state.selectedBook === book ? `已选建议书「${book}」` : `采用：选「${book}」`);
+
+  // 建议也提示一个不增加概率但常见的成本原则；不编造价格。
+  if (missing.length > 1) {
+    set('#adviceNote', '预计成功率 = 官方加格门槛 + 硬冲突/容量拦截 + 等概率顶替假设；不是官方承诺。多本缺失时同模型等价，实际优先选更便宜的书——本器没有价格数据。');
+  }
+}
+
 function renderTargets() {
   const list = $('#targetList');
   const targets = [...state.targets];
@@ -716,7 +829,7 @@ function renderHistory() {
   $('#historyCount').textContent = `${state.history.length} 步`;
   if (!state.history.length) { list.innerHTML = `<li class="history-empty">还没有操作。每次打书都会记在这里，可撤销。</li>`; return; }
   list.innerHTML = [...state.history].reverse().map(h =>
-    `<li class="history-item"><span class="step">${h.step}</span><span><strong>${esc(h.book)}</strong>${h.outcome === 'added' ? ' <span style="color:var(--jade)">加格 +1</span>' : ` → <span class="lost">${esc(h.lost)}</span>`}</span></li>`).join('');
+    `<li class="history-item"><span class="step">${h.step}</span><span><strong>${esc(h.book)}</strong>${h.outcome === 'added' ? ' <span style="color:var(--jade)">加格 +1</span>' : ` → <span class="lost">${esc(h.lost)}</span>`}</span><button type="button" class="history-undo-btn" data-undo-step="${h.step}" title="撤回第 ${h.step} 步及之后" aria-label="撤回第 ${h.step} 步及之后">↶ 回退到此</button></li>`).join('');
 }
 
 function renderLastResult() {
@@ -726,9 +839,10 @@ function renderLastResult() {
   const r = state.lastResult;
   if (r.ok === false) { el.classList.add('is-bad'); el.innerHTML = `<span class="mhxy-result-title">无法使用魔兽要诀</span><strong>没有打出去：</strong>${esc(r.message || '条件不满足')}`; return; }
   el.classList.remove('is-bad');
+  const undoBar = `<span class="last-result-actions"><button type="button" class="mhxy-undo-inline" data-action="undo-last">↶ 撤回这一本</button><button type="button" class="mhxy-undo-inline" data-action="undo-retry">↶ 撤回并重打同一本</button></span>`;
   el.innerHTML = r.outcome === 'added'
-    ? `<span class="mhxy-result-title">这样物品发生了作用！</span><strong>第 ${r.step} 本 · ${esc(r.book)}</strong> 学习成功：本次没有遗忘，技能 +1。`
-    : `<span class="mhxy-result-title">这样物品发生了作用！</span><strong>第 ${r.step} 本 · ${esc(r.book)}</strong> 学习成功：顶替了 <span style="color:var(--red)">${esc(r.lost)}</span>。`;
+    ? `<span class="mhxy-result-title">这样物品发生了作用！</span><strong>第 ${r.step} 本 · ${esc(r.book)}</strong> 学习成功：本次没有遗忘，技能 +1。${undoBar}`
+    : `<span class="mhxy-result-title">这样物品发生了作用！</span><strong>第 ${r.step} 本 · ${esc(r.book)}</strong> 学习成功：顶替了 <span style="color:var(--red)">${esc(r.lost)}</span>。${undoBar}`;
 }
 
 /* ------------------------------------------------------------------ codex */
@@ -919,6 +1033,25 @@ function bindEvents() {
   $('#lockCurrentBtn').addEventListener('click', () => { if (!state.skills.length) { showToast('台面是空的，先加技能。'); return; } state.targets = new Set(state.skills); state.mcResult = null; state.mcMeta = null; saveState(); renderLab(); });
   $('#clearTargetsBtn').addEventListener('click', () => { state.targets = new Set(); state.mcResult = null; state.mcMeta = null; saveState(); renderLab(); });
   $('#runMonteCarloBtn').addEventListener('click', runMonteCarlo);
+  $('#adviceApplyBtn').addEventListener('click', () => {
+    const a = state.adviceEstimate; if (!a || !a.action) return;
+    if (a.action === 'lock-current') {
+      if (!state.skills.length) return;
+      state.targets = new Set(state.skills); state.mcResult = null; state.mcMeta = null; saveState(); renderLab();
+      showToast('已把当前全部技能设为目标'); return;
+    }
+    if (a.action === 'pick-book' && a.book) { setSelectedBook(a.book); showToast(`已采用建议书：${a.book}`); }
+  });
+  $('#lastResult').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-action]'); if (!b) return;
+    if (b.dataset.action === 'undo-last') undoStep();
+    if (b.dataset.action === 'undo-retry') undoAndRetry();
+  });
+  $('#historyList').addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-undo-step]'); if (b) undoToStep(b.dataset.undoStep);
+  });
+  $('#maxBooksSelect').addEventListener('change', () => { state.mcResult = null; state.mcMeta = null; renderLab(); });
+  $('#trialSelect').addEventListener('change', () => { state.mcResult = null; state.mcMeta = null; renderLab(); });
   $('#targetList').addEventListener('click', (e) => { const b = e.target.closest('button[data-remove-target]'); if (b) { state.targets.delete(b.dataset.removeTarget); state.mcResult = null; state.mcMeta = null; saveState(); renderLab(); } });
   $('#skillGrid').addEventListener('click', (e) => {
     const b = e.target.closest('button[data-action]'); if (!b) return;
@@ -964,6 +1097,11 @@ function bindEvents() {
   });
 
   document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !$('#modal').open &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) &&
+        !document.activeElement?.isContentEditable) {
+      e.preventDefault(); undoStep(); return;
+    }
     if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName) && !$('#modal').open) {
       e.preventDefault(); switchView('lab'); openBookPicker('book');
     }
