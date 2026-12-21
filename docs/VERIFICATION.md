@@ -1,3 +1,46 @@
+# 验收记录（2026-12-21 第四轮：原版「打书」窗口 + 手动初始技能）
+
+> 第三轮记录仍保留在下方。
+
+## 本轮线上状态
+
+- URL：<https://zhayiping.github.io/mhxy-dabshu-simulator/>
+- gh-pages commit：`da9c40cd5f0cc5aebe49c71245b0d1c9d0380ef4`；Pages `status=built`（2026-12-21T01:20:21Z）。
+- main：本地功能提交 `52e3391`；因当时 github.com HTTPS 超时，GitHub API 回写后的远端 main 为 `857440bb47a716472086d87ff1c96a1d9072950d`（tree 同本地 `52e3391`）。
+- 公网完整 E2E：**13/13 组通过**（`docs/test-e2e-live.txt`），首页已加载新的 `mhxy-book-window`。
+
+## 本轮 UI 改动（参考实机截图）
+
+- 参考：17173 2021-11-15《运气用错地方 两本书上去直接变4技能鬼将》的「打书」窗口截图，保存于 `docs/reference/mhxy_dashu_window_17173_2021.jpg`，说明 `docs/reference/README.md`。
+- 窗口顶部“打书”；左：召唤兽下拉/形象（官方图标）、`技能/内丹/进阶`页签、**4 列×3 行=12 格/页**技能格、翻页；右：资质（gSync 范围）/寿命/成长/五行、`打书/内丹/其他`页签、「请放入魔兽要诀或者高级魔兽要诀 ⓘ」、魔兽要诀槽（裁自参考截图 `site/assets/mhxy/book_scroll.png`）、红色「学习」。
+- 成功反馈增加游戏文案“这样物品发生了作用！”，仍保留“学习成功/加格/顶替”的概率教学信息。
+- 技能格无文字（悬浮/聚焦才显示名称），保留 ★目标、×移除；不代表游戏内技能排序。
+- 参考布局是玩家工具，字体/素材为示意，不是网易客户端资源，不宣称像素级复刻。
+
+## 手动设置初始技能
+
+- 新增 `initialSkills` 独立初始快照，随 `localStorage` 持久化；`载入它的初始技能` 现在从手动初始快照载入。
+- 「手动设置初始技能」打开多选编辑器：搜 603 个技能名，相关/已选/全部筛选，选择顺序=入台顺序，已选 chip 可移除；清空、恢复本宠默认；硬互斥会警告；保存替换 `skills` 并清空 history / lastResult / MC；重置示例恢复官方默认。
+- 编辑弹窗 `docs/screenshot-initial-skills.png`。
+- E2E：从初始 3 个→清空→选 高级必杀/须弥真言/高级连击→保存→刷新保持→清空→载入初始→重置示例，全部通过。
+
+## 测试
+
+- `node scripts/test_engine.mjs`：**ALL 11 TEST GROUPS PASSED**（`docs/test-engine.txt`）。
+- `python3 scripts/validate_player_cases.py`：25 cases = 19 success / 1 mixed / 5 failure；7 patterns OK。
+- `node scripts/e2e_test.mjs`：本地与公网均 **ALL 13 E2E GROUPS PASSED**；浏览器 pageerror / console.error=0。
+- 更新截图：`docs/screenshot-lab.png`（新窗口）、`docs/screenshot-mobile.png`（390px 单列堆叠）、`docs/screenshot-initial-skills.png`。
+
+## 本轮 SHA-256
+
+- `site/js/app.js`：`ad82dfe410611ad2ef0d639863f5a4ce9dd8393d51a2c98348ee67a0838f9d36`
+- `site/index.html`：`0c0ddea8b6731dec49aa21aa34f4bc44346e68f6c94b0627e6978bb458400ce6`
+- `site/css/styles.css`：`fc36baa7fa5e72952d6252a1e1c450ada6ad0c88863266ef35f45d3dd8c1ccf5`
+- `site/assets/mhxy/book_scroll.png`：`b86c0723c8305a8ae80e05a0816890641c6d7a6aa013569382873d4ba15c22ce`
+- 数据文件/engine/catalog 未变：见 `data/SHA256SUMS`；官方 gSync 仍 `2026-12-15 / v2299`。
+
+---
+
 # 验收记录（2026-12-21 第三轮：游戏内风格 UI + 技能图标 + 成功率边界）
 
 日期：2026-12-21（Asia/Shanghai）
