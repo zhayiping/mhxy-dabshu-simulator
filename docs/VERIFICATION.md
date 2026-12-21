@@ -1,3 +1,40 @@
+# 验收记录（2026-12-21 第六轮：应用老段位置论试算层）
+
+> 第五轮及更早记录保留在下方。
+
+## 本轮线上状态
+
+- URL：<https://zhayiping.github.io/mhxy-dabshu-simulator/>
+- gh-pages commit：`42f0dcb7135aadbc5032af2b9e3fa24e667c6c67`；Pages `status=built`，更新 `2026-12-21T02:17:44Z`。
+- main：本地功能提交 `046fe0c`；GitHub API 回写后远端 main `13da7b1204364ff091d8a599e5d10f0fbc237180`。
+- 公网 E2E：**15/15 组通过**（`docs/test-e2e-live.txt`）。
+
+## 本轮应用：老段位置论（玩家经验 · 未验证）
+
+- 新增 `#laoduanBox`，位于 advice 卡内。只对 2026-09-04 老段抖音视频明确说过的“须弥示例/冲突对”给风险提示。
+- 数据：`site/data/laoduan_position_2026_09.json`（来源、冲突对、危险/安全信号、示例、边界）；来源转写见 knowledge base 的 `docs/evidence/douyin_laoduan_2026-09-04/`。
+- 触发：4技能 + 须弥真言在4号位 + 带法术连击 → 高危，引视频“打大法很可能掉须弥（口述约80%）”、建议停手；须弥真言在1号位 → 低风险；再生↔须弥真言 / 合纵↔法术波动 → 冲突对提示。
+- “载入危险示例 / 安全示例”可一键设置视频两帧的技能状态与“泰山压顶”书，随时「重置示例」恢复。
+- **不进入官方概率/等概率模型**：不改 `#adviceSuccessRate`，不改引擎；明确标注无样本、未验证、与既有反例冲突。规则页 ADVICE MODEL 亦新增已应用说明。
+- 新增 `docs/screenshot-laoduan.png`（危险示例状态）。
+
+## 测试
+
+- 引擎/数据：**11/11**（`docs/test-engine.txt`）。
+- 玩家案例：25条 = 19成功/1混合/5失败，7模式。
+- E2E：**本地 15/15、公网 15/15**。新增组覆盖：载入危险示例→level=danger、`#laoduanVerdict` 含“高危”、`#laoduanRate` 含80%；载入安全示例→level=safe、含“低风险”；重置后 level=none。
+- 官方 gSync 仍 2026-12-15 / v2299，数据文件不变。
+
+## 本轮 SHA-256
+
+- app：`323facccae6f7f12f574d88f6fb6bde2b1072ea5709f875cbb705ad73f4015b1`
+- index：`bc35a52763caf4a71410071db16249643df0ccc1accff821db8e0c340a71e2d3`
+- css：`827946c33c0191e87d131584249c88111879c11de208bb1d9a733898570b9681`
+- `laoduan_position_2026_09.json`：`ea9da4bac7f7cc2efb732341e87375bbde368d351f998e1ad126c0eb70477843`
+- 其它见 `data/SHA256SUMS`。
+
+---
+
 # 验收记录（2026-12-21 第五轮：打书建议/预计成功率 · 撤回 · 数据源汇总）
 
 > 前几轮记录保留在下方。
