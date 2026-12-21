@@ -24,6 +24,7 @@
 - **撤回 / 历史 / 本地保存**：顶部“↶ 撤回上一本”、结果内“撤回这一本 / 撤回并重打同一本”、操作记录每步“↶ 回退到此”，支持 `Ctrl/⌘+Z`；状态存 `localStorage`，刷新恢复。
 - **目标达成蒙特卡洛**：设定“最终要同时拥有的完整技能集合”，按当前技能/参战等级，模拟 500–5000 局；给出成功率、成功局中位/10%分位/90%分位/平均本数。每次从缺失目标中随机挑一本；不模拟价格、不模拟赐福。
 - **打书建议 + 预计成功率**：自动根据当前技能、参战等级、目标集合给出“下一本建议 / 下一本推进 1 格概率 / 预算内预计达标率 / 成功中位本数”；先做硬冲突与容量校验。600 次快速估算（固定 seed）；点“模拟到达目标”则切换为你那次的 1000 次正式结果。成功率按官方加格门槛 + 已验证硬冲突 + “等概率顶替”显式假设计算，不含位置/时辰/垫书。
+- **老段位置论试算（玩家经验 · 未验证）**：按 2026-09-04 抖音老段视频的「当前技能顺序图 / 冲突图」做成独立风险层——4技能须弥在4号位+法连 → 高危（视频口述约80%掉须弥）；须弥1号位 → 低风险；再生↔须弥真言、合纵↔法术波动 → 冲突对。可一键载入视频危险/安全示例。**不进入官方概率/等概率模型的成功率**，且明示“无样本、与既有反例冲突”。
 - **数据源 / 规律汇总**：规则页新增「打书建议与预计成功率怎么算」——纳入/不纳入的规则分栏、公式、2026-12-21 检索来源与不采信的自媒体百分比，advice 卡内可展开“这条建议凭哪些规律”。
 - **目标可行性提前校验**：若目标超过“当前可达到上限”（3技能且参战≥125最高只能保持3；4格以上不能加格；硬互斥等），直接判不可达，不再跑没有意义的 0% 模拟；这是真正可执行的提效：不做0%的尝试。
 - **规则页**：官方概率表、冲突清单、假设与未建模范围、原始来源、2026-12 新宠前瞻；附 2025 年游戏内“规则公示”截图；补了 2026-10 逐技能概率公开性投诉与官方“法术认证”例外。
@@ -132,11 +133,12 @@ mengyou-dabshu-simulator/
 ├── scripts/
 │   ├── build_sim_data.py         # 官方 gsync JSON → catalog.json
 │   ├── test_engine.mjs           # 规则/蒙特卡洛单测（11 组）
-│   ├── e2e_test.mjs              # Playwright 端到端测试（14 组）
+│   ├── e2e_test.mjs              # Playwright 端到端测试（15 组）
 │   └── validate_player_cases.py  # 25条玩家案例与7模式一致性校验
 ├── data/upcoming_2026_12.json    # 10只时间服开发测试前瞻（单独 preview 层）
 ├── data/player_cases_2026_12.json # 25条玩家案例 + 7条经验归纳（成功/混合/失败）
 ├── data/skill_icon_map.json      # 技能名 → 官方CBG图标ID/本地文件；含缺失清单
+├── data/laoduan_position_2026_09.json # 老段位置论：冲突对/须弥示例/玩家经验边界
 ├── data/raw/                     # 官方/参考源快照 + 4张玩家图鉴 + 法术认证页
 ├── docs/screenshot-*.png         # 桌面/手机截图（含 screenshot-initial-skills.png）
 ├── docs/reference/               # 17173 2021 实机「打书」窗口参考截图
@@ -170,8 +172,8 @@ SITE_URL=http://127.0.0.1:8765/ node scripts/e2e_test.mjs
 
 本机实测：
 - `scripts/test_engine.mjs`：**11/11 组通过**（含 271/603 数据断言、前瞻层分离、技能图标存在/可访问、概率表、冲突、加格/替换边界、撤销不变性、固定种子蒙特卡洛、5%分布、目标容量上限等）。
-- `scripts/e2e_test.mjs`：**14/14 组通过**（含 271/603/211、图标加载、4×3 的12格分页、手动初始技能多选/保存/刷新保持/清空后载入、打一本+撤销、撤回重打同一本与 Ctrl+Z、参战 125/124 阈值、选书搜索、打书建议/预计成功率、4 目标蒙特卡洛 1000 次、localStorage 刷新保持、谛听详情→上场、技能图鉴→源源不绝/克敌五行/拿来打、0→1=100%、玩家案例7模式/25例筛选、规则页 + 390px 无横向溢出）。
-- 截图由 E2E 实测时生成：`docs/screenshot-lab.png`、`docs/screenshot-advice.png`、`docs/screenshot-initial-skills.png`、`docs/screenshot-cases.png`、`docs/screenshot-pets.png`、`docs/screenshot-rules.png`、`docs/screenshot-mobile.png`。
+- `scripts/e2e_test.mjs`：**15/15 组通过**（含 271/603/211、图标加载、4×3 的12格分页、手动初始技能多选/保存/刷新保持/清空后载入、打一本+撤销、撤回重打同一本与 Ctrl+Z、参战 125/124 阈值、选书搜索、打书建议/预计成功率、老段位置论危险/安全示例、4 目标蒙特卡洛 1000 次、localStorage 刷新保持、谛听详情→上场、技能图鉴→源源不绝/克敌五行/拿来打、0→1=100%、玩家案例7模式/25例筛选、规则页 + 390px 无横向溢出）。
+- 截图由 E2E 实测时生成：`docs/screenshot-lab.png`、`docs/screenshot-advice.png`、`docs/screenshot-laoduan.png`、`docs/screenshot-initial-skills.png`、`docs/screenshot-cases.png`、`docs/screenshot-pets.png`、`docs/screenshot-rules.png`、`docs/screenshot-mobile.png`。
 - 完整验收记录、线上 Pages 状态与数据哈希：`docs/VERIFICATION.md`、`data/SHA256SUMS`。
 - 2026-12-20 本轮新增内容与玩家案例总结：`docs/UPDATE_2026-12-20.md`。
 - 打书建议/预计成功率的计算口径与来源：`docs/ADVICE_MODEL.md`。

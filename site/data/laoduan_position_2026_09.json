@@ -1,0 +1,54 @@
+{
+  "id": "laoduan_position_2026_09",
+  "label": "老段位置论试算（玩家经验 · 未验证）",
+  "status": "unverified_player_theory",
+  "source": {
+    "platform": "抖音",
+    "author": "梦幻西游（老段）",
+    "posted": "2026-09-04 21:59:19",
+    "url": "https://v.douyin.com/lCaufd_vJIE/",
+    "awemeId": "7681679398391782073",
+    "transcript": "docs/evidence/douyin_laoduan_2026-09-04/transcript.md",
+    "review": "docs/video_laoduan_2026-09-04_review.md",
+    "platformNote": "作者声明：个人观点，仅供参考",
+    "sampleSize": null
+  },
+  "summary": "老段在视频里声称：当前技能按一张固定的技能顺序图排序，另有一张冲突配对图；4技能须弥的位置跑位可以作为下一本打大法是否会掉须弥的参考。个人经验，无样本、无事前预测记录；官方没有公布该规则。",
+  "conflictPairs": [
+    {"a": "再生", "b": "须弥真言", "quote": "再生跟须弥是冲突技能，两个同在很容易二选一"},
+    {"a": "合纵", "b": "法术波动", "quote": "合纵跟法波是冲突技能"}
+  ],
+  "dangerSignals": {
+    "name": "须弥4号位 + 法连",
+    "skill": "须弥真言",
+    "needSkillFamily": "法术连击",
+    "atPosition": 4,
+    "neededSkills": 4,
+    "videoClaim": "须弥原本应在2/3位却跑到4号位；打大法很可能掉须弥（口述约80%），建议不要打，卖/回炉。"
+  },
+  "safeSignals": {
+    "name": "须弥1号位",
+    "skill": "须弥真言",
+    "atPosition": 1,
+    "videoClaim": "须弥本该末位却跑到1号位；打大法掉后3个，1号位不动，视频称很难掉、一般能成。"
+  },
+  "examples": {
+    "danger": {
+      "skills": ["感知", "法术连击", "土属性吸收", "须弥真言"],
+      "book": "泰山压顶",
+      "note": "按视频 85s 画面图标识别，高低级/同图标可能混；演示用。"
+    },
+    "safe": {
+      "skills": ["须弥真言", "防御", "强力", "法术暴击"],
+      "book": "泰山压顶",
+      "note": "按视频 145s 画面图标识别，高低级/同图标可能混；演示用。"
+    }
+  },
+  "limits": [
+    "未做逐帧校验，高低级图标可能识别错",
+    "作者没给样本数/事前预测/成功定义；80%是口述",
+    "与本库已整理的九游2023文章“6技能内顺序常乱、顺序只能事后解释”相冲突",
+    "不进入官方概率/等概率模型；只做独立的风险提示",
+    "不改变 #adviceSuccessRate 的等概率模型测算"
+  ]
+}

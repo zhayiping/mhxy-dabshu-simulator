@@ -10,7 +10,8 @@ PASS localStorage persistence after reload
 PASS pet codex: filter 谛听 → detail → use (default example skills loaded)
 PASS skill codex: search 高级连击 → 拿来打 → back to lab with book selected
 PASS empty board: 0→1 is 100%; first book adds a slot
+PASS 老段位置论：危险/安全示例可一键载入并给出玩家经验风险提示（未改写官方概率）
 PASS player cases view: 7 patterns / 25 cases; failure5 / success19 filters; PC01 jump
 PASS rules view present; mobile 390px has no horizontal overflow
 
-ALL 14 E2E GROUPS PASSED · http://127.0.0.1:8765/
+ALL 15 E2E GROUPS PASSED · http://127.0.0.1:8765/

@@ -261,6 +261,26 @@ assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.skills.length), 
 assert.match(await page.locator('#lastResult').innerText(), /没有遗忘，技能 \+1/);
 ok('empty board: 0→1 is 100%; first book adds a slot');
 
+// ---- 老段 position-theory trial layer -------------------------------------
+await page.setViewportSize({ width: 1440, height: 1000 });
+await page.click('#resetExampleBtn');
+await page.click('#laoduanDangerBtn');
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), ['感知', '法术连击', '土属性吸收', '须弥真言']);
+assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.laoduanEstimate.level), 'danger');
+assert.match(await page.locator('#laoduanVerdict').innerText(), /高危|4 号位/);
+assert.match(await page.locator('#laoduanRate').innerText(), /80%/);
+assert.equal(await page.locator('#laoduanRate').isVisible(), true);
+await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.activeElement?.blur(); window.scrollTo(0, 0); });
+await page.waitForTimeout(300);
+await snap('screenshot-laoduan.png', true);
+await page.click('#laoduanSafeBtn');
+assert.deepEqual(await page.evaluate(() => [...window.XYQ_SIM_APP.state.skills]), ['须弥真言', '防御', '强力', '法术暴击']);
+assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.laoduanEstimate.level), 'safe');
+assert.match(await page.locator('#laoduanVerdict').innerText(), /低风险|1 号位/);
+await page.click('#resetExampleBtn');
+assert.equal(await page.evaluate(() => window.XYQ_SIM_APP.state.laoduanEstimate.level), 'none');
+ok('老段位置论：危险/安全示例可一键载入并给出玩家经验风险提示（未改写官方概率）');
+
 // ---- rules + screenshots ----------------------------------------------------
 await page.click('.nav-btn[data-view="rules"]');
 assert.equal(await page.locator('#rulesProbabilityTable .probability-row').count(), 7);
